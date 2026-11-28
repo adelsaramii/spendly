@@ -189,6 +189,7 @@ fun SpendlyNavGraph() {
                     // system Back from Sign-in cannot re-enter the
                     // authenticated session — ac_d5d6482f / ac_d9dc2503.
                     navController.navigate(SpendlyRoutes.SIGN_IN) {
+                        // TODO(task_kkibvrbo): FLAG_SECURE / setRecentsScreenshotEnabled(false) when real auth lands so the recents thumbnail is not a signed-in snapshot.
                         popUpTo(0) { inclusive = true }
                         launchSingleTop = true
                     }
@@ -256,6 +257,7 @@ fun SpendlyNavGraph() {
                         // nested entries) so system Back from Sign-in
                         // cannot re-enter the authenticated session —
                         // ac_d5d6482f / ac_d9dc2503.
+                        // TODO(task_kkibvrbo): FLAG_SECURE / setRecentsScreenshotEnabled(false) when real auth lands so the recents thumbnail is not a signed-in snapshot.
                         popUpTo(0) { inclusive = true }
                         launchSingleTop = true
                     }

@@ -28,6 +28,18 @@ interface AuthTokenStore {
     suspend fun clearRefreshToken()
 }
 
+/**
+ * DataStore-backed implementation of [AuthTokenStore] used for the splash
+ * route gate and logout clear. See [AuthTokenStore] for interface contract.
+ *
+ * TODO(task_kkibvrbo + task_whkrcpuz): This PR never writes an actual refresh
+ * token — the store only exposes clear + presence-probe. Before the real
+ * `/auth/login` endpoint persists a token here (task_kkibvrbo), swap the
+ * backing DataStore for an EncryptedFile-wrapped payload or
+ * EncryptedSharedPreferences, so the refresh token is not world-readable in
+ * /data/data/com.spendly.android/files/datastore/spendly_auth.preferences_pb
+ * on rooted devices (CWE-312 Cleartext Storage of Sensitive Information).
+ */
 internal class DataStoreAuthTokenStore(
     private val context: Context,
 ) : AuthTokenStore {

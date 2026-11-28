@@ -95,6 +95,15 @@ class InMemoryAuthRepository @Inject constructor(
      * The session flip happens AFTER the token clear succeeds so a
      * mid-write crash leaves both representations consistent; on failure
      * neither is mutated.
+     *
+     * TODO(task_kkibvrbo): When real auth lands, this must clear every per-user
+     * singleton cache (Settings / Categories / Expenses). Today the stub fixtures
+     * share a single demo@spendly.app row across all four @Singleton repos so the
+     * next-user leak is hidden, but as soon as the backend starts returning a real
+     * user id per session this becomes a CWE-613 (Insufficient Session Expiration)
+     * on multi-user devices. Options: scope the repos to a Hilt UserComponent,
+     * expose an explicit `reset()` on each repo and call them here, or restart the
+     * process via Process.killProcess(Process.myPid()) on sign-out.
      */
     override suspend fun logout(): LogoutResult {
         delay(SIMULATED_LATENCY_MS)
