@@ -16,10 +16,11 @@ import org.junit.Test
  * out of scope for this ticket — the design spec only enumerates `phone`
  * responsive variants for scr_forgot01.
  *
- * `autoFocusEmail = false` on every snapshot because the real screen's focus
- * halo would add visual noise that varies by host; focus behaviour is
- * exercised separately by the ViewModel unit tests and future instrumented
- * tests.
+ * `autoFocus = false` on every snapshot because the real screen's focus halo
+ * would add visual noise that varies by host; focus behaviour (both the email
+ * autofocus in form states and the confirmation-heading autofocus in the
+ * success state) is exercised separately by the ViewModel unit tests and
+ * future instrumented tests.
  */
 class ForgotPasswordScreenPaparazziTest {
 
@@ -36,7 +37,7 @@ class ForgotPasswordScreenPaparazziTest {
                     state = ForgotPasswordUiState(),
                     onEmailChanged = {}, onEmailBlur = {},
                     onSubmit = {}, onBackToSignInTapped = {},
-                    autoFocusEmail = false,
+                    autoFocus = false,
                 )
             }
         }
@@ -53,7 +54,7 @@ class ForgotPasswordScreenPaparazziTest {
                     ),
                     onEmailChanged = {}, onEmailBlur = {},
                     onSubmit = {}, onBackToSignInTapped = {},
-                    autoFocusEmail = false,
+                    autoFocus = false,
                 )
             }
         }
@@ -70,7 +71,7 @@ class ForgotPasswordScreenPaparazziTest {
                     ),
                     onEmailChanged = {}, onEmailBlur = {},
                     onSubmit = {}, onBackToSignInTapped = {},
-                    autoFocusEmail = false,
+                    autoFocus = false,
                 )
             }
         }
@@ -87,20 +88,21 @@ class ForgotPasswordScreenPaparazziTest {
                     ),
                     onEmailChanged = {}, onEmailBlur = {},
                     onSubmit = {}, onBackToSignInTapped = {},
-                    autoFocusEmail = false,
+                    autoFocus = false,
                 )
             }
         }
     }
 
     @Test
-    fun forgotpw_error_rendersNetworkGlobalErrorState() {
+    fun forgotpw_errorForm_rendersUnderlyingContent() {
         // The Snackbar is hosted by the outer Scaffold wrapper, which lives
         // in [ForgotPasswordScreen] (not [ForgotPasswordScreenContent]).
-        // This snapshot captures the form as it looks underneath an active
-        // Snackbar: the inputs stay enabled, button is NOT in its loading
-        // state, and the globalError marker is present on the state so
-        // future a11y / visual regressions can be caught.
+        // This snapshot therefore does NOT include the Snackbar — it only
+        // captures the form as it looks underneath an active Snackbar: the
+        // inputs stay enabled, button is NOT in its loading state. The
+        // Snackbar's own visual regressions are covered by the SignIn
+        // suite's instance (same component, same wiring).
         paparazzi.snapshot {
             SpendlyTheme {
                 ForgotPasswordScreenContent(
@@ -110,7 +112,7 @@ class ForgotPasswordScreenPaparazziTest {
                     ),
                     onEmailChanged = {}, onEmailBlur = {},
                     onSubmit = {}, onBackToSignInTapped = {},
-                    autoFocusEmail = false,
+                    autoFocus = false,
                 )
             }
         }

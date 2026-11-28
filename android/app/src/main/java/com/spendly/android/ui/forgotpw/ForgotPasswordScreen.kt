@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -57,6 +58,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -157,10 +159,13 @@ fun ForgotPasswordScreen(
  * Pure composable that renders every state the design spec enumerates. Hoist
  * all callbacks so Paparazzi / previews can drive the states deterministically.
  *
- * `autoFocusEmail` defaults to true so production behaves per spec a11y rule
- * ("Autofocus the email Input on first render"), but Paparazzi overrides it
- * to false so the rendered snapshot does not include a focus halo — the halo
- * changes between runs on some hosts and would make snapshots flaky.
+ * `autoFocus` governs every requestFocus() call this composable issues — the
+ * email field in the form states and the confirmation heading in the success
+ * state. Defaults to true so production behaves per spec a11y rules
+ * ("Autofocus the email Input on first render" and "Autofocus confirmation
+ * heading on success"), but Paparazzi overrides it to false so rendered
+ * snapshots do not include a focus halo — the halo changes between runs on
+ * some hosts and would make snapshots flaky.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -171,7 +176,7 @@ fun ForgotPasswordScreenContent(
     onSubmit: () -> Unit,
     onBackToSignInTapped: () -> Unit,
     modifier: Modifier = Modifier,
-    autoFocusEmail: Boolean = true,
+    autoFocus: Boolean = true,
 ) {
     val emailFocusRequester = remember { FocusRequester() }
     val successHeadingFocusRequester = remember { FocusRequester() }
@@ -184,7 +189,7 @@ fun ForgotPasswordScreenContent(
     // In the success state we move focus to the confirmation heading
     // instead (handled by its own LaunchedEffect below).
     LaunchedEffect(Unit) {
-        if (autoFocusEmail && !state.isSubmitted) {
+        if (autoFocus && !state.isSubmitted) {
             emailFocusRequester.requestFocus()
         }
     }
@@ -226,7 +231,7 @@ fun ForgotPasswordScreenContent(
                     if (state.isSubmitted) {
                         SuccessBlock(
                             headingFocusRequester = successHeadingFocusRequester,
-                            autoFocusHeading = autoFocusEmail,
+                            autoFocusHeading = autoFocus,
                         )
                     } else {
                         Text(
@@ -412,8 +417,12 @@ private fun SuccessBlock(
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .focusRequester(headingFocusRequester)
+                .focusable()
                 .testTag(ForgotPasswordTestTags.SUCCESS_HEADING)
-                .semantics { contentDescription = heading },
+                .semantics {
+                    contentDescription = heading
+                    heading()
+                },
         )
 
         Spacer(modifier = Modifier.size(SpendlyTokens.spacing.space3))
@@ -505,7 +514,7 @@ private fun ForgotPasswordDefaultPreview() {
             state = ForgotPasswordUiState(),
             onEmailChanged = {}, onEmailBlur = {},
             onSubmit = {}, onBackToSignInTapped = {},
-            autoFocusEmail = false,
+            autoFocus = false,
         )
     }
 }
@@ -521,7 +530,7 @@ private fun ForgotPasswordLoadingPreview() {
             ),
             onEmailChanged = {}, onEmailBlur = {},
             onSubmit = {}, onBackToSignInTapped = {},
-            autoFocusEmail = false,
+            autoFocus = false,
         )
     }
 }
@@ -537,7 +546,7 @@ private fun ForgotPasswordSuccessPreview() {
             ),
             onEmailChanged = {}, onEmailBlur = {},
             onSubmit = {}, onBackToSignInTapped = {},
-            autoFocusEmail = false,
+            autoFocus = false,
         )
     }
 }
