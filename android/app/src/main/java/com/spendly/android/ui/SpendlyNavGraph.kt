@@ -1,25 +1,14 @@
 package com.spendly.android.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.spendly.android.R
 import com.spendly.android.ui.dashboard.DashboardStubScreen
+import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
 import com.spendly.android.ui.signin.SignInScreen
 import com.spendly.android.ui.splash.SplashScreen
-import com.spendly.android.ui.theme.SpendlyTokens
 
 /** Central, single-source navigation graph for the Spendly app. */
 object SpendlyRoutes {
@@ -90,35 +79,24 @@ fun SpendlyNavGraph() {
                 },
             )
         }
-        composable(SpendlyRoutes.FORGOT_PASSWORD) { ForgotPasswordStubScreen() }
-        composable(SpendlyRoutes.DASHBOARD) { DashboardStubScreen() }
-    }
-}
-
-/**
- * Placeholder destination for the "Forgot password" link on scr_signin01. The
- * real screen lands in a dedicated ticket; this exists so the Sign-in route is
- * fully navigable and the back stack stays correct.
- */
-@Composable
-private fun ForgotPasswordStubScreen() {
-    Surface(
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("forgot-password-stub-root"),
-        color = MaterialTheme.colorScheme.background,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(SpendlyTokens.spacing.space7),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(R.string.forgot_password_stub),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+        composable(SpendlyRoutes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(
+                onNavigateToSignIn = {
+                    // Prefer popping back to an existing Sign-in entry (that
+                    // preserves scroll/field state); fall through to a fresh
+                    // navigate if the back stack has been pruned.
+                    val popped = navController.popBackStack(
+                        route = SpendlyRoutes.SIGN_IN,
+                        inclusive = false,
+                    )
+                    if (!popped) {
+                        navController.navigate(SpendlyRoutes.SIGN_IN) {
+                            launchSingleTop = true
+                        }
+                    }
+                },
             )
         }
+        composable(SpendlyRoutes.DASHBOARD) { DashboardStubScreen() }
     }
 }
