@@ -397,6 +397,14 @@ private fun CurrencyField(
     val placeholder = stringResource(R.string.register_currency_placeholder)
     val expandDescription = stringResource(R.string.register_currency_expand)
 
+    // Type-ahead buffer. Seeded from the current committed value so the field
+    // shows e.g. "USD" after selection; re-synced whenever `value` changes
+    // externally (e.g. ViewModel reset). Design spec a11y requires that the
+    // Currency Select be keyboard-navigable with type-ahead, so the anchor is
+    // editable and the dropdown filters by case-insensitive prefix.
+    var query by rememberSaveable(value) { mutableStateOf(value.orEmpty()) }
+    val filtered = remember(query) { filterCurrencies(RegisterCurrencies.codes, query) }
+
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = onExpandedChange,
@@ -405,32 +413,60 @@ private fun CurrencyField(
             .testTag(RegisterTestTags.CURRENCY_FIELD),
     ) {
         OutlinedTextField(
-            value = value ?: "",
-            onValueChange = { /* read-only, selection comes from menu */ },
-            readOnly = true,
+            value = query,
+            onValueChange = { input ->
+                // Normalize to upper-case so what the user sees and what the
+                // ViewModel receives match the canonical currency codes.
+                val normalized = input.uppercase()
+                query = normalized
+                if (!expanded) onExpandedChange(true)
+            },
             enabled = enabled,
             isError = error != null,
+            singleLine = true,
             label = { Text(label) },
             placeholder = { Text(placeholder) },
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done,
+            ),
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(MenuAnchorType.PrimaryNotEditable, enabled = enabled)
-                .onFocusChanged { if (!it.isFocused && value != null) onBlur() }
+                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = enabled)
+                .onFocusChanged { focusState ->
+                    if (!focusState.isFocused) {
+                        // If the user typed a valid code without tapping an item,
+                        // commit it; otherwise snap back to the last committed
+                        // value so the anchor never shows a half-typed string.
+                        val match = RegisterCurrencies.codes.firstOrNull { it == query }
+                        if (match != null && match != value) {
+                            onChange(match)
+                        } else {
+                            query = value.orEmpty()
+                        }
+                        onBlur()
+                    }
+                }
                 .semantics { contentDescription = expandDescription },
         )
 
-        ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { onExpandedChange(false) },
-        ) {
-            RegisterCurrencies.codes.forEach { code ->
-                DropdownMenuItem(
-                    text = { Text(code) },
-                    onClick = { onChange(code) },
-                )
+        if (filtered.isNotEmpty()) {
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { onExpandedChange(false) },
+            ) {
+                filtered.forEach { code ->
+                    DropdownMenuItem(
+                        text = { Text(code) },
+                        onClick = {
+                            query = code
+                            onChange(code)
+                        },
+                    )
+                }
             }
         }
     }

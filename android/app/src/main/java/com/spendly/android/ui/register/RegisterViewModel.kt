@@ -32,6 +32,24 @@ object RegisterCurrencies {
 }
 
 /**
+ * Case-insensitive prefix filter for the currency Select's type-ahead behavior.
+ *
+ * Design spec a11y requires: "Currency Select is keyboard-navigable with type-ahead."
+ * Typing "u" / "U" narrows the dropdown to codes starting with U (e.g. USD).
+ *
+ * A blank/whitespace-only query returns the full list so the user can still see
+ * every option. The region-sorted ordering of [codes] is preserved.
+ *
+ * Extracted to a top-level function so it is covered by a pure JVM unit test
+ * without needing Compose UI infra.
+ */
+fun filterCurrencies(codes: List<String>, query: String): List<String> {
+    val trimmed = query.trim()
+    if (trimmed.isEmpty()) return codes
+    return codes.filter { it.startsWith(trimmed, ignoreCase = true) }
+}
+
+/**
  * Reasons a field can fail validation. The composable maps these to user-facing
  * strings via `strings.xml`; the ViewModel never touches resources.
  */
