@@ -19,7 +19,8 @@ import javax.inject.Singleton
  * default argument stays intact and Hilt still gets its singleton binding.
  *
  * The `provideClock` method lives in the same module so tests that need to
- * control "now" can override it via @TestInstallIn.
+ * control "now" can override it via @TestInstallIn. The clock flows through
+ * to [InMemoryExpensesRepository] to pin day-label resolution.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -27,8 +28,8 @@ object ExpensesModule {
 
     @Provides
     @Singleton
-    fun provideExpensesRepository(): ExpensesRepository =
-        InMemoryExpensesRepository()
+    fun provideExpensesRepository(clock: Clock): ExpensesRepository =
+        InMemoryExpensesRepository(clock = clock)
 
     @Provides
     @Singleton

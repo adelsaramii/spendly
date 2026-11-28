@@ -43,7 +43,7 @@ import androidx.navigation.compose.rememberNavController
 import com.spendly.android.R
 import com.spendly.android.ui.categories.CategoriesStubScreen
 import com.spendly.android.ui.dashboard.DashboardScreen
-import com.spendly.android.ui.expenses.ExpensesStubScreen
+import com.spendly.android.ui.expenses.ExpenseListScreen
 import com.spendly.android.ui.settings.SettingsStubScreen
 
 /**
@@ -139,7 +139,12 @@ fun AppShellScreen(modifier: Modifier = Modifier) {
                     onAddExpenseTapped = {},
                 )
             }
-            composable(ShellRoutes.EXPENSES) { ExpensesStubScreen() }
+            composable(ShellRoutes.EXPENSES) {
+                ExpenseListScreen(
+                    onExpenseTapped = {},
+                    onAddExpenseTapped = {},
+                )
+            }
             composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }
             composable(ShellRoutes.SETTINGS) { SettingsStubScreen() }
         }

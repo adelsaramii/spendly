@@ -81,7 +81,19 @@
     <string name="shell_tab_categories">Categories</string>
     <string name="shell_tab_settings">Settings</string>
     <string name="shell_tab_selected_suffix">, selected</string>
-    <string name="expenses_stub">Expenses — stub</string>
     <string name="categories_stub">Categories — stub</string>
     <string name="settings_stub">Settings — stub</string>
+
+    <!-- Expense list (scr_explist1) -->
+    <string name="expense_list_title">Expenses</string>
+    <string name="expense_list_add_action">Add expense</string>
+    <string name="expense_list_day_today">Today</string>
+    <string name="expense_list_day_yesterday">Yesterday</string>
+    <string name="expense_list_empty_headline">No expenses yet.</string>
+    <string name="expense_list_empty_body">Tap the plus button to add your first one.</string>
+    <string name="expense_list_error_headline">Couldn\'t load your expenses.</string>
+    <string name="expense_list_error_body">Check your connection, then pull down to refresh.</string>
+    <string name="expense_list_error_retry">Try again</string>
+    <string name="expense_row_cd_format_with_note">%1$s, %2$s, %3$s</string>
+    <string name="expense_row_cd_format_no_note">%1$s, %2$s</string>
 </resources>
