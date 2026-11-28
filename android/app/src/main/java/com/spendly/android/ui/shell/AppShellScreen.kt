@@ -124,6 +124,9 @@ enum class ShellTab(
 fun AppShellScreen(
     onNavigateToAddExpense: () -> Unit,
     onNavigateToEditExpense: (String) -> Unit,
+    onNavigateToCurrencyPicker: () -> Unit,
+    currencyUpdatedFlow: kotlinx.coroutines.flow.StateFlow<Boolean>,
+    onCurrencyUpdatedConsumed: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val shellNavController = rememberNavController()
@@ -157,17 +160,22 @@ fun AppShellScreen(
             }
             composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }
             composable(ShellRoutes.SETTINGS) {
-                // Placeholder callbacks: Currency / Categories / About destinations
-                // and the real logout path all ship in follow-up tickets
-                // (story_f5ciyw89, story_khqdkjl3, story_zlaej1za). The host
-                // Snackbar inside SettingsScreen already surfaces a
-                // placeholder on every tap, so passing no-op lambdas here
-                // keeps the shell wiring honest until those PRs land.
+                // Categories / About destinations and the real logout path
+                // still ship in follow-up tickets (story_khqdkjl3,
+                // story_zlaej1za). Currency picker is live and routes up
+                // to the outer graph so it renders over the bottom nav
+                // bar (same tradeoff as Add / Edit Expense). The
+                // "Currency updated." toast flag is forwarded from the
+                // outer APP_SHELL entry's savedStateHandle because the
+                // picker writes there when popping — the shell's own
+                // inner Settings entry is a different graph.
                 SettingsScreen(
-                    onNavigateToCurrencyPicker = {},
+                    onNavigateToCurrencyPicker = onNavigateToCurrencyPicker,
                     onNavigateToCategories = {},
                     onNavigateToAbout = {},
                     onSignOutRequested = {},
+                    currencyUpdatedFlow = currencyUpdatedFlow,
+                    onCurrencyUpdatedConsumed = onCurrencyUpdatedConsumed,
                 )
             }
         }

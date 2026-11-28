@@ -2,6 +2,7 @@ package com.spendly.android.ui.settings
 
 import app.cash.turbine.test
 import com.spendly.android.data.settings.InMemorySettingsRepository
+import com.spendly.android.data.settings.SetCurrencyResult
 import com.spendly.android.data.settings.SettingsRepository
 import com.spendly.android.data.settings.SettingsResult
 import com.spendly.android.data.settings.UserPreferences
@@ -67,6 +68,8 @@ class SettingsViewModelTest {
         private val _state = MutableStateFlow<SettingsResult>(SettingsResult.Loading)
         override val preferences: StateFlow<SettingsResult> = _state.asStateFlow()
         override suspend fun refresh() { /* test driver pushes emissions directly */ }
+        override suspend fun setCurrency(code: String): SetCurrencyResult =
+            SetCurrencyResult.Success
         fun emit(result: SettingsResult) { _state.update { result } }
     }
 

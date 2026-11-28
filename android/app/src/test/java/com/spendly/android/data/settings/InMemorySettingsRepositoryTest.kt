@@ -2,6 +2,7 @@ package com.spendly.android.data.settings
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
@@ -125,5 +126,58 @@ class InMemorySettingsRepositoryTest {
             "Expected SettingsResult.Data after clearing error seed, got $terminal",
             terminal is SettingsResult.Data,
         )
+    }
+
+    @Test
+    fun `setCurrency Success updates preferences StateFlow with the new code`() =
+        runTest(testDispatcher) {
+            val repo = InMemorySettingsRepository()
+            advanceUntilIdle()
+            val before = (repo.preferences.value as SettingsResult.Data).preferences
+            assertEquals("USD", before.currencyCode)
+
+            val resultJob = async { repo.setCurrency("EUR") }
+            advanceUntilIdle()
+
+            assertEquals(SetCurrencyResult.Success, resultJob.await())
+            val after = (repo.preferences.value as SettingsResult.Data).preferences
+            assertEquals("EUR", after.currencyCode)
+            // Other fields must survive the write
+            assertEquals(before.email, after.email)
+            assertEquals(before.appVersion, after.appVersion)
+        }
+
+    @Test
+    fun `setCurrency NetworkError leaves preferences unchanged`() = runTest(testDispatcher) {
+        val repo = InMemorySettingsRepository()
+        advanceUntilIdle()
+        val before = (repo.preferences.value as SettingsResult.Data).preferences
+
+        repo.setCurrencyErrorSeed = SetCurrencyResult.NetworkError
+        val resultJob = async { repo.setCurrency("EUR") }
+        advanceUntilIdle()
+
+        assertEquals(SetCurrencyResult.NetworkError, resultJob.await())
+        val after = (repo.preferences.value as SettingsResult.Data).preferences
+        assertEquals(
+            "Preferences must not change on a NetworkError write",
+            before,
+            after,
+        )
+    }
+
+    @Test
+    fun `setCurrency ServerError leaves preferences unchanged`() = runTest(testDispatcher) {
+        val repo = InMemorySettingsRepository()
+        advanceUntilIdle()
+        val before = (repo.preferences.value as SettingsResult.Data).preferences
+
+        repo.setCurrencyErrorSeed = SetCurrencyResult.ServerError
+        val resultJob = async { repo.setCurrency("EUR") }
+        advanceUntilIdle()
+
+        assertEquals(SetCurrencyResult.ServerError, resultJob.await())
+        val after = (repo.preferences.value as SettingsResult.Data).preferences
+        assertEquals(before, after)
     }
 }

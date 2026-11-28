@@ -11,6 +11,7 @@ import com.spendly.android.ui.expenses.edit.EditExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
 import com.spendly.android.ui.settings.SettingsScreen
+import com.spendly.android.ui.settings.currency.CurrencyPickerScreen
 import com.spendly.android.ui.shell.AppShellScreen
 import com.spendly.android.ui.signin.SignInScreen
 import com.spendly.android.ui.splash.SplashScreen
@@ -55,6 +56,22 @@ object SpendlyRoutes {
      * without going through the shell's tab machinery.
      */
     const val SETTINGS = "settings"
+
+    /**
+     * Currency picker (scr_crncy001). Pushed on top of Settings. The
+     * picker posts a `savedStateHandle` flag at
+     * [CURRENCY_UPDATED_RESULT_KEY] on commit so the previous entry
+     * (Settings) can render the "Currency updated." toast on return.
+     */
+    const val CURRENCY_PICKER = "settings/currency"
+
+    /**
+     * SavedStateHandle key the Currency picker sets to `true` on a
+     * successful commit. Settings reads + clears it in a `LaunchedEffect`
+     * tied to the current nav entry so a rotation after the toast has
+     * shown doesn't resurrect it.
+     */
+    const val CURRENCY_UPDATED_RESULT_KEY = "currency_updated"
 }
 
 @Composable
@@ -135,7 +152,7 @@ fun SpendlyNavGraph() {
                 },
             )
         }
-        composable(SpendlyRoutes.APP_SHELL) {
+        composable(SpendlyRoutes.APP_SHELL) { shellEntry ->
             AppShellScreen(
                 onNavigateToAddExpense = {
                     navController.navigate(SpendlyRoutes.ADD_EXPENSE) {
@@ -146,6 +163,26 @@ fun SpendlyNavGraph() {
                     navController.navigate(SpendlyRoutes.editExpenseRoute(expenseId)) {
                         launchSingleTop = true
                     }
+                },
+                onNavigateToCurrencyPicker = {
+                    navController.navigate(SpendlyRoutes.CURRENCY_PICKER) {
+                        launchSingleTop = true
+                    }
+                },
+                // Route the currency-updated flag down from the shared
+                // APP_SHELL savedStateHandle (which is what the Currency
+                // picker writes to on commit — it's the picker's
+                // `previousBackStackEntry` in the outer graph). The
+                // shell forwards this into its nested Settings tab.
+                currencyUpdatedFlow = shellEntry.savedStateHandle
+                    .getStateFlow(
+                        SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
+                        false,
+                    ),
+                onCurrencyUpdatedConsumed = {
+                    shellEntry.savedStateHandle[
+                        SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
+                    ] = false
                 },
             )
         }
@@ -169,18 +206,45 @@ fun SpendlyNavGraph() {
                 onDeleted = { navController.popBackStack() },
             )
         }
-        composable(SpendlyRoutes.SETTINGS) {
-            // Currency / Categories / About destinations and the real
-            // logout path all ship in follow-up tickets (story_f5ciyw89,
-            // story_khqdkjl3, story_zlaej1za). The host Snackbar inside
-            // SettingsScreen already surfaces a placeholder on every
-            // tap, so passing no-op lambdas here keeps the outer graph
-            // honest until those PRs land.
+        composable(SpendlyRoutes.SETTINGS) { entry ->
+            // Categories / About destinations and the real logout path
+            // still ship in follow-up tickets (story_khqdkjl3,
+            // story_zlaej1za). The host Snackbar inside SettingsScreen
+            // surfaces a placeholder on every tap, so passing no-op
+            // lambdas for those keeps the outer graph honest until
+            // those PRs land. Currency picker is live.
             SettingsScreen(
-                onNavigateToCurrencyPicker = {},
+                onNavigateToCurrencyPicker = {
+                    navController.navigate(SpendlyRoutes.CURRENCY_PICKER) {
+                        launchSingleTop = true
+                    }
+                },
                 onNavigateToCategories = {},
                 onNavigateToAbout = {},
                 onSignOutRequested = {},
+                currencyUpdatedFlow = entry.savedStateHandle
+                    .getStateFlow(
+                        SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
+                        false,
+                    ),
+                onCurrencyUpdatedConsumed = {
+                    entry.savedStateHandle[
+                        SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
+                    ] = false
+                },
+            )
+        }
+        composable(SpendlyRoutes.CURRENCY_PICKER) {
+            CurrencyPickerScreen(
+                onNavigateBack = {
+                    // Post the result flag on the *previous* entry
+                    // (Settings) so its LaunchedEffect picks it up and
+                    // shows the "Currency updated." toast, then pop.
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set(SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY, true)
+                    navController.popBackStack()
+                },
             )
         }
     }

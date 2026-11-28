@@ -166,4 +166,15 @@
     <string name="edit_expense_confirm_sheet_cd">Delete expense confirmation</string>
     <string name="edit_expense_updated_toast">Updated.</string>
     <string name="edit_expense_deleted_toast">Deleted.</string>
+
+    <!-- Currency picker (scr_crncy001) -->
+    <string name="currency_title">Currency</string>
+    <string name="currency_back_cd">Back</string>
+    <string name="currency_search_label">Search</string>
+    <string name="currency_search_cd">Search currencies</string>
+    <string name="currency_search_empty_body">No currencies match that search. Try a different term.</string>
+    <string name="currency_row_cd_format">%1$s, %2$s</string>
+    <string name="currency_row_cd_selected_format">%1$s, %2$s, selected</string>
+    <string name="currency_error_save_failed">Couldn\'t update your currency. Check your connection and try again.</string>
+    <string name="currency_updated_toast">Currency updated.</string>
 </resources>

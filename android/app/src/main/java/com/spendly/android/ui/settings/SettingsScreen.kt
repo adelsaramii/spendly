@@ -61,6 +61,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.spendly.android.R
 import com.spendly.android.ui.theme.SpendlyTheme
 import com.spendly.android.ui.theme.SpendlyTokens
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /** Test tags used by UI + screenshot tests on scr_settng01. */
 object SettingsTestTags {
@@ -103,22 +105,30 @@ fun SettingsScreen(
     onNavigateToAbout: () -> Unit,
     onSignOutRequested: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
+    /**
+     * Nav-result flag: true after the Currency picker commits a new
+     * selection. The host owns the flag's lifecycle so a rotation
+     * after the toast has shown doesn't resurrect it — see
+     * [onCurrencyUpdatedConsumed].
+     *
+     * Defaults to a terminal `MutableStateFlow(false)` so Paparazzi +
+     * preview can omit the arg without wiring a navigation stack.
+     */
+    currencyUpdatedFlow: StateFlow<Boolean> = remember { MutableStateFlow(false) },
+    onCurrencyUpdatedConsumed: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val currencyPlaceholder = stringResource(R.string.settings_placeholder_currency)
     val categoriesPlaceholder = stringResource(R.string.settings_placeholder_categories)
     val aboutPlaceholder = stringResource(R.string.settings_placeholder_about)
     val signOutPlaceholder = stringResource(R.string.settings_placeholder_sign_out)
+    val currencyUpdatedToast = stringResource(R.string.currency_updated_toast)
 
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                SettingsEvent.NavigateToCurrencyPicker -> {
-                    onNavigateToCurrencyPicker()
-                    snackbarHostState.showSnackbar(currencyPlaceholder)
-                }
+                SettingsEvent.NavigateToCurrencyPicker -> onNavigateToCurrencyPicker()
                 SettingsEvent.NavigateToCategories -> {
                     onNavigateToCategories()
                     snackbarHostState.showSnackbar(categoriesPlaceholder)
@@ -132,6 +142,18 @@ fun SettingsScreen(
                     snackbarHostState.showSnackbar(signOutPlaceholder)
                 }
             }
+        }
+    }
+
+    // Surface the post-commit "Currency updated." toast once per
+    // transition: the flag is flipped to true by the Currency picker's
+    // pop, we show the snackbar, then clear so the next landing on
+    // Settings doesn't re-fire it.
+    val currencyUpdated by currencyUpdatedFlow.collectAsState()
+    LaunchedEffect(currencyUpdated) {
+        if (currencyUpdated) {
+            snackbarHostState.showSnackbar(currencyUpdatedToast)
+            onCurrencyUpdatedConsumed()
         }
     }
 
