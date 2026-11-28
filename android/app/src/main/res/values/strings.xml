@@ -82,7 +82,30 @@
     <string name="shell_tab_settings">Settings</string>
     <string name="shell_tab_selected_suffix">, selected</string>
     <string name="categories_stub">Categories — stub</string>
-    <string name="settings_stub">Settings — stub</string>
+
+    <!-- Settings (scr_settng01) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_signed_in_caption">Signed in</string>
+    <string name="settings_avatar_cd_format">Signed in as %1$s</string>
+    <string name="settings_avatar_loading_cd">Loading your profile</string>
+    <string name="settings_avatar_error_cd">Profile unavailable</string>
+    <string name="settings_row_currency_label">Currency</string>
+    <string name="settings_row_categories_label">Categories</string>
+    <string name="settings_row_about_label">About</string>
+    <string name="settings_row_trailing_cd_format">%1$s, current value %2$s</string>
+    <string name="settings_row_trailing_navigates_cd_format">%1$s, opens next</string>
+    <string name="settings_row_trailing_unavailable">—</string>
+    <string name="settings_signout_action">Sign out</string>
+    <string name="settings_error_toast">Couldn\'t load your settings. Pull down to refresh.</string>
+    <string name="settings_confirm_heading">Sign out of Spendly?</string>
+    <string name="settings_confirm_body">You can sign back in anytime.</string>
+    <string name="settings_confirm_cancel">Cancel</string>
+    <string name="settings_confirm_sign_out">Sign out</string>
+    <string name="settings_confirm_sheet_cd">Sign out confirmation</string>
+    <string name="settings_placeholder_currency">Currency picker — coming soon.</string>
+    <string name="settings_placeholder_categories">Categories — coming soon.</string>
+    <string name="settings_placeholder_about">About — coming soon.</string>
+    <string name="settings_placeholder_sign_out">Sign-out — coming soon.</string>
 
     <!-- Expense list (scr_explist1) -->
     <string name="expense_list_title">Expenses</string>

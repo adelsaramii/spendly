@@ -44,7 +44,7 @@ import com.spendly.android.R
 import com.spendly.android.ui.categories.CategoriesStubScreen
 import com.spendly.android.ui.dashboard.DashboardScreen
 import com.spendly.android.ui.expenses.ExpenseListScreen
-import com.spendly.android.ui.settings.SettingsStubScreen
+import com.spendly.android.ui.settings.SettingsScreen
 
 /**
  * Routes nested inside the [AppShellScreen]'s own `NavHost`. These are not
@@ -156,7 +156,20 @@ fun AppShellScreen(
                 )
             }
             composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }
-            composable(ShellRoutes.SETTINGS) { SettingsStubScreen() }
+            composable(ShellRoutes.SETTINGS) {
+                // Placeholder callbacks: Currency / Categories / About destinations
+                // and the real logout path all ship in follow-up tickets
+                // (story_f5ciyw89, story_khqdkjl3, story_zlaej1za). The host
+                // Snackbar inside SettingsScreen already surfaces a
+                // placeholder on every tap, so passing no-op lambdas here
+                // keeps the shell wiring honest until those PRs land.
+                SettingsScreen(
+                    onNavigateToCurrencyPicker = {},
+                    onNavigateToCategories = {},
+                    onNavigateToAbout = {},
+                    onSignOutRequested = {},
+                )
+            }
         }
     }
 }
