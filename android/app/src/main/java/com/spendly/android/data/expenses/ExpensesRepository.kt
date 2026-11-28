@@ -3,13 +3,13 @@ package com.spendly.android.data.expenses
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Thin boundary the Dashboard calls into.
+ * Thin boundary the Dashboard and Expense List call into.
  *
  * The real implementation (Retrofit + generated OpenAPI client + Room cache)
- * ships with the backend summary endpoint in a follow-up ticket
- * (`task_39zdfyar`). For now [InMemoryExpensesRepository] simulates the five
- * outcomes the design spec enumerates for scr_dashbrd1 so the UI can be built
- * and screenshot-tested end to end without a running server.
+ * ships with the backend endpoints in a follow-up ticket
+ * (`task_39zdfyar`). For now [InMemoryExpensesRepository] simulates the states
+ * each screen's design spec enumerates so UIs can be built and
+ * screenshot-tested end to end without a running server.
  */
 interface ExpensesRepository {
     /**
@@ -21,6 +21,21 @@ interface ExpensesRepository {
 
     /** Trigger a background refresh. Observers of [monthlySummary] see the new result. */
     suspend fun refresh()
+
+    /**
+     * Day-grouped expense list as a hot stream. Collectors receive
+     * [ExpenseListResult.Loading] first, then the terminal outcome. On
+     * [refreshList] the flow re-emits Loading and then the fresh outcome.
+     *
+     * The repository (not the ViewModel) owns the day-grouping and label
+     * resolution against its injected [java.time.Clock] — this keeps the
+     * ViewModel dumb and the "Today" / "Yesterday" labels deterministic in
+     * tests.
+     */
+    fun expenses(): Flow<ExpenseListResult>
+
+    /** Trigger a background refresh of the expense list. */
+    suspend fun refreshList()
 }
 
 /**
@@ -45,4 +60,15 @@ sealed interface MonthlySummaryResult {
      * [summary] has `fromCache = true`.
      */
     data class Offline(val summary: MonthlySummary) : MonthlySummaryResult
+}
+
+/**
+ * Terminal outcomes the Expense List renders. Mirrors the four states
+ * enumerated in design spec scr_explist1 (default/loading/empty/error).
+ */
+sealed interface ExpenseListResult {
+    data object Loading : ExpenseListResult
+    data class Data(val groups: List<ExpenseDayGroup>) : ExpenseListResult
+    data object Empty : ExpenseListResult
+    data object Error : ExpenseListResult
 }

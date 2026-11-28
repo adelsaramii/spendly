@@ -1,6 +1,9 @@
 package com.spendly.android.data.expenses
 
+import java.time.Clock
+import java.time.LocalDate
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 import javax.inject.Inject
@@ -10,20 +13,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 /**
- * Stub [ExpensesRepository] used while the real `/summary` endpoint lands.
+ * Stub [ExpensesRepository] used while the real endpoints land.
  *
  * Behaviour is deterministic so Paparazzi + unit tests exercise every branch
  * without a running server. The default launch seed is [Seed.Default] which
- * yields a six-category month after a short simulated latency.
+ * yields a six-category month after a short simulated latency. Expense-list
+ * state is controlled separately via [listSeed].
  *
- * To drive a different state in tests, inject a seeded instance:
- * ```
- * val repo = InMemoryExpensesRepository(initialSeed = Seed.Empty)
- * ```
- * Hilt's default binding uses [Seed.Default] — see `ExpensesModule`.
+ * A [Clock] is injected so the day-label resolution ("Today" / "Yesterday")
+ * is pinned in unit + Paparazzi tests. Hilt ships `Clock.systemDefaultZone()`
+ * in production via `ExpensesModule`.
  */
 class InMemoryExpensesRepository @Inject constructor(
+    private val clock: Clock = Clock.systemDefaultZone(),
     initialSeed: Seed = Seed.Default,
+    initialListSeed: ListSeed = ListSeed.Default,
 ) : ExpensesRepository {
 
     /**
@@ -35,11 +39,17 @@ class InMemoryExpensesRepository @Inject constructor(
      */
     var seed: Seed = initialSeed
 
+    /** Same idea as [seed] but for the expense-list flow. See [refreshList]. */
+    var listSeed: ListSeed = initialListSeed
+
     // Mimic production: even a successful summary briefly shows Loading
     // so the Dashboard's skeleton frame is reachable in previews. The seed
     // is resolved lazily by refresh(); initial state is always Loading.
     private val _state: MutableStateFlow<MonthlySummaryResult> =
         MutableStateFlow(MonthlySummaryResult.Loading)
+
+    private val _listState: MutableStateFlow<ExpenseListResult> =
+        MutableStateFlow(ExpenseListResult.Loading)
 
     override fun monthlySummary(): Flow<MonthlySummaryResult> = _state.asStateFlow()
 
@@ -51,17 +61,33 @@ class InMemoryExpensesRepository @Inject constructor(
         _state.update { terminalFor(seed) }
     }
 
+    override fun expenses(): Flow<ExpenseListResult> = _listState.asStateFlow()
+
+    override suspend fun refreshList() {
+        _listState.update { ExpenseListResult.Loading }
+        _listState.update { listTerminalFor(listSeed) }
+    }
+
     /**
      * What outcome to emit after [Loading]. Mapped 1:1 onto the states
      * enumerated in design spec scr_dashbrd1.
      */
     enum class Seed { Default, Empty, Error, Offline }
 
+    /** Mirrors [Seed] but for scr_explist1's four states. */
+    enum class ListSeed { Default, Empty, Error }
+
     private fun terminalFor(seed: Seed): MonthlySummaryResult = when (seed) {
         Seed.Default -> MonthlySummaryResult.Data(sampleSummary(fromCache = false))
         Seed.Empty -> MonthlySummaryResult.Empty
         Seed.Error -> MonthlySummaryResult.Error
         Seed.Offline -> MonthlySummaryResult.Offline(sampleSummary(fromCache = true))
+    }
+
+    private fun listTerminalFor(seed: ListSeed): ExpenseListResult = when (seed) {
+        ListSeed.Default -> ExpenseListResult.Data(sampleExpenseList(clock))
+        ListSeed.Empty -> ExpenseListResult.Empty
+        ListSeed.Error -> ExpenseListResult.Error
     }
 
     companion object {
@@ -91,6 +117,148 @@ class InMemoryExpensesRepository @Inject constructor(
                 ),
                 fromCache = fromCache,
             )
+        }
+
+        /**
+         * Fixture list used by [ListSeed.Default]. Eight expenses spread
+         * across three days (today, yesterday, a week ago) so the Paparazzi
+         * snapshot covers the three day-label branches ("Today",
+         * "Yesterday", "Tue 18 Nov" style). Each row is already in
+         * date-descending order (today first), which is what ac_dbcf5ed4
+         * requires.
+         */
+        fun sampleExpenseList(clock: Clock): List<ExpenseDayGroup> {
+            val today = LocalDate.now(clock)
+            val yesterday = today.minusDays(1)
+            val aWeekAgo = today.minusDays(7)
+
+            fun iso(d: LocalDate) = d.format(DateTimeFormatter.ISO_LOCAL_DATE)
+
+            val todayExpenses = listOf(
+                Expense(
+                    id = "exp_001",
+                    dateIso = iso(today),
+                    amountCents = 1_650L,
+                    currencyCode = "USD",
+                    categoryId = "cat_dining",
+                    categoryName = "Dining out",
+                    hueToken = CategoryHue.Rose,
+                    note = "Lunch with Priya",
+                ),
+                Expense(
+                    id = "exp_002",
+                    dateIso = iso(today),
+                    amountCents = 420L,
+                    currencyCode = "USD",
+                    categoryId = "cat_transport",
+                    categoryName = "Transport",
+                    hueToken = CategoryHue.Slate,
+                    note = "Bus to work",
+                ),
+                Expense(
+                    id = "exp_003",
+                    dateIso = iso(today),
+                    amountCents = 3_200L,
+                    currencyCode = "USD",
+                    categoryId = "cat_groceries",
+                    categoryName = "Groceries",
+                    hueToken = CategoryHue.Moss,
+                    note = null,
+                ),
+            )
+            val yesterdayExpenses = listOf(
+                Expense(
+                    id = "exp_004",
+                    dateIso = iso(yesterday),
+                    amountCents = 8_500L,
+                    currencyCode = "USD",
+                    categoryId = "cat_misc",
+                    categoryName = "Misc",
+                    hueToken = CategoryHue.Ochre,
+                    note = "New headphones on sale",
+                ),
+                Expense(
+                    id = "exp_005",
+                    dateIso = iso(yesterday),
+                    amountCents = 2_250L,
+                    currencyCode = "USD",
+                    categoryId = "cat_dining",
+                    categoryName = "Dining out",
+                    hueToken = CategoryHue.Rose,
+                    note = "Dinner takeout",
+                ),
+            )
+            val olderExpenses = listOf(
+                Expense(
+                    id = "exp_006",
+                    dateIso = iso(aWeekAgo),
+                    amountCents = 60_000L,
+                    currencyCode = "USD",
+                    categoryId = "cat_housing",
+                    categoryName = "Housing",
+                    hueToken = CategoryHue.Clay,
+                    note = "Rent",
+                ),
+                Expense(
+                    id = "exp_007",
+                    dateIso = iso(aWeekAgo),
+                    amountCents = 1_299L,
+                    currencyCode = "USD",
+                    categoryId = "cat_subs",
+                    categoryName = "Subscriptions",
+                    hueToken = CategoryHue.Olive,
+                    note = "Streaming renewal",
+                ),
+                Expense(
+                    id = "exp_008",
+                    dateIso = iso(aWeekAgo),
+                    amountCents = 540L,
+                    currencyCode = "USD",
+                    categoryId = "cat_groceries",
+                    categoryName = "Groceries",
+                    hueToken = CategoryHue.Moss,
+                    note = "Milk and eggs",
+                ),
+            )
+
+            return listOf(
+                ExpenseDayGroup(
+                    dayLabel = formatDayLabel(today, today),
+                    dateIso = iso(today),
+                    expenses = todayExpenses,
+                ),
+                ExpenseDayGroup(
+                    dayLabel = formatDayLabel(yesterday, today),
+                    dateIso = iso(yesterday),
+                    expenses = yesterdayExpenses,
+                ),
+                ExpenseDayGroup(
+                    dayLabel = formatDayLabel(aWeekAgo, today),
+                    dateIso = iso(aWeekAgo),
+                    expenses = olderExpenses,
+                ),
+            )
+        }
+
+        /**
+         * Day-label formatter:
+         *   today      -> "Today"
+         *   yesterday  -> "Yesterday"
+         *   otherwise  -> "EEE d MMM" (e.g. "Tue 18 Nov")
+         *
+         * The reference "today" is passed in instead of read from a Clock so
+         * the fixture builder above can resolve all three dates against the
+         * same anchor; see [sampleExpenseList].
+         */
+        fun formatDayLabel(date: LocalDate, today: LocalDate): String {
+            val yesterday = today.minusDays(1)
+            return when (date) {
+                today -> "Today"
+                yesterday -> "Yesterday"
+                else -> date.format(
+                    DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault()),
+                )
+            }
         }
     }
 }
