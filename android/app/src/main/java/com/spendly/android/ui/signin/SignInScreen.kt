@@ -57,6 +57,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalAutofill
 import androidx.compose.ui.platform.LocalAutofillTree
 import androidx.compose.ui.platform.testTag
@@ -544,10 +546,20 @@ private fun Modifier.autofill(
     val autofill = LocalAutofill.current
     LocalAutofillTree.current += autofillNode
     return this
+        .onGloballyPositioned { coordinates ->
+            // AndroidAutofill.requestAutofillForNode asserts a non-null bounding
+            // box. On API 35+, LaunchedEffect-driven requestFocus can resolve
+            // before the first layout pass, so onFocusChanged would otherwise
+            // fire with no box set and crash with "requestAutofill called before
+            // onChildPositioned()". Setting the box here closes that race.
+            autofillNode.boundingBox = coordinates.boundsInWindow()
+        }
         .onFocusChanged { focusState ->
             autofill?.apply {
                 if (focusState.isFocused) {
-                    requestAutofillForNode(autofillNode)
+                    if (autofillNode.boundingBox != null) {
+                        requestAutofillForNode(autofillNode)
+                    }
                 } else {
                     cancelAutofillForNode(autofillNode)
                 }
