@@ -42,7 +42,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.spendly.android.R
 import com.spendly.android.ui.categories.CategoriesStubScreen
-import com.spendly.android.ui.dashboard.DashboardStubScreen
+import com.spendly.android.ui.dashboard.DashboardScreen
 import com.spendly.android.ui.expenses.ExpensesStubScreen
 import com.spendly.android.ui.settings.SettingsStubScreen
 
@@ -133,7 +133,12 @@ fun AppShellScreen(modifier: Modifier = Modifier) {
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            composable(ShellRoutes.DASHBOARD) { DashboardStubScreen() }
+            composable(ShellRoutes.DASHBOARD) {
+                DashboardScreen(
+                    onSettingsTapped = {},
+                    onAddExpenseTapped = {},
+                )
+            }
             composable(ShellRoutes.EXPENSES) { ExpensesStubScreen() }
             composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }
             composable(ShellRoutes.SETTINGS) { SettingsStubScreen() }

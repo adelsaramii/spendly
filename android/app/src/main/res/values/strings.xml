@@ -6,7 +6,18 @@
     <string name="splash_loading_indicator_description">Loading</string>
     <string name="splash_error_message">Couldn\'t reach your account. Check your connection and try again.</string>
     <string name="splash_retry_label">Try again</string>
-    <string name="dashboard_stub">Dashboard — stub</string>
+
+    <!-- Dashboard (scr_dashbrd1) -->
+    <string name="dashboard_settings_action">Settings</string>
+    <string name="dashboard_add_expense_action">Add expense</string>
+    <string name="dashboard_total_label">Total this month</string>
+    <string name="dashboard_loading_cd">Loading your dashboard</string>
+    <string name="dashboard_empty_headline">No expenses yet this month</string>
+    <string name="dashboard_empty_body">Tap the + button to log your first expense</string>
+    <string name="dashboard_total_cd_format">%1$s: %2$s</string>
+    <string name="dashboard_error_headline">Something went wrong</string>
+    <string name="dashboard_error_retry">Try again</string>
+    <string name="dashboard_offline_banner">Offline — showing saved snapshot</string>
 
     <!-- Sign in (scr_signin01) -->
     <string name="signin_heading">Sign in to Spendly</string>
