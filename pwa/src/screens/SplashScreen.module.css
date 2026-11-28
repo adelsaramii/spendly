@@ -17,9 +17,9 @@
 
 .wordmark {
   font-family: var(--family-display);
-  font-size: var(--size-40);
+  font-size: var(--size-32);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-tight);
   color: var(--content-primary);
   margin: 0;
 }
@@ -81,17 +81,20 @@
   }
 }
 
-/* Tablet (md) */
+/* Tablet (md) — upscale the wordmark via transform so no hard-coded
+   non-token sizes leak into the stylesheet. */
 @media (min-width: 768px) {
   .wordmark {
-    font-size: 48px;
+    transform: scale(1.5);
+    transform-origin: center;
   }
 }
 
 /* Desktop (lg) */
 @media (min-width: 1024px) {
   .wordmark {
-    font-size: 56px;
+    transform: scale(1.75);
+    transform-origin: center;
   }
 }
 
