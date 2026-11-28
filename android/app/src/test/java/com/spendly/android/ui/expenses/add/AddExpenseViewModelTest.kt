@@ -3,11 +3,14 @@ package com.spendly.android.ui.expenses.add
 import app.cash.turbine.test
 import com.spendly.android.data.expenses.AddExpenseResult
 import com.spendly.android.data.expenses.CategoryDescriptor
+import com.spendly.android.data.expenses.DeleteExpenseResult
 import com.spendly.android.data.expenses.ExpenseListResult
 import com.spendly.android.data.expenses.ExpensesRepository
+import com.spendly.android.data.expenses.GetExpenseResult
 import com.spendly.android.data.expenses.InMemoryExpensesRepository
 import com.spendly.android.data.expenses.MonthlySummaryResult
 import com.spendly.android.data.expenses.NewExpenseDraft
+import com.spendly.android.data.expenses.UpdateExpenseResult
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -253,5 +256,12 @@ class AddExpenseViewModelTest {
             addExpenseCallCount += 1
             return AddExpenseResult.Success("exp_spy_$addExpenseCallCount")
         }
+        override suspend fun getExpense(id: String): GetExpenseResult = GetExpenseResult.NotFound
+        override suspend fun updateExpense(
+            id: String,
+            draft: NewExpenseDraft,
+        ): UpdateExpenseResult = UpdateExpenseResult.ServerError
+        override suspend fun deleteExpense(id: String): DeleteExpenseResult =
+            DeleteExpenseResult.ServerError
     }
 }

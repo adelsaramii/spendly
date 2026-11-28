@@ -52,6 +52,29 @@ interface ExpensesRepository {
      * "expense is created" AC on scr_addexpn1.
      */
     suspend fun addExpense(draft: NewExpenseDraft): AddExpenseResult
+
+    /**
+     * Fetch a single expense by id. Used by Edit Expense (scr_editexp1) to
+     * pre-populate the form. Returns one of the [GetExpenseResult] variants
+     * so the ViewModel can distinguish "still loading" vs "not found" vs
+     * "network failure" without tri-stating on `null`.
+     */
+    suspend fun getExpense(id: String): GetExpenseResult
+
+    /**
+     * Persist updates to an existing expense. On [UpdateExpenseResult.Success]
+     * the in-memory expense list row is replaced in place so any active
+     * observer of [expenses] sees the change without an explicit refresh.
+     */
+    suspend fun updateExpense(id: String, draft: NewExpenseDraft): UpdateExpenseResult
+
+    /**
+     * Permanently remove an expense. On [DeleteExpenseResult.Success] the
+     * row is dropped from the in-memory list (and its parent day group is
+     * removed too if it was the last one) so any active observer of
+     * [expenses] sees the change without an explicit refresh.
+     */
+    suspend fun deleteExpense(id: String): DeleteExpenseResult
 }
 
 /** Form payload the Add Expense screen (scr_addexpn1) submits. */
@@ -80,6 +103,28 @@ sealed interface AddExpenseResult {
     data class Success(val id: String) : AddExpenseResult
     data object NetworkError : AddExpenseResult
     data object ServerError : AddExpenseResult
+}
+
+/** Terminal outcomes for [ExpensesRepository.getExpense]. */
+sealed interface GetExpenseResult {
+    data class Success(val expense: Expense) : GetExpenseResult
+    data object NotFound : GetExpenseResult
+    data object NetworkError : GetExpenseResult
+    data object ServerError : GetExpenseResult
+}
+
+/** Terminal outcomes for [ExpensesRepository.updateExpense]. */
+sealed interface UpdateExpenseResult {
+    data class Success(val expense: Expense) : UpdateExpenseResult
+    data object NetworkError : UpdateExpenseResult
+    data object ServerError : UpdateExpenseResult
+}
+
+/** Terminal outcomes for [ExpensesRepository.deleteExpense]. */
+sealed interface DeleteExpenseResult {
+    data object Success : DeleteExpenseResult
+    data object NetworkError : DeleteExpenseResult
+    data object ServerError : DeleteExpenseResult
 }
 
 /**

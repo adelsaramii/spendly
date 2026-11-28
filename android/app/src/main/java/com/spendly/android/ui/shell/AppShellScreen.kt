@@ -123,6 +123,7 @@ enum class ShellTab(
 @Composable
 fun AppShellScreen(
     onNavigateToAddExpense: () -> Unit,
+    onNavigateToEditExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val shellNavController = rememberNavController()
@@ -150,7 +151,7 @@ fun AppShellScreen(
             }
             composable(ShellRoutes.EXPENSES) {
                 ExpenseListScreen(
-                    onExpenseTapped = {},
+                    onExpenseTapped = onNavigateToEditExpense,
                     onAddExpenseTapped = onNavigateToAddExpense,
                 )
             }

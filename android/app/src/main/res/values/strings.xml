@@ -113,4 +113,34 @@
     <string name="add_expense_error_network">Couldn\'t save this expense. Check your connection and tap save again.</string>
     <string name="add_expense_error_server">Couldn\'t save this expense. Please try again.</string>
     <string name="add_expense_loading_cd">Saving expense</string>
+
+    <!-- Edit expense (scr_editexp1) -->
+    <string name="edit_expense_title">Edit expense</string>
+    <string name="edit_expense_close_cd">Close</string>
+    <string name="edit_expense_save_action">Save</string>
+    <string name="edit_expense_amount_label">Amount</string>
+    <string name="edit_expense_amount_error_required">Enter an amount greater than zero.</string>
+    <string name="edit_expense_amount_error_invalid">Enter a valid number.</string>
+    <string name="edit_expense_amount_error_not_positive">Enter an amount greater than zero.</string>
+    <string name="edit_expense_category_label">Category</string>
+    <string name="edit_expense_category_error_required">Pick a category.</string>
+    <string name="edit_expense_date_label">Date</string>
+    <string name="edit_expense_date_change_action">Change</string>
+    <string name="edit_expense_note_label">Note (optional)</string>
+    <string name="edit_expense_error_save">Couldn\'t save your changes. Check your connection and tap save again.</string>
+    <string name="edit_expense_error_delete">Couldn\'t delete this expense. Check your connection and tap delete again.</string>
+    <string name="edit_expense_error_fetch_headline">Couldn\'t load this expense.</string>
+    <string name="edit_expense_error_fetch_body">Check your connection, then tap Try again.</string>
+    <string name="edit_expense_error_fetch_retry">Try again</string>
+    <string name="edit_expense_loading_cd">Loading expense</string>
+    <string name="edit_expense_saving_cd">Saving expense</string>
+    <string name="edit_expense_delete_action">Delete expense</string>
+    <string name="edit_expense_delete_helper">Permanently removes this expense.</string>
+    <string name="edit_expense_confirm_heading">Delete this expense?</string>
+    <string name="edit_expense_confirm_body">This can\'t be undone.</string>
+    <string name="edit_expense_confirm_cancel">Cancel</string>
+    <string name="edit_expense_confirm_delete">Delete</string>
+    <string name="edit_expense_confirm_sheet_cd">Delete expense confirmation</string>
+    <string name="edit_expense_updated_toast">Updated.</string>
+    <string name="edit_expense_deleted_toast">Deleted.</string>
 </resources>

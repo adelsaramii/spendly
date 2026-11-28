@@ -1,10 +1,13 @@
 package com.spendly.android.ui
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.spendly.android.ui.expenses.add.AddExpenseScreen
+import com.spendly.android.ui.expenses.edit.EditExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
 import com.spendly.android.ui.shell.AppShellScreen
@@ -33,6 +36,15 @@ object SpendlyRoutes {
      * behaviour.
      */
     const val ADD_EXPENSE = "add-expense"
+
+    /**
+     * Edit Expense form (scr_editexp1). Opened by tapping a row on the
+     * Expense List. Nav arg `expenseId` is read by the ViewModel via
+     * SavedStateHandle to fetch + pre-populate the form.
+     */
+    const val EDIT_EXPENSE_ARG_ID = "expenseId"
+    const val EDIT_EXPENSE = "expenses/edit/{$EDIT_EXPENSE_ARG_ID}"
+    fun editExpenseRoute(expenseId: String): String = "expenses/edit/$expenseId"
 }
 
 @Composable
@@ -120,12 +132,31 @@ fun SpendlyNavGraph() {
                         launchSingleTop = true
                     }
                 },
+                onNavigateToEditExpense = { expenseId ->
+                    navController.navigate(SpendlyRoutes.editExpenseRoute(expenseId)) {
+                        launchSingleTop = true
+                    }
+                },
             )
         }
         composable(SpendlyRoutes.ADD_EXPENSE) {
             AddExpenseScreen(
                 onDismiss = { navController.popBackStack() },
                 onSaved = { navController.popBackStack() },
+            )
+        }
+        composable(
+            route = SpendlyRoutes.EDIT_EXPENSE,
+            arguments = listOf(
+                navArgument(SpendlyRoutes.EDIT_EXPENSE_ARG_ID) {
+                    type = NavType.StringType
+                },
+            ),
+        ) {
+            EditExpenseScreen(
+                onDismiss = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack() },
             )
         }
     }

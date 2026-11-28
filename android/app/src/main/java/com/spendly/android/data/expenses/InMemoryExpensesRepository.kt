@@ -29,6 +29,9 @@ class InMemoryExpensesRepository @Inject constructor(
     initialSeed: Seed = Seed.Default,
     initialListSeed: ListSeed = ListSeed.Default,
     initialAddSeed: AddSeed = AddSeed.Success,
+    initialGetSeed: GetSeed = GetSeed.Success,
+    initialUpdateSeed: UpdateSeed = UpdateSeed.Success,
+    initialDeleteSeed: DeleteSeed = DeleteSeed.Success,
 ) : ExpensesRepository {
 
     /**
@@ -49,6 +52,15 @@ class InMemoryExpensesRepository @Inject constructor(
      * Server).
      */
     var addSeed: AddSeed = initialAddSeed
+
+    /** Controls what [getExpense] returns — see scr_editexp1 fetch states. */
+    var getSeed: GetSeed = initialGetSeed
+
+    /** Controls what [updateExpense] returns — see scr_editexp1 save states. */
+    var updateSeed: UpdateSeed = initialUpdateSeed
+
+    /** Controls what [deleteExpense] returns — see scr_editexp1 confirm-delete. */
+    var deleteSeed: DeleteSeed = initialDeleteSeed
 
     // Mimic production: even a successful summary briefly shows Loading
     // so the Dashboard's skeleton frame is reachable in previews. The seed
@@ -110,6 +122,91 @@ class InMemoryExpensesRepository @Inject constructor(
         AddSeed.ServerError -> AddExpenseResult.ServerError
     }
 
+    override suspend fun getExpense(id: String): GetExpenseResult = when (getSeed) {
+        GetSeed.Success -> {
+            val found = findExpense(id)
+            if (found != null) {
+                GetExpenseResult.Success(found)
+            } else {
+                GetExpenseResult.NotFound
+            }
+        }
+        GetSeed.NotFound -> GetExpenseResult.NotFound
+        GetSeed.NetworkError -> GetExpenseResult.NetworkError
+        GetSeed.ServerError -> GetExpenseResult.ServerError
+    }
+
+    override suspend fun updateExpense(
+        id: String,
+        draft: NewExpenseDraft,
+    ): UpdateExpenseResult = when (updateSeed) {
+        UpdateSeed.Success -> {
+            val category = ADD_EXPENSE_CATEGORIES.firstOrNull { it.id == draft.categoryId }
+            val updated = Expense(
+                id = id,
+                dateIso = draft.dateIso,
+                amountCents = draft.amountCents,
+                currencyCode = draft.currencyCode,
+                categoryId = draft.categoryId,
+                categoryName = category?.name ?: draft.categoryId,
+                hueToken = category?.hueToken ?: CategoryHue.Slate,
+                note = draft.note,
+            )
+            val today = LocalDate.now(clock)
+            _listState.update { current ->
+                when (current) {
+                    is ExpenseListResult.Data -> current.copy(
+                        groups = replaceExpense(current.groups, updated, today),
+                    )
+                    else -> current
+                }
+            }
+            UpdateExpenseResult.Success(updated)
+        }
+        UpdateSeed.NetworkError -> UpdateExpenseResult.NetworkError
+        UpdateSeed.ServerError -> UpdateExpenseResult.ServerError
+    }
+
+    override suspend fun deleteExpense(id: String): DeleteExpenseResult = when (deleteSeed) {
+        DeleteSeed.Success -> {
+            _listState.update { current ->
+                when (current) {
+                    is ExpenseListResult.Data -> current.copy(
+                        groups = removeExpense(current.groups, id),
+                    )
+                    else -> current
+                }
+            }
+            DeleteExpenseResult.Success
+        }
+        DeleteSeed.NetworkError -> DeleteExpenseResult.NetworkError
+        DeleteSeed.ServerError -> DeleteExpenseResult.ServerError
+    }
+
+    /**
+     * Resolve an expense id against whatever the list is currently emitting.
+     * If the list is still Loading / Empty / Error (i.e. the caller opened
+     * Edit Expense before the list hydrated), we fall back to the seeded
+     * fixture so the Edit Expense form has something to display in previews
+     * + tests that don't drive the list flow.
+     */
+    private fun findExpense(id: String): Expense? {
+        val current = _listState.value
+        // TODO: remove fallback when the real Retrofit repo lands — in production
+        //  NotFound comes from the server, not a local sample fixture. Today this
+        //  masks Loading/Empty/Error list states so Paparazzi + unit tests that
+        //  skip refreshList can still hydrate the Edit form.
+        val groups = when (current) {
+            is ExpenseListResult.Data -> current.groups
+            else -> sampleExpenseList(clock)
+        }
+        groups.forEach { group ->
+            val hit = group.expenses.firstOrNull { it.id == id }
+            if (hit != null) return hit
+        }
+        return null
+    }
+
     private var localIdCounter: Int = 0
     private fun nextLocalId(): String {
         localIdCounter += 1
@@ -127,6 +224,15 @@ class InMemoryExpensesRepository @Inject constructor(
 
     /** Terminal outcomes exposed to tests + Paparazzi for [addExpense]. */
     enum class AddSeed { Success, NetworkError, ServerError }
+
+    /** Terminal outcomes exposed to tests + Paparazzi for [getExpense]. */
+    enum class GetSeed { Success, NotFound, NetworkError, ServerError }
+
+    /** Terminal outcomes exposed to tests + Paparazzi for [updateExpense]. */
+    enum class UpdateSeed { Success, NetworkError, ServerError }
+
+    /** Terminal outcomes exposed to tests + Paparazzi for [deleteExpense]. */
+    enum class DeleteSeed { Success, NetworkError, ServerError }
 
     private fun terminalFor(seed: Seed): MonthlySummaryResult = when (seed) {
         Seed.Default -> MonthlySummaryResult.Data(sampleSummary(fromCache = false))
@@ -353,6 +459,45 @@ class InMemoryExpensesRepository @Inject constructor(
                     expenses = listOf(expense),
                 )
                 listOf(newGroup) + groups
+            }
+        }
+
+        /**
+         * Replace an expense by id across all groups. If the expense's date
+         * changed, remove it from the old group (dropping the group if it
+         * empties) and prepend it into the matching new-date group. Keeps
+         * day-first ordering intact so callers never observe a half-updated
+         * list.
+         */
+        private fun replaceExpense(
+            groups: List<ExpenseDayGroup>,
+            updated: Expense,
+            today: LocalDate,
+        ): List<ExpenseDayGroup> {
+            // First, drop the old row wherever it lives. We can't simply
+            // mutate in place because the date may have changed.
+            val withoutOld = removeExpense(groups, updated.id)
+            // Then re-insert onto the right day group.
+            return prependExpense(withoutOld, updated, today)
+        }
+
+        /**
+         * Drop an expense by id from any day group it occupies. If removing
+         * leaves a group empty the group itself is removed, which matches
+         * scr_editexp1's a11y note "focus returns to the row's prior index
+         * (or the day heading if the group emptied)".
+         */
+        private fun removeExpense(
+            groups: List<ExpenseDayGroup>,
+            id: String,
+        ): List<ExpenseDayGroup> {
+            return groups.mapNotNull { group ->
+                val filtered = group.expenses.filterNot { it.id == id }
+                when {
+                    filtered.size == group.expenses.size -> group
+                    filtered.isEmpty() -> null
+                    else -> group.copy(expenses = filtered)
+                }
             }
         }
     }
