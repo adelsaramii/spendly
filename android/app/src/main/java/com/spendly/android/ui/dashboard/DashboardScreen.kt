@@ -3,7 +3,6 @@
 package com.spendly.android.ui.dashboard
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +43,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -56,11 +54,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.spendly.android.R
-import com.spendly.android.data.expenses.CategoryHue
 import com.spendly.android.data.expenses.CategorySpend
 import com.spendly.android.data.expenses.MonthlySummary
 import com.spendly.android.data.expenses.MonthlySummaryResult
 import com.spendly.android.ui.theme.SpendlyTokens
+import com.spendly.android.ui.theme.toSwatchColor
 import java.util.Locale
 
 /** Test tags used by UI + screenshot tests; grouped for ease of discovery. */
@@ -459,25 +457,6 @@ private fun ErrorState(onRetry: () -> Unit) {
         ) {
             Text(retryLabel)
         }
-    }
-}
-
-/**
- * Deterministic mapping from the data-layer [CategoryHue] enum to a palette
- * color. Identity mapping onto the six Calm Wallet category tokens. Picks the
- * light or dark palette at runtime via [isSystemInDarkTheme] so the swatches
- * stay legible in both themes. Paparazzi snapshots pin the mapping.
- */
-@Composable
-private fun CategoryHue.toSwatchColor(): Color {
-    val dark = isSystemInDarkTheme()
-    return when (this) {
-        CategoryHue.Rose -> if (dark) SpendlyTokens.ColorsDark.categoryRose else SpendlyTokens.ColorsLight.categoryRose
-        CategoryHue.Ochre -> if (dark) SpendlyTokens.ColorsDark.categoryOchre else SpendlyTokens.ColorsLight.categoryOchre
-        CategoryHue.Moss -> if (dark) SpendlyTokens.ColorsDark.categoryMoss else SpendlyTokens.ColorsLight.categoryMoss
-        CategoryHue.Clay -> if (dark) SpendlyTokens.ColorsDark.categoryClay else SpendlyTokens.ColorsLight.categoryClay
-        CategoryHue.Slate -> if (dark) SpendlyTokens.ColorsDark.categorySlate else SpendlyTokens.ColorsLight.categorySlate
-        CategoryHue.Olive -> if (dark) SpendlyTokens.ColorsDark.categoryOlive else SpendlyTokens.ColorsLight.categoryOlive
     }
 }
 

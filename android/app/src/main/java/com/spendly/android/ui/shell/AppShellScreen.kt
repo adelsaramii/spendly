@@ -113,9 +113,18 @@ enum class ShellTab(
  * (splash has already probed the token). The shell owns its own nested
  * [NavHostController] so swapping tabs never touches the outer navigator —
  * i.e. the user cannot hit the system Back button and land in Sign-In.
+ *
+ * [onNavigateToAddExpense] routes the Dashboard + Expense List FABs back up
+ * to the outer [com.spendly.android.ui.SpendlyNavGraph], which owns the
+ * ADD_EXPENSE destination so the Add Expense form renders over the bottom
+ * nav bar (full-screen presentation per the design-spec tradeoff noted in
+ * `AddExpenseScreen`).
  */
 @Composable
-fun AppShellScreen(modifier: Modifier = Modifier) {
+fun AppShellScreen(
+    onNavigateToAddExpense: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val shellNavController = rememberNavController()
     val currentEntry by shellNavController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
@@ -136,13 +145,13 @@ fun AppShellScreen(modifier: Modifier = Modifier) {
             composable(ShellRoutes.DASHBOARD) {
                 DashboardScreen(
                     onSettingsTapped = {},
-                    onAddExpenseTapped = {},
+                    onAddExpenseTapped = onNavigateToAddExpense,
                 )
             }
             composable(ShellRoutes.EXPENSES) {
                 ExpenseListScreen(
                     onExpenseTapped = {},
-                    onAddExpenseTapped = {},
+                    onAddExpenseTapped = onNavigateToAddExpense,
                 )
             }
             composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }

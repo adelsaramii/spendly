@@ -113,7 +113,15 @@ fun SpendlyNavGraph() {
                 },
             )
         }
-        composable(SpendlyRoutes.APP_SHELL) { AppShellScreen() }
+        composable(SpendlyRoutes.APP_SHELL) {
+            AppShellScreen(
+                onNavigateToAddExpense = {
+                    navController.navigate(SpendlyRoutes.ADD_EXPENSE) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
         composable(SpendlyRoutes.ADD_EXPENSE) {
             AddExpenseScreen(
                 onDismiss = { navController.popBackStack() },

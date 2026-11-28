@@ -1,12 +1,21 @@
 package com.spendly.android.ui.expenses.add
 
 import app.cash.turbine.test
+import com.spendly.android.data.expenses.AddExpenseResult
+import com.spendly.android.data.expenses.CategoryDescriptor
+import com.spendly.android.data.expenses.ExpenseListResult
+import com.spendly.android.data.expenses.ExpensesRepository
 import com.spendly.android.data.expenses.InMemoryExpensesRepository
+import com.spendly.android.data.expenses.MonthlySummaryResult
+import com.spendly.android.data.expenses.NewExpenseDraft
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -100,8 +109,13 @@ class AddExpenseViewModelTest {
 
     @Test
     fun `onSave with missing amount and category surfaces both Required errors and does not call repo`() = runTest {
-        val backing = repo()
-        val sut = vm(backing)
+        // Spy repo so we can prove the ViewModel's early-return actually
+        // skips the repository call; the previous version only asserted the
+        // event stream stayed empty, which would silently pass if a future
+        // refactor removed the early-return and the repo happened to return
+        // Success without emitting a DismissWithSuccess event.
+        val spy = SpyExpensesRepository()
+        val sut = AddExpenseViewModel(expensesRepository = spy, clock = fixedClock)
 
         sut.events.test {
             sut.onSave()
@@ -111,6 +125,11 @@ class AddExpenseViewModelTest {
             assertEquals(CategoryError.Required, state.categoryError)
             assertFalse(state.isSaving)
         }
+        assertEquals(
+            "addExpense should not be called when the form is invalid",
+            0,
+            spy.addExpenseCallCount,
+        )
     }
 
     @Test
@@ -207,5 +226,32 @@ class AddExpenseViewModelTest {
 
         sut.onCategorySelected("cat_dining")
         assertNull(sut.state.value.categoryError)
+    }
+
+    /**
+     * Minimal spy over [ExpensesRepository] that counts [addExpense] calls.
+     * Only used by the "does not call repo when form is invalid" test — all
+     * the happy-path tests still use the real [InMemoryExpensesRepository]
+     * so we exercise its prepend behaviour end-to-end.
+     */
+    private class SpyExpensesRepository(
+        private val categories: List<CategoryDescriptor> =
+            InMemoryExpensesRepository.ADD_EXPENSE_CATEGORIES,
+    ) : ExpensesRepository {
+        var addExpenseCallCount: Int = 0
+            private set
+
+        private val summary = MutableStateFlow<MonthlySummaryResult>(MonthlySummaryResult.Loading)
+        private val list = MutableStateFlow<ExpenseListResult>(ExpenseListResult.Loading)
+
+        override fun monthlySummary(): Flow<MonthlySummaryResult> = summary.asStateFlow()
+        override suspend fun refresh() = Unit
+        override fun expenses(): Flow<ExpenseListResult> = list.asStateFlow()
+        override suspend fun refreshList() = Unit
+        override fun categories(): List<CategoryDescriptor> = categories
+        override suspend fun addExpense(draft: NewExpenseDraft): AddExpenseResult {
+            addExpenseCallCount += 1
+            return AddExpenseResult.Success("exp_spy_$addExpenseCallCount")
+        }
     }
 }

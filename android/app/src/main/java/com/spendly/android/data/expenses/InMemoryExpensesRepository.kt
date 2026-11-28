@@ -95,10 +95,11 @@ class InMemoryExpensesRepository @Inject constructor(
                 hueToken = category?.hueToken ?: CategoryHue.Slate,
                 note = draft.note,
             )
+            val today = LocalDate.now(clock)
             _listState.update { current ->
                 when (current) {
                     is ExpenseListResult.Data -> current.copy(
-                        groups = prependExpense(current.groups, expense),
+                        groups = prependExpense(current.groups, expense, today),
                     )
                     else -> current
                 }
@@ -330,12 +331,14 @@ class InMemoryExpensesRepository @Inject constructor(
         /**
          * Prepend a new expense onto the day groups. If the top group already
          * covers the expense's date, we add it at the top of that group;
-         * otherwise a fresh day group is inserted at the head. Keeps the
+         * otherwise a fresh day group is inserted at the head with a properly
+         * formatted [DayLabel] (Today/Yesterday/"EEE d MMM"). Keeps the
          * "today first" ordering ac_dbcf5ed4 asks for.
          */
         private fun prependExpense(
             groups: List<ExpenseDayGroup>,
             expense: Expense,
+            today: LocalDate,
         ): List<ExpenseDayGroup> {
             val existing = groups.firstOrNull()
             return if (existing != null && existing.dateIso == expense.dateIso) {
@@ -343,8 +346,9 @@ class InMemoryExpensesRepository @Inject constructor(
                     existing.copy(expenses = listOf(expense) + existing.expenses),
                 ) + groups.drop(1)
             } else {
+                val expenseDate = LocalDate.parse(expense.dateIso)
                 val newGroup = ExpenseDayGroup(
-                    dayLabel = DayLabel.Absolute(expense.dateIso),
+                    dayLabel = formatDayLabel(expenseDate, today),
                     dateIso = expense.dateIso,
                     expenses = listOf(expense),
                 )

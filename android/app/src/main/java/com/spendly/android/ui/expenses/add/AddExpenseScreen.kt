@@ -6,7 +6,6 @@
 package com.spendly.android.ui.expenses.add
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,16 +51,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -73,6 +70,7 @@ import com.spendly.android.data.expenses.CategoryDescriptor
 import com.spendly.android.data.expenses.CategoryHue
 import com.spendly.android.ui.theme.SpendlyTheme
 import com.spendly.android.ui.theme.SpendlyTokens
+import com.spendly.android.ui.theme.toSwatchColor
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -207,7 +205,11 @@ fun AddExpenseScreenContent(
                             .heightIn(min = 40.dp)
                             .testTag(AddExpenseTestTags.SAVE)
                             .semantics {
-                                contentDescription = if (state.isSaving) savingCd else saveLabel
+                                // Keep the button's name ("Save") stable; announce the
+                                // loading phase via stateDescription so TalkBack says
+                                // "Save, saving" instead of swapping the entire label.
+                                contentDescription = saveLabel
+                                if (state.isSaving) stateDescription = savingCd
                             },
                     ) {
                         if (state.isSaving) {
@@ -352,9 +354,13 @@ private fun AmountInput(
         modifier = Modifier
             .fillMaxWidth()
             .focusRequester(focusRequester)
-            .onFocusChanged { if (!it.isFocused && value.isNotEmpty()) onBlur() }
-            .testTag(AddExpenseTestTags.AMOUNT_FIELD)
-            .semantics { role = Role.Button },
+            // Always fire blur — even on an empty field — so the Required
+            // error surfaces when a user focuses + tabs away without typing.
+            // TextField's default a11y role (EditText) is correct; do NOT
+            // override it to Role.Button, that makes TalkBack announce the
+            // input as a button and hides the keyboard affordance.
+            .onFocusChanged { if (!it.isFocused) onBlur() }
+            .testTag(AddExpenseTestTags.AMOUNT_FIELD),
     )
 }
 
@@ -537,24 +543,6 @@ private fun GlobalErrorBlock(error: AddExpenseGlobalError) {
             color = MaterialTheme.colorScheme.onErrorContainer,
             modifier = Modifier.padding(SpendlyTokens.spacing.space4),
         )
-    }
-}
-
-/**
- * Resolve the data-layer [CategoryHue] to a palette color. Local copy of the
- * Expense List mapping — when a fourth screen needs it we'll lift this into
- * a shared helper.
- */
-@Composable
-private fun CategoryHue.toSwatchColor(): Color {
-    val dark = isSystemInDarkTheme()
-    return when (this) {
-        CategoryHue.Rose -> if (dark) SpendlyTokens.ColorsDark.categoryRose else SpendlyTokens.ColorsLight.categoryRose
-        CategoryHue.Ochre -> if (dark) SpendlyTokens.ColorsDark.categoryOchre else SpendlyTokens.ColorsLight.categoryOchre
-        CategoryHue.Moss -> if (dark) SpendlyTokens.ColorsDark.categoryMoss else SpendlyTokens.ColorsLight.categoryMoss
-        CategoryHue.Clay -> if (dark) SpendlyTokens.ColorsDark.categoryClay else SpendlyTokens.ColorsLight.categoryClay
-        CategoryHue.Slate -> if (dark) SpendlyTokens.ColorsDark.categorySlate else SpendlyTokens.ColorsLight.categorySlate
-        CategoryHue.Olive -> if (dark) SpendlyTokens.ColorsDark.categoryOlive else SpendlyTokens.ColorsLight.categoryOlive
     }
 }
 
