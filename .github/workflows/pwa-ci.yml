@@ -16,6 +16,10 @@ concurrency:
   group: pwa-ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Minimum-scope GITHUB_TOKEN. PWA CI only reads sources and uploads artifacts.
+permissions:
+  contents: read
+
 jobs:
   build:
     name: pwa-ci

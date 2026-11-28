@@ -16,6 +16,12 @@ concurrency:
   group: backend-ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Minimum-scope GITHUB_TOKEN. Backend CI only reads sources and uploads
+# artifacts via actions/upload-artifact (which does not require workflow-level
+# permissions). No writes to contents, issues, pull-requests, or packages.
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: backend-ci
