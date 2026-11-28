@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.spendly.android.ui.dashboard.DashboardStubScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
+import com.spendly.android.ui.shell.AppShellScreen
 import com.spendly.android.ui.signin.SignInScreen
 import com.spendly.android.ui.splash.SplashScreen
 
@@ -15,8 +15,15 @@ object SpendlyRoutes {
     const val SPLASH = "splash"
     const val SIGN_IN = "sign-in"
     const val REGISTER = "register"
-    const val DASHBOARD = "dashboard"
     const val FORGOT_PASSWORD = "forgot-password"
+
+    /**
+     * The authenticated-app shell (bottom-nav + nested tabs). Once the user
+     * lands here they cannot press Back to leave into Sign-In — each
+     * `onNavigateToDashboard` entry point below pops the originating
+     * destination inclusively.
+     */
+    const val APP_SHELL = "app-shell"
 }
 
 @Composable
@@ -36,7 +43,7 @@ fun SpendlyNavGraph() {
                     }
                 },
                 onNavigateToDashboard = {
-                    navController.navigate(SpendlyRoutes.DASHBOARD) {
+                    navController.navigate(SpendlyRoutes.APP_SHELL) {
                         popUpTo(SpendlyRoutes.SPLASH) { inclusive = true }
                         launchSingleTop = true
                     }
@@ -46,7 +53,7 @@ fun SpendlyNavGraph() {
         composable(SpendlyRoutes.SIGN_IN) {
             SignInScreen(
                 onNavigateToDashboard = {
-                    navController.navigate(SpendlyRoutes.DASHBOARD) {
+                    navController.navigate(SpendlyRoutes.APP_SHELL) {
                         popUpTo(SpendlyRoutes.SIGN_IN) { inclusive = true }
                         launchSingleTop = true
                     }
@@ -66,7 +73,7 @@ fun SpendlyNavGraph() {
         composable(SpendlyRoutes.REGISTER) {
             RegisterScreen(
                 onNavigateToDashboard = {
-                    navController.navigate(SpendlyRoutes.DASHBOARD) {
+                    navController.navigate(SpendlyRoutes.APP_SHELL) {
                         popUpTo(SpendlyRoutes.REGISTER) { inclusive = true }
                         launchSingleTop = true
                     }
@@ -97,6 +104,6 @@ fun SpendlyNavGraph() {
                 },
             )
         }
-        composable(SpendlyRoutes.DASHBOARD) { DashboardStubScreen() }
+        composable(SpendlyRoutes.APP_SHELL) { AppShellScreen() }
     }
 }
