@@ -8,4 +8,27 @@
     <string name="splash_retry_label">Try again</string>
     <string name="signin_stub">Sign In — stub</string>
     <string name="dashboard_stub">Dashboard — stub</string>
+
+    <!-- Register (scr_signup01) -->
+    <string name="register_heading">Create your Spendly account</string>
+    <string name="register_email_label">Email</string>
+    <string name="register_password_label">Password</string>
+    <string name="register_password_helper">At least 8 characters.</string>
+    <string name="register_password_show">Show password</string>
+    <string name="register_password_hide">Hide password</string>
+    <string name="register_currency_label">Currency</string>
+    <string name="register_currency_placeholder">Select a currency</string>
+    <string name="register_currency_expand">Expand currency menu</string>
+    <string name="register_submit">Create account</string>
+    <string name="register_submitting">Creating your account</string>
+    <string name="register_signin_prompt">Have an account?</string>
+    <string name="register_signin_link">Sign in</string>
+
+    <string name="register_error_email_invalid">Enter a valid email.</string>
+    <string name="register_error_password_too_short">Use at least 8 characters.</string>
+    <string name="register_error_currency_missing">Choose a currency.</string>
+    <string name="register_error_email_taken">An account with this email already exists. Sign in instead.</string>
+    <string name="register_error_network">Couldn\'t reach the server. Check your connection and tap retry.</string>
+
+    <string name="register_error_summary_label">Fix the following before continuing:</string>
 </resources>
