@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The real surface is painted by the SplashActivity composable the moment
+         it enters the content view, so we only need a plain Material3 theme here
+         to avoid a white system flash before Compose attaches. -->
+    <style name="Theme.Spendly.SplashScreen" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface_canvas</item>
+        <item name="android:statusBarColor">@color/surface_canvas</item>
+        <item name="android:navigationBarColor">@color/surface_canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

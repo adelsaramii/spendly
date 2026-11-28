@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spendly — Calm Wallet token slice (Android, Light).
+  Sourced from .software-factory/design/system.json. These are STUB values that
+  mirror the PWA token slice (pwa/src/styles/tokens.css). The dedicated token
+  sync script lands in task_gue5yghh and will regenerate this file.
+-->
+<resources>
+    <!-- Surfaces -->
+    <color name="surface_canvas">#F6F1E7</color>      <!-- neutral-50 -->
+    <color name="surface_raised">#FDFBF6</color>      <!-- neutral-0 -->
+    <color name="surface_sunken">#EFE8D9</color>      <!-- neutral-100 -->
+    <color name="surface_overlay">#FDFBF6</color>     <!-- neutral-0 -->
+
+    <!-- Content -->
+    <color name="content_primary">#1E1B15</color>     <!-- neutral-900 -->
+    <color name="content_secondary">#4D473B</color>   <!-- neutral-700 -->
+    <color name="content_tertiary">#8E8471</color>    <!-- neutral-500 -->
+    <color name="content_on_accent">#FDFBF6</color>   <!-- neutral-0 -->
+    <color name="content_disabled">#B8AC91</color>    <!-- neutral-400 -->
+
+    <!-- Borders -->
+    <color name="border_subtle">#B8AC91</color>       <!-- neutral-400 (patched) -->
+    <color name="border_strong">#D3C9B1</color>       <!-- neutral-300 -->
+    <color name="border_focus">#B8793A</color>        <!-- amber-500 -->
+
+    <!-- Accent -->
+    <color name="accent_default">#7E4E27</color>      <!-- amber-700 (patched for AA on filled) -->
+    <color name="accent_hover">#9C632F</color>        <!-- amber-600 -->
+    <color name="accent_pressed">#3B2513</color>      <!-- amber-900 -->
+    <color name="accent_subtle_bg">#F5E2C7</color>    <!-- amber-100 -->
+
+    <!-- Feedback -->
+    <color name="feedback_danger_fg">#8E3A22</color>
+    <color name="feedback_danger_bg">#F5D9D0</color>
+    <color name="feedback_danger_border">#D9A692</color>
+</resources>

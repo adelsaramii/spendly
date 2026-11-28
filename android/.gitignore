@@ -1,0 +1,10 @@
+# Gradle & Android build output
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Paparazzi — snapshots ARE tracked; verification diffs are not.
+app/build/paparazzi/
