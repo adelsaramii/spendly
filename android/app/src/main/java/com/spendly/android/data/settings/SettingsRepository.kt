@@ -24,6 +24,19 @@ interface SettingsRepository {
 
     /** Trigger a background refresh. Observers of [preferences] see the new result. */
     suspend fun refresh()
+
+    /**
+     * Persist a new currency selection. On [SetCurrencyResult.Success]
+     * the [preferences] StateFlow emits a fresh `Data` carrying the new
+     * `currencyCode`; on either error the stream is left untouched so
+     * the Settings screen keeps showing the previous value and the
+     * picker can snap its row back optimistically.
+     *
+     * Returning a sealed result rather than throwing keeps the error
+     * branch a pure value — the ViewModel can pattern-match on the
+     * reason without a try/catch.
+     */
+    suspend fun setCurrency(code: String): SetCurrencyResult
 }
 
 /**
@@ -45,6 +58,21 @@ sealed interface SettingsResult {
      * status code.
      */
     enum class ErrorReason { Network, Server }
+}
+
+/**
+ * Outcome of [SettingsRepository.setCurrency]. Scoped to the write itself
+ * — the subsequent `preferences` emission is the UI's source of truth
+ * for the new value, so Success carries no payload.
+ */
+sealed interface SetCurrencyResult {
+    data object Success : SetCurrencyResult
+
+    /** Failed to reach the server (offline, DNS, timeout). */
+    data object NetworkError : SetCurrencyResult
+
+    /** Server rejected the write (5xx or validation). */
+    data object ServerError : SetCurrencyResult
 }
 
 /**

@@ -19,7 +19,9 @@ import kotlinx.coroutines.launch
  * Behaviour is deterministic so Paparazzi + unit tests exercise every
  * branch without a running server. The default seed yields the fixture
  * [DEFAULT_PREFERENCES] after a short simulated latency. The `errorSeed`
- * field flips the next refresh terminal to [SettingsResult.Error].
+ * field flips the next refresh terminal to [SettingsResult.Error], and
+ * [setCurrencyErrorSeed] flips the next [setCurrency] call to the given
+ * failure (letting the picker's rollback path be exercised end-to-end).
  *
  * A separate [CoroutineScope] is created so the initial fetch kicked off
  * from `init` doesn't leak into whatever scope the consumer is collecting
@@ -47,6 +49,14 @@ class InMemorySettingsRepository @Inject constructor() : SettingsRepository {
      */
     var errorSeed: SettingsResult.ErrorReason? = null
 
+    /**
+     * Test helper: flips the next [setCurrency] call to the configured
+     * failure (or leaves it as Success if `null`). Used by the picker
+     * VM test to walk the error-rollback branch without wiring a fake
+     * repository.
+     */
+    var setCurrencyErrorSeed: SetCurrencyResult? = null
+
     init {
         // Kick off the initial hydrating fetch on construction. We honour the
         // simulated latency so the st_settload skeleton is a reachable state
@@ -58,6 +68,36 @@ class InMemorySettingsRepository @Inject constructor() : SettingsRepository {
     override suspend fun refresh() {
         _preferences.update { SettingsResult.Loading }
         fetch()
+    }
+
+    override suspend fun setCurrency(code: String): SetCurrencyResult {
+        // Honour the configured error seed first so the picker's
+        // rollback path is exercisable from a Paparazzi / unit test
+        // without requiring a real network boundary.
+        when (val seed = setCurrencyErrorSeed) {
+            null -> Unit
+            else -> {
+                // Simulate a round-trip before returning so the picker's
+                // optimistic `selectedCode` frame is observable.
+                delay(SIMULATED_WRITE_LATENCY_MS)
+                return seed
+            }
+        }
+
+        delay(SIMULATED_WRITE_LATENCY_MS)
+
+        // Fold the new code into the current Data snapshot, preserving
+        // the rest of the UserPreferences fields. If the stream is still
+        // Loading or in Error we leave it alone: writes don't race their
+        // way around the hydration gate.
+        _preferences.update { current ->
+            when (current) {
+                is SettingsResult.Data ->
+                    SettingsResult.Data(current.preferences.copy(currencyCode = code))
+                else -> current
+            }
+        }
+        return SetCurrencyResult.Success
     }
 
     private suspend fun fetch() {
@@ -78,6 +118,14 @@ class InMemorySettingsRepository @Inject constructor() : SettingsRepository {
          * and Paparazzi.
          */
         internal const val SIMULATED_LATENCY_MS: Long = 300L
+
+        /**
+         * Simulated write latency for [setCurrency]. 200 ms is deliberately
+         * shorter than the hydrating fetch — picking a currency should
+         * feel snappier than booting the Settings screen — but long
+         * enough that tests can assert on the optimistic frame.
+         */
+        internal const val SIMULATED_WRITE_LATENCY_MS: Long = 200L
 
         /**
          * Default fixture emitted on a successful refresh. The email is a
