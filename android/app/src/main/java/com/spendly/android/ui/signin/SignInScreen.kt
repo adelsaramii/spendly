@@ -46,7 +46,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -76,7 +75,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.spendly.android.R
 import com.spendly.android.ui.theme.SpendlyTheme
 import com.spendly.android.ui.theme.SpendlyTokens
-import kotlinx.coroutines.launch
 
 /** Test tags used by UI + screenshot tests; grouped so they're trivial to find. */
 object SignInTestTags {
@@ -108,7 +106,6 @@ fun SignInScreen(
 ) {
     val uiState by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
 
     val invalidCredentialsMessage = stringResource(R.string.signin_error_invalid_credentials)
     val networkErrorMessage = stringResource(R.string.signin_error_network)
@@ -124,37 +121,30 @@ fun SignInScreen(
         }
     }
 
-    // 401 / network -> Snackbar at the top with a Retry action. Compose has no
-    // first-class Toast; Snackbar is the token-safe Material3 equivalent (same
-    // pattern Register uses for network errors). Duration = Long ~= 5s on
-    // Material3, which matches the spec's "Toast at top for 5s".
+    // 401 / network -> Snackbar with a Retry action. Compose has no first-class
+    // Toast; Snackbar is the token-safe Material3 equivalent (same pattern
+    // Register uses for network errors). Duration = Long ~= 5s on Material3,
+    // which matches the spec's "Toast at top for 5s".
+    //
+    // `showSnackbar` is called directly inside the LaunchedEffect body (not a
+    // nested `launch`) so that when `globalError` clears — e.g. the user types
+    // into email/password and the ViewModel resets it — the effect is cancelled
+    // and the visible Snackbar is dismissed with it. Satisfies AC "401 clears
+    // on edit".
     LaunchedEffect(uiState.globalError) {
-        when (uiState.globalError) {
-            SignInGlobalError.InvalidCredentials -> coroutineScope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message = invalidCredentialsMessage,
-                    actionLabel = retryLabel,
-                    duration = SnackbarDuration.Long,
-                )
-                when (result) {
-                    SnackbarResult.ActionPerformed -> viewModel.onSubmit()
-                    SnackbarResult.Dismissed -> viewModel.onSnackbarDismissed()
-                }
-            }
-
-            SignInGlobalError.Network -> coroutineScope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message = networkErrorMessage,
-                    actionLabel = retryLabel,
-                    duration = SnackbarDuration.Long,
-                )
-                when (result) {
-                    SnackbarResult.ActionPerformed -> viewModel.onSubmit()
-                    SnackbarResult.Dismissed -> viewModel.onSnackbarDismissed()
-                }
-            }
-
-            null -> Unit
+        val error = uiState.globalError ?: return@LaunchedEffect
+        val message = when (error) {
+            SignInGlobalError.InvalidCredentials -> invalidCredentialsMessage
+            SignInGlobalError.Network -> networkErrorMessage
+        }
+        val result = snackbarHostState.showSnackbar(
+            message = message,
+            actionLabel = retryLabel,
+            duration = SnackbarDuration.Long,
+        )
+        when (result) {
+            SnackbarResult.ActionPerformed -> viewModel.onSubmit()
+            SnackbarResult.Dismissed -> viewModel.onSnackbarDismissed()
         }
     }
 
@@ -163,9 +153,12 @@ fun SignInScreen(
             SnackbarHost(
                 hostState = snackbarHostState,
                 snackbar = { data ->
-                    // Render at the top (by default SnackbarHost sits at the
-                    // bottom). We let Scaffold position the SnackbarHost at the
-                    // bottom and override alignment via padding in Box below.
+                    // Uses default Material3 positioning (bottom of the
+                    // Scaffold). The design spec asks for a top toast, but
+                    // Material3's SnackbarHost does not expose a first-class
+                    // top anchor — see decision #2 on the PR description. We
+                    // keep default positioning rather than reach for a
+                    // non-standard workaround.
                     Snackbar(snackbarData = data)
                 },
             )

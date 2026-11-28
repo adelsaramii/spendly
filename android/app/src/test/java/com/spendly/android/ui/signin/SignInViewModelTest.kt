@@ -233,6 +233,51 @@ class SignInViewModelTest {
     }
 
     @Test
+    fun `401 snackbar dismisses when user edits email (regression for PR #41 CQ major)`() =
+        runTest {
+            // Regression guard for the Snackbar-stays-visible bug fixed in the
+            // PR #41 CQ review: the Composable binds Snackbar visibility to
+            // `uiState.globalError` via a keyed LaunchedEffect, so this test
+            // asserts the key actually transitions back to null the moment the
+            // user types. Without that transition the LaunchedEffect would not
+            // restart and the Snackbar would stay on screen.
+            val vm = SignInViewModel(stubLoginRepo(LoginResult.InvalidCredentials))
+            vm.onEmailChanged("wrong@spendly.test")
+            vm.onPasswordChanged("wrong-password")
+            vm.onSubmit()
+            advanceUntilIdle()
+            assertEquals(
+                SignInGlobalError.InvalidCredentials,
+                vm.state.value.globalError,
+            )
+
+            vm.onEmailChanged("wrong@spendly.test!")
+
+            assertNull(
+                "globalError must clear on edit so the Snackbar LaunchedEffect cancels",
+                vm.state.value.globalError,
+            )
+        }
+
+    @Test
+    fun `401 snackbar dismisses when user edits password (regression for PR #41 CQ major)`() =
+        runTest {
+            val vm = SignInViewModel(stubLoginRepo(LoginResult.InvalidCredentials))
+            vm.onEmailChanged("wrong@spendly.test")
+            vm.onPasswordChanged("wrong-password")
+            vm.onSubmit()
+            advanceUntilIdle()
+            assertNotNull(vm.state.value.globalError)
+
+            vm.onPasswordChanged("wrong-password-again")
+
+            assertNull(
+                "globalError must clear on edit so the Snackbar LaunchedEffect cancels",
+                vm.state.value.globalError,
+            )
+        }
+
+    @Test
     fun `onSnackbarDismissed clears global error`() = runTest {
         val vm = SignInViewModel(stubLoginRepo(LoginResult.InvalidCredentials))
         vm.onEmailChanged("x@spendly.test")
