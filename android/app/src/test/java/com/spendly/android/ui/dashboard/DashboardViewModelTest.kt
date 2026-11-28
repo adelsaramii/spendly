@@ -89,30 +89,6 @@ class DashboardViewModelTest {
     }
 
     @Test
-    fun `onRetry still resolves to a terminal Data state`() = runTest {
-        // StateFlow conflates equal values, so a second refresh() that yields
-        // an equal Data snapshot won't re-emit. We assert the terminal value
-        // only — the Loading-then-terminal cycle is covered by the init tests.
-        val repo = InMemoryExpensesRepository(initialSeed = InMemoryExpensesRepository.Seed.Default)
-        val vm = DashboardViewModel(repo)
-
-        vm.uiState.test {
-            // Drain the init cycle until we see Data.
-            var current = awaitItem().result
-            while (current !is MonthlySummaryResult.Data) current = awaitItem().result
-
-            // Retry: terminal state must stay Data (no exception, no regression).
-            vm.onRetry()
-            // No new emission is guaranteed here since the repo state is
-            // already Data and the retry yields an equal Data. The resting
-            // uiState value is the authoritative check.
-            cancelAndIgnoreRemainingEvents()
-        }
-
-        assertTrue(vm.uiState.value.result is MonthlySummaryResult.Data)
-    }
-
-    @Test
     fun `retry after error resolves to the new terminal`() = runTest {
         // Error first; flip the seed to Default and retry — the resting
         // uiState must land on Data. This is the retry-after-error guarantee

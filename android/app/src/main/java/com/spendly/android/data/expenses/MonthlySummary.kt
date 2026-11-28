@@ -36,4 +36,4 @@ data class CategorySpend(
  * carry their assigned hue through the data layer — the API ships it on each
  * category record once the backend endpoint lands.
  */
-enum class CategoryHue { Rose, Ochre, Sage, Clay, Sky, Lilac }
+enum class CategoryHue { Rose, Ochre, Moss, Clay, Slate, Olive }

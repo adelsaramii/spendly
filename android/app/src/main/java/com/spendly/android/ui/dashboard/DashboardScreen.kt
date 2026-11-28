@@ -3,6 +3,7 @@
 package com.spendly.android.ui.dashboard
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -178,7 +179,6 @@ fun DashboardScreenContent(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
-                    .heightIn(min = 48.dp)
                     .testTag(DashboardTestTags.FAB)
                     .semantics { contentDescription = addExpenseLabel },
                 icon = {
@@ -318,6 +318,7 @@ private fun OfflineBanner() {
 private fun TotalCard(summary: MonthlySummary) {
     val label = stringResource(R.string.dashboard_total_label)
     val formatted = formatCurrency(summary.totalCents, summary.currencyCode)
+    val totalCd = stringResource(R.string.dashboard_total_cd_format, label, formatted)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -347,7 +348,7 @@ private fun TotalCard(summary: MonthlySummary) {
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .testTag(DashboardTestTags.TOTAL)
-                    .semantics { contentDescription = "$label $formatted" },
+                    .semantics { contentDescription = totalCd },
             )
         }
     }
@@ -463,18 +464,21 @@ private fun ErrorState(onRetry: () -> Unit) {
 
 /**
  * Deterministic mapping from the data-layer [CategoryHue] enum to a palette
- * color. Uses the Calm Wallet category tokens where they exist, filling the
- * remaining Sky / Lilac slots with the slate / rose variants (same palette
- * family, just not a dedicated hex). Paparazzi snapshots pin the mapping.
+ * color. Identity mapping onto the six Calm Wallet category tokens. Picks the
+ * light or dark palette at runtime via [isSystemInDarkTheme] so the swatches
+ * stay legible in both themes. Paparazzi snapshots pin the mapping.
  */
 @Composable
-private fun CategoryHue.toSwatchColor(): Color = when (this) {
-    CategoryHue.Rose -> SpendlyTokens.ColorsLight.categoryRose
-    CategoryHue.Ochre -> SpendlyTokens.ColorsLight.categoryOchre
-    CategoryHue.Sage -> SpendlyTokens.ColorsLight.categoryMoss
-    CategoryHue.Clay -> SpendlyTokens.ColorsLight.categoryClay
-    CategoryHue.Sky -> SpendlyTokens.ColorsLight.categorySlate
-    CategoryHue.Lilac -> SpendlyTokens.ColorsLight.categoryOlive
+private fun CategoryHue.toSwatchColor(): Color {
+    val dark = isSystemInDarkTheme()
+    return when (this) {
+        CategoryHue.Rose -> if (dark) SpendlyTokens.ColorsDark.categoryRose else SpendlyTokens.ColorsLight.categoryRose
+        CategoryHue.Ochre -> if (dark) SpendlyTokens.ColorsDark.categoryOchre else SpendlyTokens.ColorsLight.categoryOchre
+        CategoryHue.Moss -> if (dark) SpendlyTokens.ColorsDark.categoryMoss else SpendlyTokens.ColorsLight.categoryMoss
+        CategoryHue.Clay -> if (dark) SpendlyTokens.ColorsDark.categoryClay else SpendlyTokens.ColorsLight.categoryClay
+        CategoryHue.Slate -> if (dark) SpendlyTokens.ColorsDark.categorySlate else SpendlyTokens.ColorsLight.categorySlate
+        CategoryHue.Olive -> if (dark) SpendlyTokens.ColorsDark.categoryOlive else SpendlyTokens.ColorsLight.categoryOlive
+    }
 }
 
 /** Resolve the month label for the top app bar across every result branch. */

@@ -4,7 +4,6 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,7 +22,6 @@ import kotlinx.coroutines.flow.update
  * ```
  * Hilt's default binding uses [Seed.Default] — see `ExpensesModule`.
  */
-@Singleton
 class InMemoryExpensesRepository @Inject constructor(
     initialSeed: Seed = Seed.Default,
 ) : ExpensesRepository {
@@ -37,8 +35,11 @@ class InMemoryExpensesRepository @Inject constructor(
      */
     var seed: Seed = initialSeed
 
+    // Mimic production: even a successful summary briefly shows Loading
+    // so the Dashboard's skeleton frame is reachable in previews. The seed
+    // is resolved lazily by refresh(); initial state is always Loading.
     private val _state: MutableStateFlow<MonthlySummaryResult> =
-        MutableStateFlow(initialEmission(initialSeed))
+        MutableStateFlow(MonthlySummaryResult.Loading)
 
     override fun monthlySummary(): Flow<MonthlySummaryResult> = _state.asStateFlow()
 
@@ -55,16 +56,6 @@ class InMemoryExpensesRepository @Inject constructor(
      * enumerated in design spec scr_dashbrd1.
      */
     enum class Seed { Default, Empty, Error, Offline }
-
-    private fun initialEmission(seed: Seed): MonthlySummaryResult =
-        // Mimic production: even a successful summary briefly shows Loading
-        // so the Dashboard's skeleton frame is reachable in previews.
-        // For tests that need an immediately-terminal result, the test
-        // constructs the Data/Empty/... branch directly on the StateFlow.
-        MonthlySummaryResult.Loading.also { _ ->
-            // seed resolved lazily by refresh(); initial state is Loading
-            @Suppress("UNUSED_EXPRESSION") seed
-        }
 
     private fun terminalFor(seed: Seed): MonthlySummaryResult = when (seed) {
         Seed.Default -> MonthlySummaryResult.Data(sampleSummary(fromCache = false))
@@ -92,10 +83,10 @@ class InMemoryExpensesRepository @Inject constructor(
                 currencyCode = "USD",
                 categories = listOf(
                     CategorySpend("cat_housing", "Housing", 60_000L, CategoryHue.Clay),
-                    CategorySpend("cat_groceries", "Groceries", 28_450L, CategoryHue.Sage),
+                    CategorySpend("cat_groceries", "Groceries", 28_450L, CategoryHue.Moss),
                     CategorySpend("cat_dining", "Dining out", 18_200L, CategoryHue.Rose),
-                    CategorySpend("cat_transport", "Transport", 12_540L, CategoryHue.Sky),
-                    CategorySpend("cat_subs", "Subscriptions", 6_850L, CategoryHue.Lilac),
+                    CategorySpend("cat_transport", "Transport", 12_540L, CategoryHue.Slate),
+                    CategorySpend("cat_subs", "Subscriptions", 6_850L, CategoryHue.Olive),
                     CategorySpend("cat_misc", "Misc", 2_700L, CategoryHue.Ochre),
                 ),
                 fromCache = fromCache,

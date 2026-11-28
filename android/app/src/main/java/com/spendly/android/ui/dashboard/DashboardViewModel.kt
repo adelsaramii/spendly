@@ -6,12 +6,12 @@ import com.spendly.android.data.expenses.ExpensesRepository
 import com.spendly.android.data.expenses.MonthlySummaryResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -38,8 +38,8 @@ class DashboardViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(DashboardUiState())
     val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
 
-    private val _events = Channel<DashboardEvent>(Channel.BUFFERED)
-    val events: Flow<DashboardEvent> = _events.receiveAsFlow()
+    private val _events = MutableSharedFlow<DashboardEvent>(extraBufferCapacity = 1)
+    val events: SharedFlow<DashboardEvent> = _events.asSharedFlow()
 
     init {
         viewModelScope.launch {
@@ -57,11 +57,11 @@ class DashboardViewModel @Inject constructor(
 
     /** User tapped the FAB. */
     fun onAddExpenseTapped() {
-        viewModelScope.launch { _events.send(DashboardEvent.AddExpense) }
+        _events.tryEmit(DashboardEvent.AddExpense)
     }
 
     /** User tapped the settings cog in the top app bar. */
     fun onSettingsTapped() {
-        viewModelScope.launch { _events.send(DashboardEvent.Settings) }
+        _events.tryEmit(DashboardEvent.Settings)
     }
 }

@@ -13,7 +13,8 @@
     <string name="dashboard_total_label">Total this month</string>
     <string name="dashboard_loading_cd">Loading your dashboard</string>
     <string name="dashboard_empty_headline">No expenses yet this month</string>
-    <string name="dashboard_empty_body">Tap the + button to log your first</string>
+    <string name="dashboard_empty_body">Tap the + button to log your first expense</string>
+    <string name="dashboard_total_cd_format">%1$s: %2$s</string>
     <string name="dashboard_error_headline">Something went wrong</string>
     <string name="dashboard_error_retry">Try again</string>
     <string name="dashboard_offline_banner">Offline — showing saved snapshot</string>
