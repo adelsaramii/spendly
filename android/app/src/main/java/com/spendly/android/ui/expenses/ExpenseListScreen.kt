@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.spendly.android.R
 import com.spendly.android.data.expenses.CategoryHue
+import com.spendly.android.data.expenses.DayLabel
 import com.spendly.android.data.expenses.Expense
 import com.spendly.android.data.expenses.ExpenseDayGroup
 import com.spendly.android.data.expenses.ExpenseListResult
@@ -295,15 +296,15 @@ private fun DataState(
             stickyHeader(key = "header_${group.dateIso}") {
                 DayHeader(label = group.dayLabel, dateIso = group.dateIso)
             }
-            items(
+            itemsIndexed(
                 items = group.expenses,
-                key = { it.id },
-            ) { expense ->
+                key = { _, e -> e.id },
+            ) { index, expense ->
                 ExpenseRow(
                     expense = expense,
-                    onClick = { onExpenseTapped(expense.id) },
+                    onExpenseTapped = onExpenseTapped,
                 )
-                if (expense != group.expenses.last()) {
+                if (index < group.expenses.lastIndex) {
                     HorizontalDivider(
                         thickness = 1.dp,
                         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -315,7 +316,7 @@ private fun DataState(
 }
 
 @Composable
-private fun DayHeader(label: String, dateIso: String) {
+private fun DayHeader(label: DayLabel, dateIso: String) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -323,7 +324,7 @@ private fun DayHeader(label: String, dateIso: String) {
         color = MaterialTheme.colorScheme.background,
     ) {
         Text(
-            text = label,
+            text = label.toText(),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.SemiBold,
@@ -337,21 +338,38 @@ private fun DayHeader(label: String, dateIso: String) {
     }
 }
 
+/**
+ * Resolve a repository-emitted [DayLabel] into a displayable string. Keeps
+ * localisation at the UI boundary — the repository never holds a literal.
+ */
+@Composable
+private fun DayLabel.toText(): String = when (this) {
+    DayLabel.Today -> stringResource(R.string.expense_list_day_today)
+    DayLabel.Yesterday -> stringResource(R.string.expense_list_day_yesterday)
+    is DayLabel.Absolute -> formatted
+}
+
 @Composable
 private fun ExpenseRow(
     expense: Expense,
-    onClick: () -> Unit,
+    onExpenseTapped: (String) -> Unit,
 ) {
     val amount = formatCurrency(expense.amountCents, expense.currencyCode)
-    val dateDisplay = expense.dateIso
     val notePreview = expense.note?.take(60).orEmpty()
-    val rowCd = stringResource(
-        R.string.expense_row_cd_format,
-        expense.categoryName,
-        amount,
-        dateDisplay,
-        notePreview,
-    )
+    val rowCd = if (notePreview.isBlank()) {
+        stringResource(
+            R.string.expense_row_cd_format_no_note,
+            expense.categoryName,
+            amount,
+        )
+    } else {
+        stringResource(
+            R.string.expense_row_cd_format_with_note,
+            expense.categoryName,
+            amount,
+            notePreview,
+        )
+    }
     val swatch = expense.hueToken.toSwatchColor()
 
     Row(
@@ -359,7 +377,7 @@ private fun ExpenseRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .testTag(ExpenseListTestTags.ROW_PREFIX + expense.id)
-            .clickable(onClick = onClick)
+            .clickable { onExpenseTapped(expense.id) }
             .semantics {
                 role = Role.Button
                 contentDescription = rowCd

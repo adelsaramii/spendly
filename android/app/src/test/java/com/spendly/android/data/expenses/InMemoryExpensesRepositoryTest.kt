@@ -25,12 +25,12 @@ class InMemoryExpensesRepositoryTest {
 
         // Three groups: today, yesterday, a week ago.
         assertEquals(3, groups.size)
-        assertEquals("Today", groups[0].dayLabel)
+        assertEquals(DayLabel.Today, groups[0].dayLabel)
         assertEquals("2026-11-24", groups[0].dateIso)
-        assertEquals("Yesterday", groups[1].dayLabel)
+        assertEquals(DayLabel.Yesterday, groups[1].dayLabel)
         assertEquals("2026-11-23", groups[1].dateIso)
         // One week earlier was Tuesday 2026-11-17.
-        assertEquals("Tue 17 Nov", groups[2].dayLabel)
+        assertEquals(DayLabel.Absolute("Tue 17 Nov"), groups[2].dayLabel)
         assertEquals("2026-11-17", groups[2].dateIso)
     }
 

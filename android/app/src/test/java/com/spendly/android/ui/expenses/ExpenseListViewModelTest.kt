@@ -1,6 +1,7 @@
 package com.spendly.android.ui.expenses
 
 import app.cash.turbine.test
+import com.spendly.android.data.expenses.DayLabel
 import com.spendly.android.data.expenses.ExpenseListResult
 import com.spendly.android.data.expenses.InMemoryExpensesRepository
 import java.time.Clock
@@ -58,6 +59,10 @@ class ExpenseListViewModelTest {
             assertEquals(ExpenseListResult.Loading, awaitItem().result)
             val terminal = awaitItem().result
             assertTrue("Expected Data, got $terminal", terminal is ExpenseListResult.Data)
+            val data = terminal as ExpenseListResult.Data
+            assertEquals(3, data.groups.size)
+            assertEquals(DayLabel.Today, data.groups.first().dayLabel)
+            assertTrue(data.groups.first().expenses.isNotEmpty())
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -90,14 +95,19 @@ class ExpenseListViewModelTest {
         val vm = ExpenseListViewModel(backing)
 
         vm.uiState.test {
-            var current = awaitItem().result
-            while (current != ExpenseListResult.Error) current = awaitItem().result
+            assertEquals(ExpenseListResult.Loading, awaitItem().result)
+            assertEquals(ExpenseListResult.Error, awaitItem().result)
 
             backing.listSeed = InMemoryExpensesRepository.ListSeed.Default
             vm.onRetry()
 
+            // StateFlow may conflate the intermediate Loading between the
+            // retry's two updates; walk forward until we see the terminal
+            // Data, but never any state other than Loading or Data.
             var terminal = awaitItem().result
-            while (terminal !is ExpenseListResult.Data) terminal = awaitItem().result
+            while (terminal is ExpenseListResult.Loading) terminal = awaitItem().result
+            assertTrue("Expected Data, got $terminal", terminal is ExpenseListResult.Data)
+            assertTrue((terminal as ExpenseListResult.Data).groups.isNotEmpty())
             cancelAndIgnoreRemainingEvents()
         }
     }

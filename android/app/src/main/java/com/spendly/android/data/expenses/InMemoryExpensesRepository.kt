@@ -250,13 +250,15 @@ class InMemoryExpensesRepository @Inject constructor(
          * the fixture builder above can resolve all three dates against the
          * same anchor; see [sampleExpenseList].
          */
-        fun formatDayLabel(date: LocalDate, today: LocalDate): String {
+        fun formatDayLabel(date: LocalDate, today: LocalDate): DayLabel {
             val yesterday = today.minusDays(1)
             return when (date) {
-                today -> "Today"
-                yesterday -> "Yesterday"
-                else -> date.format(
-                    DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault()),
+                today -> DayLabel.Today
+                yesterday -> DayLabel.Yesterday
+                else -> DayLabel.Absolute(
+                    date.format(
+                        DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault()),
+                    ),
                 )
             }
         }

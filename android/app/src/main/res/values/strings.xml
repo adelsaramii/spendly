@@ -94,5 +94,6 @@
     <string name="expense_list_error_headline">Couldn\'t load your expenses.</string>
     <string name="expense_list_error_body">Check your connection, then pull down to refresh.</string>
     <string name="expense_list_error_retry">Try again</string>
-    <string name="expense_row_cd_format">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="expense_row_cd_format_with_note">%1$s, %2$s, %3$s</string>
+    <string name="expense_row_cd_format_no_note">%1$s, %2$s</string>
 </resources>

@@ -59,10 +59,23 @@ data class Expense(
 /**
  * A group of [Expense]s sharing a single calendar day. The [dayLabel] is
  * resolved by the repository against an injected [java.time.Clock] so unit
- * tests and Paparazzi can pin "Today" / "Yesterday" deterministically.
+ * tests and Paparazzi can pin "Today" / "Yesterday" deterministically. The
+ * UI tier localises [DayLabel.Today] / [DayLabel.Yesterday] via `stringResource`.
  */
 data class ExpenseDayGroup(
-    val dayLabel: String,
+    val dayLabel: DayLabel,
     val dateIso: String,
     val expenses: List<Expense>,
 )
+
+/**
+ * The display label the Expense List puts on top of each day group. Kept as
+ * a sealed type so the repository stays locale-agnostic — the composable
+ * resolves [Today] / [Yesterday] through `R.string.expense_list_day_*` while
+ * [Absolute] carries an already-formatted date for anything older than a day.
+ */
+sealed interface DayLabel {
+    data object Today : DayLabel
+    data object Yesterday : DayLabel
+    data class Absolute(val formatted: String) : DayLabel
+}
