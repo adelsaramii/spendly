@@ -2,6 +2,7 @@ package com.spendly.android.ui.register
 
 import app.cash.turbine.test
 import com.spendly.android.data.auth.AuthRepository
+import com.spendly.android.data.auth.LoginResult
 import com.spendly.android.data.auth.RegisterResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -178,6 +179,9 @@ class RegisterViewModelTest {
                 calls++
                 return RegisterResult.Success
             }
+
+            override suspend fun login(email: String, password: String): LoginResult =
+                error("login not used in RegisterViewModelTest")
         }
         val vm = RegisterViewModel(countingRepo)
         vm.onEmailChanged("sam@example.com")
@@ -229,5 +233,8 @@ class RegisterViewModelTest {
                 password: String,
                 currencyCode: String,
             ): RegisterResult = result
+
+            override suspend fun login(email: String, password: String): LoginResult =
+                error("login not used in RegisterViewModelTest")
         }
 }
