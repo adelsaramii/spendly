@@ -7,7 +7,6 @@
     <string name="splash_error_message">Couldn\'t reach your account. Check your connection and try again.</string>
     <string name="splash_retry_label">Try again</string>
     <string name="dashboard_stub">Dashboard — stub</string>
-    <string name="forgot_password_stub">Forgot password — stub</string>
 
     <!-- Sign in (scr_signin01) -->
     <string name="signin_heading">Sign in to Spendly</string>
@@ -50,4 +49,18 @@
     <string name="register_error_network">Couldn\'t reach the server. Check your connection and tap retry.</string>
 
     <string name="register_error_summary_label">Fix the following before continuing:</string>
+
+    <!-- Forgot password (scr_forgot01) -->
+    <string name="forgot_heading">Reset your password</string>
+    <string name="forgot_body">Enter the email you signed up with and we\'ll send a reset link.</string>
+    <string name="forgot_email_label">Email</string>
+    <string name="forgot_submit">Send reset link</string>
+    <string name="forgot_submitting">Sending reset link</string>
+    <string name="forgot_back_link">Back to sign in</string>
+    <string name="forgot_email_error_invalid">Enter a valid email.</string>
+    <string name="forgot_error_network">Couldn\'t reach the server. Check your connection and tap retry.</string>
+    <string name="forgot_error_retry_action">Retry</string>
+    <string name="forgot_success_heading">Check your inbox.</string>
+    <string name="forgot_success_body">If this email is on file, a reset link is on its way. It can take a minute.</string>
+    <string name="forgot_success_icon_description">Email sent confirmation</string>
 </resources>

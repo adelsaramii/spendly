@@ -33,6 +33,20 @@ interface AuthRepository {
         email: String,
         password: String,
     ): LoginResult
+
+    /**
+     * Request a password-reset email (scr_forgot01).
+     *
+     * The server always responds `202 Accepted` regardless of whether the
+     * email matches a real account — this is deliberate: branching on a
+     * "not found" result would open an account-enumeration side channel.
+     * The repository therefore only exposes two outcomes: [PasswordResetResult.Success]
+     * (the server accepted the request; the user is told the email is on its
+     * way *if* the address is on file) and [PasswordResetResult.NetworkError].
+     *
+     * @param email trimmed email the user typed
+     */
+    suspend fun requestPasswordReset(email: String): PasswordResetResult
 }
 
 /** Outcome of a register attempt as the ViewModel sees it. */
@@ -57,4 +71,24 @@ sealed interface LoginResult {
 
     /** Could not reach the server (no network, timeout, DNS, 5xx). */
     data object NetworkError : LoginResult
+}
+
+/**
+ * Outcome of a password-reset request.
+ *
+ * NOTE there is intentionally no "email not found" case. The server always
+ * returns 202 when it receives a syntactically valid request, so we cannot
+ * — and must not — tell the client whether the address was on file. The
+ * confirmation copy ("If this email is on file, a reset link is on its
+ * way.") is deliberately vague for the same reason.
+ */
+sealed interface PasswordResetResult {
+    /**
+     * Server accepted the request (202). Always this for valid requests,
+     * regardless of whether the email actually matches an account.
+     */
+    data object Success : PasswordResetResult
+
+    /** Could not reach the server (no network, timeout, DNS, 5xx). */
+    data object NetworkError : PasswordResetResult
 }

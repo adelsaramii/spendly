@@ -3,6 +3,7 @@ package com.spendly.android.ui.signin
 import app.cash.turbine.test
 import com.spendly.android.data.auth.AuthRepository
 import com.spendly.android.data.auth.LoginResult
+import com.spendly.android.data.auth.PasswordResetResult
 import com.spendly.android.data.auth.RegisterResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -208,6 +209,9 @@ class SignInViewModelTest {
 
             override suspend fun login(email: String, password: String): LoginResult =
                 currentResult
+
+            override suspend fun requestPasswordReset(email: String): PasswordResetResult =
+                error("requestPasswordReset not used in SignInViewModelTest")
         }
         val vm = SignInViewModel(repo)
         vm.onEmailChanged("valid@spendly.test")
@@ -334,6 +338,9 @@ class SignInViewModelTest {
 
             override suspend fun login(email: String, password: String): LoginResult =
                 result
+
+            override suspend fun requestPasswordReset(email: String): PasswordResetResult =
+                error("requestPasswordReset not used in SignInViewModelTest")
         }
 
     private fun countingRepo(onLogin: () -> Unit): AuthRepository =
@@ -348,5 +355,8 @@ class SignInViewModelTest {
                 onLogin()
                 return LoginResult.Success
             }
+
+            override suspend fun requestPasswordReset(email: String): PasswordResetResult =
+                error("requestPasswordReset not used in SignInViewModelTest")
         }
 }

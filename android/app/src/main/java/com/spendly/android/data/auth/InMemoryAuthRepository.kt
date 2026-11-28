@@ -61,6 +61,18 @@ class InMemoryAuthRepository @Inject constructor() : AuthRepository {
         }
     }
 
+    override suspend fun requestPasswordReset(email: String): PasswordResetResult {
+        delay(SIMULATED_LATENCY_MS)
+        // Account-enumeration guard: there is deliberately NO "email not
+        // found" branch. The server would return 202 either way; this
+        // in-memory fixture mirrors that by returning Success for every
+        // email except the dedicated offline fixture.
+        return when (email.trim().lowercase()) {
+            EMAIL_OFFLINE_FIXTURE -> PasswordResetResult.NetworkError
+            else -> PasswordResetResult.Success
+        }
+    }
+
     companion object {
         private const val SIMULATED_LATENCY_MS: Long = 400
         internal const val EMAIL_TAKEN_FIXTURE: String = "taken@spendly.test"
