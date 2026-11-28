@@ -7,8 +7,8 @@ Multi-user personal expense tracker. Users log expenses (amount, category, date,
 Modular monolith, three deployable artifacts:
 
 - `backend/` — Spring Boot (Java 21) REST API backed by PostgreSQL 16
-- `pwa/` — React 18 + Vite installable PWA
-- `android/` — Kotlin + Jetpack Compose native app
+- `pwa/` — React 18 + Vite installable PWA (see [`pwa/README.md`](pwa/README.md))
+- `android/` — Kotlin + Jetpack Compose native app (see [`android/README.md`](android/README.md))
 
 All clients talk to the backend over HTTPS REST at `/api/v1/*` with Bearer JWT auth.
 
