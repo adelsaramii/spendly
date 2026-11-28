@@ -120,7 +120,6 @@ fun SettingsScreen(
     val state by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val categoriesPlaceholder = stringResource(R.string.settings_placeholder_categories)
     val aboutPlaceholder = stringResource(R.string.settings_placeholder_about)
     val signOutPlaceholder = stringResource(R.string.settings_placeholder_sign_out)
     val currencyUpdatedToast = stringResource(R.string.currency_updated_toast)
@@ -129,10 +128,11 @@ fun SettingsScreen(
         viewModel.events.collect { event ->
             when (event) {
                 SettingsEvent.NavigateToCurrencyPicker -> onNavigateToCurrencyPicker()
-                SettingsEvent.NavigateToCategories -> {
-                    onNavigateToCategories()
-                    snackbarHostState.showSnackbar(categoriesPlaceholder)
-                }
+                // Categories now has a real destination (scr_catlist1
+                // ships in story_khqdkjl3), so we no longer show a
+                // placeholder Snackbar. About + Sign out are still
+                // snackbar-only until their tickets land.
+                SettingsEvent.NavigateToCategories -> onNavigateToCategories()
                 SettingsEvent.NavigateToAbout -> {
                     onNavigateToAbout()
                     snackbarHostState.showSnackbar(aboutPlaceholder)
