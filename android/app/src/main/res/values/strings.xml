@@ -167,6 +167,39 @@
     <string name="edit_expense_updated_toast">Updated.</string>
     <string name="edit_expense_deleted_toast">Deleted.</string>
 
+    <!-- Categories (scr_catlist1) -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_back_cd">Back</string>
+    <string name="categories_add_action">Add category</string>
+    <string name="categories_loading_cd">Loading your categories</string>
+    <string name="categories_empty_headline">No categories yet.</string>
+    <string name="categories_empty_body">Add one to start grouping your expenses.</string>
+    <string name="categories_error_headline">Couldn\'t load your categories.</string>
+    <string name="categories_error_body">Check your connection, then pull down to refresh.</string>
+    <string name="categories_error_retry">Try again</string>
+    <string name="categories_row_overflow_cd_format">More actions for %1$s</string>
+    <string name="categories_row_rename">Rename</string>
+    <string name="categories_row_delete">Delete</string>
+    <string name="categories_row_cd_format">%1$s category</string>
+    <string name="categories_add_dialog_title">Add category</string>
+    <string name="categories_rename_dialog_title">Rename category</string>
+    <string name="categories_name_label">Category name</string>
+    <string name="categories_error_name_required">Enter a name.</string>
+    <string name="categories_error_name_duplicate">A category with this name already exists.</string>
+    <string name="categories_dialog_cancel">Cancel</string>
+    <string name="categories_dialog_add">Add</string>
+    <string name="categories_dialog_save">Save</string>
+    <string name="categories_delete_dialog_title">Delete this category?</string>
+    <string name="categories_delete_dialog_body">Expenses using it will keep their amount and date but lose their category.</string>
+    <string name="categories_delete_dialog_confirm">Delete</string>
+    <string name="categories_delete_dialog_sheet_cd">Delete category confirmation</string>
+    <string name="categories_error_add_network">Couldn\'t add this category. Check your connection and try again.</string>
+    <string name="categories_error_add_server">Couldn\'t add this category. Please try again.</string>
+    <string name="categories_error_rename_network">Couldn\'t rename this category. Check your connection and try again.</string>
+    <string name="categories_error_rename_server">Couldn\'t rename this category. Please try again.</string>
+    <string name="categories_error_delete_network">Couldn\'t delete this category. Check your connection and try again.</string>
+    <string name="categories_error_delete_server">Couldn\'t delete this category. Please try again.</string>
+
     <!-- Currency picker (scr_crncy001) -->
     <string name="currency_title">Currency</string>
     <string name="currency_back_cd">Back</string>

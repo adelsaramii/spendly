@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.spendly.android.ui.categories.CategoriesScreen
 import com.spendly.android.ui.expenses.add.AddExpenseScreen
 import com.spendly.android.ui.expenses.edit.EditExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
@@ -64,6 +65,14 @@ object SpendlyRoutes {
      * (Settings) can render the "Currency updated." toast on return.
      */
     const val CURRENCY_PICKER = "settings/currency"
+
+    /**
+     * Categories list (scr_catlist1). Pushed on top of Settings via
+     * `int_set2cat1`. Full-screen route so the back arrow pops back to
+     * Settings; renders over the bottom nav bar (same tradeoff as the
+     * Currency picker + Add / Edit Expense).
+     */
+    const val CATEGORIES = "settings/categories"
 
     /**
      * SavedStateHandle key the Currency picker sets to `true` on a
@@ -169,6 +178,11 @@ fun SpendlyNavGraph() {
                         launchSingleTop = true
                     }
                 },
+                onNavigateToCategories = {
+                    navController.navigate(SpendlyRoutes.CATEGORIES) {
+                        launchSingleTop = true
+                    }
+                },
                 // Route the currency-updated flag down from the shared
                 // APP_SHELL savedStateHandle (which is what the Currency
                 // picker writes to on commit — it's the picker's
@@ -207,19 +221,23 @@ fun SpendlyNavGraph() {
             )
         }
         composable(SpendlyRoutes.SETTINGS) { entry ->
-            // Categories / About destinations and the real logout path
-            // still ship in follow-up tickets (story_khqdkjl3,
-            // story_zlaej1za). The host Snackbar inside SettingsScreen
-            // surfaces a placeholder on every tap, so passing no-op
-            // lambdas for those keeps the outer graph honest until
-            // those PRs land. Currency picker is live.
+            // About destination and the real logout path still ship in
+            // follow-up tickets (story_zlaej1za). The host Snackbar
+            // inside SettingsScreen surfaces a placeholder on every
+            // tap, so passing no-op lambdas for those keeps the outer
+            // graph honest until those PRs land. Currency picker +
+            // Categories are live.
             SettingsScreen(
                 onNavigateToCurrencyPicker = {
                     navController.navigate(SpendlyRoutes.CURRENCY_PICKER) {
                         launchSingleTop = true
                     }
                 },
-                onNavigateToCategories = {},
+                onNavigateToCategories = {
+                    navController.navigate(SpendlyRoutes.CATEGORIES) {
+                        launchSingleTop = true
+                    }
+                },
                 onNavigateToAbout = {},
                 onSignOutRequested = {},
                 currencyUpdatedFlow = entry.savedStateHandle
@@ -245,6 +263,11 @@ fun SpendlyNavGraph() {
                         ?.set(SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY, true)
                     navController.popBackStack()
                 },
+            )
+        }
+        composable(SpendlyRoutes.CATEGORIES) {
+            CategoriesScreen(
+                onNavigateBack = { navController.popBackStack() },
             )
         }
     }

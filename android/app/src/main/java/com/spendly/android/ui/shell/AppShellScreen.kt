@@ -41,7 +41,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.spendly.android.R
-import com.spendly.android.ui.categories.CategoriesStubScreen
+import com.spendly.android.ui.categories.CategoriesScreen
 import com.spendly.android.ui.dashboard.DashboardScreen
 import com.spendly.android.ui.expenses.ExpenseListScreen
 import com.spendly.android.ui.settings.SettingsScreen
@@ -125,6 +125,7 @@ fun AppShellScreen(
     onNavigateToAddExpense: () -> Unit,
     onNavigateToEditExpense: (String) -> Unit,
     onNavigateToCurrencyPicker: () -> Unit,
+    onNavigateToCategories: () -> Unit,
     currencyUpdatedFlow: kotlinx.coroutines.flow.StateFlow<Boolean>,
     onCurrencyUpdatedConsumed: () -> Unit,
     modifier: Modifier = Modifier,
@@ -158,20 +159,31 @@ fun AppShellScreen(
                     onAddExpenseTapped = onNavigateToAddExpense,
                 )
             }
-            composable(ShellRoutes.CATEGORIES) { CategoriesStubScreen() }
+            composable(ShellRoutes.CATEGORIES) {
+                // Bottom-nav Categories tab: renders the same screen as
+                // the Settings → Categories route but passes `null` for
+                // `onNavigateBack` so CategoriesScreen omits its
+                // top-bar back arrow (sibling tab destinations
+                // Dashboard / Expenses / Settings share this
+                // bare-top-bar treatment — tabs are roots, not pushes).
+                // The Settings Categories row still routes to the
+                // outer-graph Categories destination which passes a
+                // real popBackStack lambda.
+                CategoriesScreen(onNavigateBack = null)
+            }
             composable(ShellRoutes.SETTINGS) {
-                // Categories / About destinations and the real logout path
-                // still ship in follow-up tickets (story_khqdkjl3,
-                // story_zlaej1za). Currency picker is live and routes up
-                // to the outer graph so it renders over the bottom nav
-                // bar (same tradeoff as Add / Edit Expense). The
+                // Categories destination now routes up to the outer
+                // graph so it renders over the bottom nav bar (same
+                // tradeoff as Add / Edit Expense). About + the real
+                // logout path still ship in follow-up tickets
+                // (story_zlaej1za). Currency picker is live. The
                 // "Currency updated." toast flag is forwarded from the
                 // outer APP_SHELL entry's savedStateHandle because the
                 // picker writes there when popping — the shell's own
                 // inner Settings entry is a different graph.
                 SettingsScreen(
                     onNavigateToCurrencyPicker = onNavigateToCurrencyPicker,
-                    onNavigateToCategories = {},
+                    onNavigateToCategories = onNavigateToCategories,
                     onNavigateToAbout = {},
                     onSignOutRequested = {},
                     currencyUpdatedFlow = currencyUpdatedFlow,
