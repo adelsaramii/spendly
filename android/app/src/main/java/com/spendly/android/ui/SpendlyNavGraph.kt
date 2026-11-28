@@ -10,6 +10,7 @@ import com.spendly.android.ui.expenses.add.AddExpenseScreen
 import com.spendly.android.ui.expenses.edit.EditExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
+import com.spendly.android.ui.settings.SettingsScreen
 import com.spendly.android.ui.shell.AppShellScreen
 import com.spendly.android.ui.signin.SignInScreen
 import com.spendly.android.ui.splash.SplashScreen
@@ -45,6 +46,15 @@ object SpendlyRoutes {
     const val EDIT_EXPENSE_ARG_ID = "expenseId"
     const val EDIT_EXPENSE = "expenses/edit/{$EDIT_EXPENSE_ARG_ID}"
     fun editExpenseRoute(expenseId: String): String = "expenses/edit/$expenseId"
+
+    /**
+     * Top-level Settings route (scr_settng01). The primary entry point
+     * is the bottom-nav Settings tab inside the shell, but exposing a
+     * top-level `/settings` route lets the Dashboard's TopAppBar cog
+     * (int_das2set1 in the design spec) deep-link into the screen
+     * without going through the shell's tab machinery.
+     */
+    const val SETTINGS = "settings"
 }
 
 @Composable
@@ -157,6 +167,20 @@ fun SpendlyNavGraph() {
                 onDismiss = { navController.popBackStack() },
                 onSaved = { navController.popBackStack() },
                 onDeleted = { navController.popBackStack() },
+            )
+        }
+        composable(SpendlyRoutes.SETTINGS) {
+            // Currency / Categories / About destinations and the real
+            // logout path all ship in follow-up tickets (story_f5ciyw89,
+            // story_khqdkjl3, story_zlaej1za). The host Snackbar inside
+            // SettingsScreen already surfaces a placeholder on every
+            // tap, so passing no-op lambdas here keeps the outer graph
+            // honest until those PRs land.
+            SettingsScreen(
+                onNavigateToCurrencyPicker = {},
+                onNavigateToCategories = {},
+                onNavigateToAbout = {},
+                onSignOutRequested = {},
             )
         }
     }
