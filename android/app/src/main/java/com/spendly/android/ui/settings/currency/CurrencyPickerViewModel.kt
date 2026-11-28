@@ -200,6 +200,7 @@ class CurrencyPickerViewModel @Inject constructor(
                     it.copy(
                         selectedCode = previous,
                         pendingCode = null,
+                        previousSelected = null,
                         errorToast = CurrencyErrorToast.SaveFailed,
                     )
                 }

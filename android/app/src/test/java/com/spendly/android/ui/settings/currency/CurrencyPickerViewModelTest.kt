@@ -241,6 +241,10 @@ class CurrencyPickerViewModelTest {
             state.selectedCode,
         )
         assertNull(state.pendingCode)
+        assertNull(
+            "previousSelected must be cleared on error rollback, matching the Success branch",
+            state.previousSelected,
+        )
         assertEquals(CurrencyErrorToast.SaveFailed, state.errorToast)
     }
 
@@ -256,6 +260,7 @@ class CurrencyPickerViewModelTest {
 
         val state = sut.state.value
         assertEquals("USD", state.selectedCode)
+        assertNull(state.previousSelected)
         assertEquals(CurrencyErrorToast.SaveFailed, state.errorToast)
     }
 
