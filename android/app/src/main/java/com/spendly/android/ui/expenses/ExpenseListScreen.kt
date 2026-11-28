@@ -160,6 +160,12 @@ fun ExpenseListScreenContent(
                 }
             }
         },
+        // Quick-Add FAB (story_qpqqn1dd / AC ac_7134e2ae): tapping emits
+        // ExpenseListEvent.AddExpense which the stateful ExpenseListScreen
+        // routes to the outer NavGraph's ADD_EXPENSE destination. The
+        // compact circle variant is used here (vs the Dashboard's
+        // extended FAB with label) because the list view is denser and
+        // the icon-only FAB is the convention for secondary screens.
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddExpenseTapped,

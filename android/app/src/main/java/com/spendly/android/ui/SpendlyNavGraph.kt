@@ -33,10 +33,13 @@ object SpendlyRoutes {
     const val APP_SHELL = "app-shell"
 
     /**
-     * Add Expense form (scr_addexpn1). Shipped as a full-screen route for
-     * this slice; will upgrade to a ModalBottomSheet once the Quick-Add FAB
-     * ticket (story_qpqqn1dd) lands and we need the sheet dismissal
-     * behaviour.
+     * Add Expense form (scr_addexpn1). Shipped as a full-screen route.
+     * The Quick-Add FAB on Dashboard + Expenses (story_qpqqn1dd,
+     * AC ac_7134e2ae) navigates here via `onNavigateToAddExpense` → the
+     * outer NavGraph's ADD_EXPENSE destination. A future refactor may
+     * swap this for a ModalBottomSheet for a more dismiss-friendly
+     * entry, but the AC ("Tapping FAB navigates to Add Expense") is met
+     * by the full-screen route today.
      */
     const val ADD_EXPENSE = "add-expense"
 

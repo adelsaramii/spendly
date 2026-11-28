@@ -171,6 +171,12 @@ fun DashboardScreenContent(
                 ),
             )
         },
+        // Quick-Add FAB (story_qpqqn1dd / AC ac_7134e2ae): tapping emits
+        // DashboardEvent.AddExpense which the stateful DashboardScreen
+        // routes to the outer NavGraph's ADD_EXPENSE destination. Lives in
+        // the Scaffold's floatingActionButton slot so system-bar + bottom-
+        // nav insets apply automatically and the FAB never overlaps the
+        // AppShell NavigationBar below.
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onAddExpenseTapped,
