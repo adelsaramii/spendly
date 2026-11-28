@@ -102,10 +102,10 @@
     <string name="settings_confirm_cancel">Cancel</string>
     <string name="settings_confirm_sign_out">Sign out</string>
     <string name="settings_confirm_sheet_cd">Sign out confirmation</string>
+    <string name="settings_confirm_error">Couldn\'t sign you out. Check your connection and try again.</string>
     <string name="settings_placeholder_currency">Currency picker — coming soon.</string>
     <string name="settings_placeholder_categories">Categories — coming soon.</string>
     <string name="settings_placeholder_about">About — coming soon.</string>
-    <string name="settings_placeholder_sign_out">Sign-out — coming soon.</string>
 
     <!-- Expense list (scr_explist1) -->
     <string name="expense_list_title">Expenses</string>

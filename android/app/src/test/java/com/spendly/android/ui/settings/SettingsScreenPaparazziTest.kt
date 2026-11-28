@@ -90,4 +90,48 @@ class SettingsScreenPaparazziTest {
             }
         }
     }
+
+    /**
+     * story_xeb1e5fg snapshot: when the destructive confirm is tapped the
+     * dialog swaps the "Log out" label for an indeterminate spinner and
+     * disables both buttons. This locks in the in-flight pixels so a
+     * regression in the ConfirmSignOutDialog's loading branch is caught
+     * at review time.
+     */
+    @Test
+    fun settings_logoutConfirmDialog_showsDestructiveConfirm() {
+        paparazzi.snapshot {
+            SpendlyTheme {
+                SettingsContent(
+                    state = defaultDataState().copy(
+                        signOutDialogOpen = true,
+                        signOutInProgress = true,
+                    ),
+                    onCurrencyTap = {}, onCategoriesTap = {}, onAboutTap = {},
+                    onSignOutTap = {}, onDismissSignOut = {}, onConfirmSignOut = {},
+                )
+            }
+        }
+    }
+
+    /**
+     * story_xeb1e5fg snapshot: when the logout call fails the dialog
+     * stays open with an inline error line and the destructive button
+     * re-enables so the user can retry.
+     */
+    @Test
+    fun settings_logoutConfirmDialog_showsErrorAfterFailure() {
+        paparazzi.snapshot {
+            SpendlyTheme {
+                SettingsContent(
+                    state = defaultDataState().copy(
+                        signOutDialogOpen = true,
+                        signOutErrorVisible = true,
+                    ),
+                    onCurrencyTap = {}, onCategoriesTap = {}, onAboutTap = {},
+                    onSignOutTap = {}, onDismissSignOut = {}, onConfirmSignOut = {},
+                )
+            }
+        }
+    }
 }

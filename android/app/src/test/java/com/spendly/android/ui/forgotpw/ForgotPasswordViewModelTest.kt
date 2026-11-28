@@ -3,8 +3,10 @@ package com.spendly.android.ui.forgotpw
 import app.cash.turbine.test
 import com.spendly.android.data.auth.AuthRepository
 import com.spendly.android.data.auth.LoginResult
+import com.spendly.android.data.auth.LogoutResult
 import com.spendly.android.data.auth.PasswordResetResult
 import com.spendly.android.data.auth.RegisterResult
+import com.spendly.android.data.auth.SessionState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -160,6 +162,9 @@ class ForgotPasswordViewModelTest {
         // Flips the stub mid-test so retry can succeed where the first try failed.
         var currentResult: PasswordResetResult = PasswordResetResult.NetworkError
         val repo = object : AuthRepository {
+            override val sessionState: kotlinx.coroutines.flow.Flow<SessionState> =
+                kotlinx.coroutines.flow.MutableStateFlow(SessionState.Authenticated)
+
             override suspend fun register(
                 email: String,
                 password: String,
@@ -171,6 +176,9 @@ class ForgotPasswordViewModelTest {
 
             override suspend fun requestPasswordReset(email: String): PasswordResetResult =
                 currentResult
+
+            override suspend fun logout(): LogoutResult =
+                error("logout not used in ForgotPasswordViewModelTest")
         }
         val vm = ForgotPasswordViewModel(repo)
         vm.onEmailChanged("sam@example.com")
@@ -297,6 +305,9 @@ class ForgotPasswordViewModelTest {
      */
     private fun stubRepo(result: PasswordResetResult): AuthRepository =
         object : AuthRepository {
+            override val sessionState: kotlinx.coroutines.flow.Flow<SessionState> =
+                kotlinx.coroutines.flow.MutableStateFlow(SessionState.Authenticated)
+
             override suspend fun register(
                 email: String,
                 password: String,
@@ -308,10 +319,16 @@ class ForgotPasswordViewModelTest {
 
             override suspend fun requestPasswordReset(email: String): PasswordResetResult =
                 result
+
+            override suspend fun logout(): LogoutResult =
+                error("logout not used in ForgotPasswordViewModelTest")
         }
 
     private fun countingRepo(onRequestReset: () -> Unit): AuthRepository =
         object : AuthRepository {
+            override val sessionState: kotlinx.coroutines.flow.Flow<SessionState> =
+                kotlinx.coroutines.flow.MutableStateFlow(SessionState.Authenticated)
+
             override suspend fun register(
                 email: String,
                 password: String,
@@ -325,5 +342,8 @@ class ForgotPasswordViewModelTest {
                 onRequestReset()
                 return PasswordResetResult.Success
             }
+
+            override suspend fun logout(): LogoutResult =
+                error("logout not used in ForgotPasswordViewModelTest")
         }
 }

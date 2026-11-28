@@ -1,6 +1,12 @@
 package com.spendly.android.ui.settings
 
 import app.cash.turbine.test
+import com.spendly.android.data.auth.AuthRepository
+import com.spendly.android.data.auth.LoginResult
+import com.spendly.android.data.auth.LogoutResult
+import com.spendly.android.data.auth.PasswordResetResult
+import com.spendly.android.data.auth.RegisterResult
+import com.spendly.android.data.auth.SessionState
 import com.spendly.android.data.settings.InMemorySettingsRepository
 import com.spendly.android.data.settings.SetCurrencyResult
 import com.spendly.android.data.settings.SettingsRepository
@@ -8,6 +14,7 @@ import com.spendly.android.data.settings.SettingsResult
 import com.spendly.android.data.settings.UserPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,9 +40,11 @@ import org.junit.Test
  *   - initial Loading frame
  *   - Loading -> Data projection with hydrated rows
  *   - Loading -> Error projection with "—" placeholder rows
- *   - Sign-out tap opens the dialog
- *   - Dismiss closes the dialog without firing an event
- *   - Confirm fires SignOutRequested + closes the dialog
+ *   - Sign-out tap opens the dialog + does not run the logout call
+ *   - Cancel closes the dialog without a write
+ *   - Confirm clears the session and emits NavigateToSignIn
+ *   - Logout network error keeps the dialog open with an inline error
+ *   - Second confirm while a logout is in flight is dropped
  *   - Rows dispatch the correct one-shot nav events
  *
  * A fake [SettingsRepository] is used instead of the in-memory stub so
@@ -73,8 +82,49 @@ class SettingsViewModelTest {
         fun emit(result: SettingsResult) { _state.update { result } }
     }
 
-    private fun vm(repo: SettingsRepository = FakeSettingsRepository()): SettingsViewModel =
-        SettingsViewModel(settingsRepository = repo)
+    /**
+     * Fake [AuthRepository] that lets each test decide the outcome of a
+     * logout call + exposes a counter of invocations. Only the logout
+     * surface is exercised here; the other methods throw so a test that
+     * accidentally calls into them fails loud instead of silently
+     * returning a stub value.
+     */
+    private class FakeAuthRepository(
+        private val logoutResult: LogoutResult = LogoutResult.Success,
+    ) : AuthRepository {
+        private val _session =
+            MutableStateFlow<SessionState>(SessionState.Authenticated)
+        override val sessionState: Flow<SessionState> = _session.asStateFlow()
+
+        var logoutCalls: Int = 0
+            private set
+
+        override suspend fun register(
+            email: String,
+            password: String,
+            currencyCode: String,
+        ): RegisterResult = error("register not used in SettingsViewModelTest")
+
+        override suspend fun login(email: String, password: String): LoginResult =
+            error("login not used in SettingsViewModelTest")
+
+        override suspend fun requestPasswordReset(email: String): PasswordResetResult =
+            error("requestPasswordReset not used in SettingsViewModelTest")
+
+        override suspend fun logout(): LogoutResult {
+            logoutCalls++
+            if (logoutResult is LogoutResult.Success) {
+                _session.value = SessionState.SignedOut
+            }
+            return logoutResult
+        }
+    }
+
+    private fun vm(
+        repo: SettingsRepository = FakeSettingsRepository(),
+        auth: AuthRepository = FakeAuthRepository(),
+    ): SettingsViewModel =
+        SettingsViewModel(settingsRepository = repo, authRepository = auth)
 
     @Test
     fun `initial state is Loading with default rows and no dialog`() = runTest(testDispatcher) {
@@ -139,20 +189,38 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `onSignOutTapped opens the confirm dialog without emitting`() = runTest(testDispatcher) {
-        val sut = vm()
-        runCurrent()
+    fun `tapping logout opens confirm dialog and does not clear session yet`() =
+        runTest(testDispatcher) {
+            // ac_1ad292d2 split-brain: the tap must open the confirmation,
+            // NOT immediately clear the session. A one-tap destructive
+            // action is the bug this test guards against.
+            val auth = FakeAuthRepository()
+            val sut = vm(auth = auth)
+            runCurrent()
 
-        sut.events.test {
-            sut.onSignOutTapped()
-            expectNoEvents()
+            sut.events.test {
+                sut.onSignOutTapped()
+                expectNoEvents()
+            }
+            assertTrue(
+                "Confirm dialog must open on the first tap",
+                sut.state.value.signOutDialogOpen,
+            )
+            assertFalse(
+                "Dialog opens in resting state — no in-flight call yet",
+                sut.state.value.signOutInProgress,
+            )
+            assertEquals(
+                "Logout must not run until the destructive button is confirmed",
+                0,
+                auth.logoutCalls,
+            )
         }
-        assertTrue(sut.state.value.signOutDialogOpen)
-    }
 
     @Test
-    fun `onDismissSignOut closes the dialog without emitting`() = runTest(testDispatcher) {
-        val sut = vm()
+    fun `cancelling logout dismisses dialog without a write`() = runTest(testDispatcher) {
+        val auth = FakeAuthRepository()
+        val sut = vm(auth = auth)
         runCurrent()
         sut.onSignOutTapped()
         assertTrue(sut.state.value.signOutDialogOpen)
@@ -162,25 +230,92 @@ class SettingsViewModelTest {
             expectNoEvents()
         }
         assertFalse(sut.state.value.signOutDialogOpen)
+        assertEquals(
+            "Cancel must never reach the repository",
+            0,
+            auth.logoutCalls,
+        )
     }
 
     @Test
-    fun `onConfirmSignOut emits SignOutRequested and closes the dialog`() =
+    fun `confirming logout clears session and emits NavigateToSignIn`() =
         runTest(testDispatcher) {
-            val sut = vm()
+            // ac_d9dc2503: session cleared. ac_d5d6482f: host routes to
+            // Sign-in. Turbine is used to assert the exact event — the
+            // SharedFlow replays nothing, so an `expectNoEvents` before
+            // the emission would false-positive; we only assert the
+            // awaitItem().
+            val auth = FakeAuthRepository(logoutResult = LogoutResult.Success)
+            val sut = vm(auth = auth)
             runCurrent()
             sut.onSignOutTapped()
             assertTrue(sut.state.value.signOutDialogOpen)
 
             sut.events.test {
                 sut.onConfirmSignOut()
-                assertEquals(SettingsEvent.SignOutRequested, awaitItem())
+                advanceUntilIdle()
+                assertEquals(SettingsEvent.NavigateToSignIn, awaitItem())
             }
+
+            assertEquals(1, auth.logoutCalls)
+            val state = sut.state.value
             assertFalse(
-                "Dialog must close before the host handles the event",
-                sut.state.value.signOutDialogOpen,
+                "Dialog must close once the session has been cleared",
+                state.signOutDialogOpen,
             )
+            assertFalse(state.signOutInProgress)
+            assertFalse(state.signOutErrorVisible)
         }
+
+    @Test
+    fun `logout network error leaves dialog open with error line and allows retry`() =
+        runTest(testDispatcher) {
+            val auth = FakeAuthRepository(logoutResult = LogoutResult.NetworkError)
+            val sut = vm(auth = auth)
+            runCurrent()
+            sut.onSignOutTapped()
+
+            sut.events.test {
+                sut.onConfirmSignOut()
+                advanceUntilIdle()
+                expectNoEvents()
+            }
+
+            val state = sut.state.value
+            assertTrue(
+                "Dialog must stay open so the user can retry",
+                state.signOutDialogOpen,
+            )
+            assertTrue(
+                "Error line must be visible after a failed attempt",
+                state.signOutErrorVisible,
+            )
+            assertFalse(
+                "In-flight flag must clear once the result comes back",
+                state.signOutInProgress,
+            )
+            assertEquals(1, auth.logoutCalls)
+        }
+
+    @Test
+    fun `second confirm while a logout is in flight is ignored`() = runTest(testDispatcher) {
+        val auth = FakeAuthRepository(logoutResult = LogoutResult.Success)
+        val sut = vm(auth = auth)
+        runCurrent()
+        sut.onSignOutTapped()
+
+        // Fire twice without pumping the dispatcher between calls — the
+        // VM must short-circuit the second call via the in-flight guard.
+        sut.onConfirmSignOut()
+        sut.onConfirmSignOut()
+        advanceUntilIdle()
+
+        assertEquals(
+            "In-flight guard must drop the second confirm",
+            1,
+            auth.logoutCalls,
+        )
+    }
 
     @Test
     fun `onCurrencyTapped emits NavigateToCurrencyPicker`() = runTest(testDispatcher) {

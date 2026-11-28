@@ -26,6 +26,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -80,6 +81,8 @@ object SettingsTestTags {
     const val CONFIRM_DIALOG = "settings-confirm-dialog"
     const val CONFIRM_CANCEL = "settings-confirm-cancel"
     const val CONFIRM_SIGN_OUT = "settings-confirm-sign-out"
+    const val CONFIRM_PROGRESS = "settings-confirm-progress"
+    const val CONFIRM_ERROR = "settings-confirm-error"
 }
 
 /**
@@ -103,7 +106,7 @@ fun SettingsScreen(
     onNavigateToCurrencyPicker: () -> Unit,
     onNavigateToCategories: () -> Unit,
     onNavigateToAbout: () -> Unit,
-    onSignOutRequested: () -> Unit,
+    onNavigateToSignIn: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
     /**
      * Nav-result flag: true after the Currency picker commits a new
@@ -121,7 +124,6 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val aboutPlaceholder = stringResource(R.string.settings_placeholder_about)
-    val signOutPlaceholder = stringResource(R.string.settings_placeholder_sign_out)
     val currencyUpdatedToast = stringResource(R.string.currency_updated_toast)
 
     LaunchedEffect(Unit) {
@@ -130,17 +132,16 @@ fun SettingsScreen(
                 SettingsEvent.NavigateToCurrencyPicker -> onNavigateToCurrencyPicker()
                 // Categories now has a real destination (scr_catlist1
                 // ships in story_khqdkjl3), so we no longer show a
-                // placeholder Snackbar. About + Sign out are still
-                // snackbar-only until their tickets land.
+                // placeholder Snackbar. About is still snackbar-only
+                // until its ticket lands. Logout (story_xeb1e5fg) is
+                // live: NavigateToSignIn routes the host to the Sign-in
+                // screen after the repository has cleared the session.
                 SettingsEvent.NavigateToCategories -> onNavigateToCategories()
                 SettingsEvent.NavigateToAbout -> {
                     onNavigateToAbout()
                     snackbarHostState.showSnackbar(aboutPlaceholder)
                 }
-                SettingsEvent.SignOutRequested -> {
-                    onSignOutRequested()
-                    snackbarHostState.showSnackbar(signOutPlaceholder)
-                }
+                SettingsEvent.NavigateToSignIn -> onNavigateToSignIn()
             }
         }
     }
@@ -228,6 +229,8 @@ fun SettingsContent(
 
     if (state.signOutDialogOpen) {
         ConfirmSignOutDialog(
+            inProgress = state.signOutInProgress,
+            errorVisible = state.signOutErrorVisible,
             onCancel = onDismissSignOut,
             onConfirm = onConfirmSignOut,
         )
@@ -567,9 +570,18 @@ private fun SignOutButton(onTap: () -> Unit) {
  * destructive Sign out in the dismissButton slot. Button colouring
  * uses the same quiet-clay destructive swatch as the footer button
  * so the two destructive affordances read consistently.
+ *
+ * In-progress and error states ride along the dialog itself so the
+ * user never loses the confirmation context: while the logout call is
+ * in flight Cancel is disabled and the destructive button swaps its
+ * label for an indeterminate progress indicator; if the call fails the
+ * dialog stays open with an inline retry-prompt line and the
+ * destructive button re-enables.
  */
 @Composable
 private fun ConfirmSignOutDialog(
+    inProgress: Boolean,
+    errorVisible: Boolean,
     onCancel: () -> Unit,
     onConfirm: () -> Unit,
 ) {
@@ -578,6 +590,7 @@ private fun ConfirmSignOutDialog(
     val cancelLabel = stringResource(R.string.settings_confirm_cancel)
     val signOutLabel = stringResource(R.string.settings_confirm_sign_out)
     val sheetCd = stringResource(R.string.settings_confirm_sheet_cd)
+    val errorLine = stringResource(R.string.settings_confirm_error)
 
     val destructiveColor: Color = SpendlyTokens.ColorsLight.feedbackWarningFg
 
@@ -597,14 +610,28 @@ private fun ConfirmSignOutDialog(
             )
         },
         text = {
-            Text(
-                text = body,
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Column {
+                Text(
+                    text = body,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (errorVisible) {
+                    Spacer(modifier = Modifier.size(SpendlyTokens.spacing.space2))
+                    Text(
+                        text = errorLine,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier
+                            .testTag(SettingsTestTags.CONFIRM_ERROR)
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+            }
         },
         confirmButton = {
             OutlinedButton(
                 onClick = onCancel,
+                enabled = !inProgress,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag(SettingsTestTags.CONFIRM_CANCEL),
@@ -615,6 +642,7 @@ private fun ConfirmSignOutDialog(
         dismissButton = {
             Button(
                 onClick = onConfirm,
+                enabled = !inProgress,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = destructiveColor,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -623,7 +651,17 @@ private fun ConfirmSignOutDialog(
                     .heightIn(min = 48.dp)
                     .testTag(SettingsTestTags.CONFIRM_SIGN_OUT),
             ) {
-                Text(signOutLabel)
+                if (inProgress) {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .testTag(SettingsTestTags.CONFIRM_PROGRESS),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 2.dp,
+                    )
+                } else {
+                    Text(signOutLabel)
+                }
             }
         },
     )
@@ -704,6 +742,36 @@ private fun SettingsConfirmSignOutPreview() {
     SpendlyTheme {
         SettingsContent(
             state = previewDataState().copy(signOutDialogOpen = true),
+            onCurrencyTap = {}, onCategoriesTap = {}, onAboutTap = {},
+            onSignOutTap = {}, onDismissSignOut = {}, onConfirmSignOut = {},
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFF6F1E7L)
+@Composable
+private fun SettingsConfirmSignOutInProgressPreview() {
+    SpendlyTheme {
+        SettingsContent(
+            state = previewDataState().copy(
+                signOutDialogOpen = true,
+                signOutInProgress = true,
+            ),
+            onCurrencyTap = {}, onCategoriesTap = {}, onAboutTap = {},
+            onSignOutTap = {}, onDismissSignOut = {}, onConfirmSignOut = {},
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFF6F1E7L)
+@Composable
+private fun SettingsConfirmSignOutErrorPreview() {
+    SpendlyTheme {
+        SettingsContent(
+            state = previewDataState().copy(
+                signOutDialogOpen = true,
+                signOutErrorVisible = true,
+            ),
             onCurrencyTap = {}, onCategoriesTap = {}, onAboutTap = {},
             onSignOutTap = {}, onDismissSignOut = {}, onConfirmSignOut = {},
         )

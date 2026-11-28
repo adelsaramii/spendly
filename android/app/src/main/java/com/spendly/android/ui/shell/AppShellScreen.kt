@@ -126,6 +126,7 @@ fun AppShellScreen(
     onNavigateToEditExpense: (String) -> Unit,
     onNavigateToCurrencyPicker: () -> Unit,
     onNavigateToCategories: () -> Unit,
+    onNavigateToSignIn: () -> Unit,
     currencyUpdatedFlow: kotlinx.coroutines.flow.StateFlow<Boolean>,
     onCurrencyUpdatedConsumed: () -> Unit,
     modifier: Modifier = Modifier,
@@ -174,18 +175,19 @@ fun AppShellScreen(
             composable(ShellRoutes.SETTINGS) {
                 // Categories destination now routes up to the outer
                 // graph so it renders over the bottom nav bar (same
-                // tradeoff as Add / Edit Expense). About + the real
-                // logout path still ship in follow-up tickets
-                // (story_zlaej1za). Currency picker is live. The
-                // "Currency updated." toast flag is forwarded from the
-                // outer APP_SHELL entry's savedStateHandle because the
-                // picker writes there when popping — the shell's own
-                // inner Settings entry is a different graph.
+                // tradeoff as Add / Edit Expense). About still ships
+                // in a follow-up ticket; the Snackbar placeholder
+                // inside SettingsScreen covers it. Logout
+                // (story_xeb1e5fg) is live: NavigateToSignIn bubbles
+                // up through onNavigateToSignIn so the OUTER graph can
+                // wipe its back stack and route to Sign-in — the
+                // shell's own NavController doesn't know about the
+                // Sign-in destination. Currency picker is live.
                 SettingsScreen(
                     onNavigateToCurrencyPicker = onNavigateToCurrencyPicker,
                     onNavigateToCategories = onNavigateToCategories,
                     onNavigateToAbout = {},
-                    onSignOutRequested = {},
+                    onNavigateToSignIn = onNavigateToSignIn,
                     currencyUpdatedFlow = currencyUpdatedFlow,
                     onCurrencyUpdatedConsumed = onCurrencyUpdatedConsumed,
                 )

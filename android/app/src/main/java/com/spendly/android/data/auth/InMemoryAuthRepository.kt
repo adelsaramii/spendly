@@ -3,6 +3,9 @@ package com.spendly.android.data.auth
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Stub [AuthRepository] used while the real backend wiring lands.
@@ -20,12 +23,26 @@ import kotlinx.coroutines.delay
  *  - any email == `network@fail.test`     → [LoginResult.NetworkError]
  *  - anything else                        → [LoginResult.InvalidCredentials]
  *
+ * Logout:
+ *  - Clears [AuthTokenStore] and flips the [sessionState] to SignedOut.
+ *  - Returns [LogoutResult.Success] after the simulated latency.
+ *  - If the backing [AuthTokenStore.clearRefreshToken] throws, the
+ *    exception is caught and surfaced as [LogoutResult.NetworkError]
+ *    so the dialog can keep the retry button enabled.
+ *
  * The 400 ms simulated latency is small enough to keep the Register / Sign-in
  * screens responsive on a device, but long enough that the loading state is
  * observable to users and screenshot tests.
  */
 @Singleton
-class InMemoryAuthRepository @Inject constructor() : AuthRepository {
+class InMemoryAuthRepository @Inject constructor(
+    private val authTokenStore: AuthTokenStore,
+) : AuthRepository {
+
+    private val _sessionState =
+        MutableStateFlow<SessionState>(SessionState.Authenticated)
+
+    override val sessionState: Flow<SessionState> = _sessionState.asStateFlow()
 
     override suspend fun register(
         email: String,
@@ -70,6 +87,37 @@ class InMemoryAuthRepository @Inject constructor() : AuthRepository {
         return when (email.trim().lowercase()) {
             EMAIL_OFFLINE_FIXTURE -> PasswordResetResult.NetworkError
             else -> PasswordResetResult.Success
+        }
+    }
+
+    /**
+     * Clear the local refresh token and flip [sessionState] to SignedOut.
+     * The session flip happens AFTER the token clear succeeds so a
+     * mid-write crash leaves both representations consistent; on failure
+     * neither is mutated.
+     *
+     * TODO(task_kkibvrbo): When real auth lands, this must clear every per-user
+     * singleton cache (Settings / Categories / Expenses). Today the stub fixtures
+     * share a single demo@spendly.app row across all four @Singleton repos so the
+     * next-user leak is hidden, but as soon as the backend starts returning a real
+     * user id per session this becomes a CWE-613 (Insufficient Session Expiration)
+     * on multi-user devices. Options: scope the repos to a Hilt UserComponent,
+     * expose an explicit `reset()` on each repo and call them here, or restart the
+     * process via Process.killProcess(Process.myPid()) on sign-out.
+     */
+    override suspend fun logout(): LogoutResult {
+        delay(SIMULATED_LATENCY_MS)
+        return try {
+            authTokenStore.clearRefreshToken()
+            _sessionState.value = SessionState.SignedOut
+            LogoutResult.Success
+        } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+            // DataStore wraps IO errors in its own IOException subclass; a
+            // broad catch keeps the fallback deterministic without pulling
+            // the IO types into the repository boundary. The session flag
+            // is NOT flipped — the next retry must observe the authenticated
+            // state so the dialog can surface the error inline.
+            LogoutResult.NetworkError
         }
     }
 

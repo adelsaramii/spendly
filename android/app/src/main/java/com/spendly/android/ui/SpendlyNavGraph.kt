@@ -183,6 +183,17 @@ fun SpendlyNavGraph() {
                         launchSingleTop = true
                     }
                 },
+                onNavigateToSignIn = {
+                    // Logout path from the shell's Settings tab. Wipe the
+                    // outer back stack (including the shell itself) so
+                    // system Back from Sign-in cannot re-enter the
+                    // authenticated session — ac_d5d6482f / ac_d9dc2503.
+                    navController.navigate(SpendlyRoutes.SIGN_IN) {
+                        // TODO(task_kkibvrbo): FLAG_SECURE / setRecentsScreenshotEnabled(false) when real auth lands so the recents thumbnail is not a signed-in snapshot.
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
                 // Route the currency-updated flag down from the shared
                 // APP_SHELL savedStateHandle (which is what the Currency
                 // picker writes to on commit — it's the picker's
@@ -221,12 +232,12 @@ fun SpendlyNavGraph() {
             )
         }
         composable(SpendlyRoutes.SETTINGS) { entry ->
-            // About destination and the real logout path still ship in
-            // follow-up tickets (story_zlaej1za). The host Snackbar
-            // inside SettingsScreen surfaces a placeholder on every
-            // tap, so passing no-op lambdas for those keeps the outer
-            // graph honest until those PRs land. Currency picker +
-            // Categories are live.
+            // About destination still ships in a follow-up ticket. The
+            // host Snackbar inside SettingsScreen surfaces a placeholder
+            // for About. Currency picker + Categories are live. Logout
+            // (story_xeb1e5fg) is live: NavigateToSignIn clears the
+            // entire back stack and lands on the Sign-in route so the
+            // user can't press Back to re-enter the authenticated shell.
             SettingsScreen(
                 onNavigateToCurrencyPicker = {
                     navController.navigate(SpendlyRoutes.CURRENCY_PICKER) {
@@ -239,7 +250,18 @@ fun SpendlyNavGraph() {
                     }
                 },
                 onNavigateToAbout = {},
-                onSignOutRequested = {},
+                onNavigateToSignIn = {
+                    navController.navigate(SpendlyRoutes.SIGN_IN) {
+                        // `popUpTo(0) { inclusive = true }` wipes the
+                        // outer back stack (shell + settings + any
+                        // nested entries) so system Back from Sign-in
+                        // cannot re-enter the authenticated session —
+                        // ac_d5d6482f / ac_d9dc2503.
+                        // TODO(task_kkibvrbo): FLAG_SECURE / setRecentsScreenshotEnabled(false) when real auth lands so the recents thumbnail is not a signed-in snapshot.
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
                 currencyUpdatedFlow = entry.savedStateHandle
                     .getStateFlow(
                         SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
