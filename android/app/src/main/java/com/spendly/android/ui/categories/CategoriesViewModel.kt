@@ -278,6 +278,10 @@ class CategoriesViewModel @Inject constructor(
             return
         }
         // No-op: same name as original -> close without a network call.
+        // Case-only edits (e.g. "Housing" -> "HOUSING") intentionally
+        // fall through to the repo call — upper-case-ing a label is a
+        // real user intent, not a bug, so we let it persist rather
+        // than silently discard it.
         if (trimmed.equals(dialog.categoryOriginalName, ignoreCase = false)) {
             _state.update { it.copy(pendingDialog = null) }
             return

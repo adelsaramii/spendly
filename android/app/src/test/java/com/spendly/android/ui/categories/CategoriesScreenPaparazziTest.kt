@@ -43,7 +43,7 @@ class CategoriesScreenPaparazziTest {
         mode = CategoriesMode.Data(sixBuiltIns),
     )
 
-    private fun render(state: CategoriesUiState) {
+    private fun render(state: CategoriesUiState, onBack: (() -> Unit)? = {}) {
         paparazzi.snapshot {
             SpendlyTheme {
                 CategoriesContent(
@@ -57,7 +57,7 @@ class CategoriesScreenPaparazziTest {
                     onConfirmRename = {},
                     onConfirmDelete = {},
                     onRetry = {},
-                    onBack = {},
+                    onBack = onBack,
                 )
             }
         }
@@ -66,6 +66,17 @@ class CategoriesScreenPaparazziTest {
     @Test
     fun categories_default_rendersSixBuiltIns() {
         render(defaultState())
+    }
+
+    /**
+     * Shell-mode variant: when CategoriesScreen is the bottom-nav tab
+     * destination (not pushed from Settings), `onBack` is null so the
+     * top-bar back arrow is omitted. Sibling tabs (Dashboard / Expenses /
+     * Settings) share this bare-top-bar treatment.
+     */
+    @Test
+    fun categories_default_rendersWithoutBackArrow() {
+        render(defaultState(), onBack = null)
     }
 
     @Test

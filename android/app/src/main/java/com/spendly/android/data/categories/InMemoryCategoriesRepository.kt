@@ -2,6 +2,7 @@ package com.spendly.android.data.categories
 
 import androidx.annotation.VisibleForTesting
 import com.spendly.android.data.expenses.CategoryHue
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -106,8 +107,12 @@ class InMemoryCategoriesRepository @Inject constructor() : CategoriesRepository 
 
         val hue = PALETTE[hueCursor.mod(PALETTE.size)]
         hueCursor += 1
+        // Use a UUID suffix so add -> delete -> add within the same
+        // session can never recycle an id (the real server mints ids,
+        // this stub mimics that uniqueness contract). `hueCursor` is
+        // kept strictly for palette rotation.
         val newCategory = Category(
-            id = "cat_new_" + (hueCursor).toString(),
+            id = "cat_new_" + UUID.randomUUID().toString().take(8),
             name = trimmed,
             hue = hue,
             isBuiltIn = false,

@@ -161,12 +161,15 @@ fun AppShellScreen(
             }
             composable(ShellRoutes.CATEGORIES) {
                 // Bottom-nav Categories tab: renders the same screen as
-                // the Settings → Categories route but suppresses the
-                // back signal (tab destinations are not pop-able — the
-                // bottom bar owns navigation here). The Settings
-                // Categories row still routes to the outer-graph
-                // Categories destination which handles back properly.
-                CategoriesScreen(onNavigateBack = {})
+                // the Settings → Categories route but passes `null` for
+                // `onNavigateBack` so CategoriesScreen omits its
+                // top-bar back arrow (sibling tab destinations
+                // Dashboard / Expenses / Settings share this
+                // bare-top-bar treatment — tabs are roots, not pushes).
+                // The Settings Categories row still routes to the
+                // outer-graph Categories destination which passes a
+                // real popBackStack lambda.
+                CategoriesScreen(onNavigateBack = null)
             }
             composable(ShellRoutes.SETTINGS) {
                 // Categories destination now routes up to the outer

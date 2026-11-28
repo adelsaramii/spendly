@@ -72,6 +72,7 @@ import com.spendly.android.data.expenses.CategoryHue
 import com.spendly.android.ui.theme.SpendlyTheme
 import com.spendly.android.ui.theme.SpendlyTokens
 import com.spendly.android.ui.theme.toSwatchColor
+import kotlinx.coroutines.delay
 
 /** Test tags used by UI + screenshot tests on scr_catlist1. */
 object CategoriesTestTags {
@@ -113,15 +114,17 @@ object CategoriesTestTags {
  */
 @Composable
 fun CategoriesScreen(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)? = null,
     viewModel: CategoriesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(Unit) {
-        viewModel.events.collect { event ->
-            when (event) {
-                CategoriesEvent.BackRequested -> onNavigateBack()
+    LaunchedEffect(onNavigateBack) {
+        if (onNavigateBack != null) {
+            viewModel.events.collect { event ->
+                when (event) {
+                    CategoriesEvent.BackRequested -> onNavigateBack()
+                }
             }
         }
     }
@@ -137,7 +140,7 @@ fun CategoriesScreen(
         onConfirmRename = viewModel::onConfirmRename,
         onConfirmDelete = viewModel::onConfirmDelete,
         onRetry = viewModel::onRetry,
-        onBack = viewModel::onBackRequested,
+        onBack = if (onNavigateBack != null) viewModel::onBackRequested else null,
         onTransientErrorShown = viewModel::onTransientErrorShown,
     )
 }
@@ -160,7 +163,7 @@ fun CategoriesContent(
     onConfirmRename: () -> Unit,
     onConfirmDelete: () -> Unit,
     onRetry: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onTransientErrorShown: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -192,17 +195,19 @@ fun CategoriesContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier
-                            .testTag(CategoriesTestTags.BACK)
-                            .semantics { contentDescription = backCd },
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onBackground,
-                        )
+                    if (onBack != null) {
+                        IconButton(
+                            onClick = onBack,
+                            modifier = Modifier
+                                .testTag(CategoriesTestTags.BACK)
+                                .semantics { contentDescription = backCd },
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onBackground,
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -248,13 +253,19 @@ fun CategoriesContent(
         null -> Unit
     }
 
-    // The transient-error surface is a simple inline banner above the
-    // list; the host (nav graph) is responsible for any Snackbar
-    // treatment. We expose `onTransientErrorShown` so a future Snackbar
-    // host can consume the signal, but the banner renders inline in the
-    // meantime so Paparazzi can snapshot it.
-    @Suppress("UNUSED_EXPRESSION")
-    onTransientErrorShown
+    // Auto-dismiss the transient-error banner after the Material
+    // Snackbar-default short-duration beat (matches the Snackbar
+    // precedent in Settings / SignIn / ForgotPassword). The banner
+    // renders inline above the list so Paparazzi can snapshot it, but
+    // after the keyed delay we call `onTransientErrorShown` so the VM
+    // clears `transientError` and the host doesn't accumulate stale
+    // errors.
+    if (state.transientError != null) {
+        LaunchedEffect(state.transientError) {
+            delay(TRANSIENT_ERROR_DURATION_MS)
+            onTransientErrorShown()
+        }
+    }
 }
 
 @Composable
@@ -827,6 +838,13 @@ private fun ConfirmDeleteCategoryDialog(
 private const val SKELETON_ROW_COUNT: Int = 3
 private const val SKELETON_ALPHA: Float = 0.24f
 private const val DIVIDER_ALPHA: Float = 0.4f
+
+/**
+ * Transient-error banner auto-dismiss duration (ms). Matches Material's
+ * `SnackbarDuration.Short` (~4s) — same beat as Settings' Snackbars so
+ * the whole app shares a consistent toast cadence.
+ */
+private const val TRANSIENT_ERROR_DURATION_MS: Long = 4000L
 
 // -----------------------------------------------------------------------------
 // Previews
