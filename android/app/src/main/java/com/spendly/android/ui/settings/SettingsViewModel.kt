@@ -2,6 +2,8 @@ package com.spendly.android.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.spendly.android.data.auth.AuthRepository
+import com.spendly.android.data.auth.LogoutResult
 import com.spendly.android.data.settings.SettingsRepository
 import com.spendly.android.data.settings.SettingsResult
 import com.spendly.android.data.settings.UserPreferences
@@ -72,6 +74,19 @@ data class SettingsUiState(
     val rows: List<SettingsRowData> = DEFAULT_ROWS,
     /** Whether the sign-out AlertDialog is currently open. */
     val signOutDialogOpen: Boolean = false,
+    /**
+     * Logout request in flight. When true the confirm button is disabled +
+     * swapped for an indeterminate progress indicator. Cancel is
+     * disabled too so the dialog can't be dismissed mid-call and leave
+     * the local session half-cleared.
+     */
+    val signOutInProgress: Boolean = false,
+    /**
+     * `true` if the previous logout attempt failed. The dialog renders
+     * a short retry-prompt line and keeps the confirm button enabled so
+     * the user can try again. Cleared at the start of each retry.
+     */
+    val signOutErrorVisible: Boolean = false,
 ) {
     companion object {
         /**
@@ -116,12 +131,13 @@ sealed interface SettingsEvent {
     data object NavigateToAbout : SettingsEvent
 
     /**
-     * User confirmed Sign out in the AlertDialog. Host clears the
-     * session and routes to Sign In — but the actual logout API wiring
-     * lands in story_zlaej1za, so the current host shows a Snackbar
-     * placeholder.
+     * User confirmed Sign out and the session has been cleared. Host
+     * routes to [com.spendly.android.ui.SpendlyRoutes.SIGN_IN] and pops
+     * the entire back stack (ac_d5d6482f / ac_d9dc2503). The underlying
+     * [com.spendly.android.data.auth.AuthRepository.sessionState] has
+     * already transitioned to SignedOut by the time this event fires.
      */
-    data object SignOutRequested : SettingsEvent
+    data object NavigateToSignIn : SettingsEvent
 }
 
 /**
@@ -135,12 +151,15 @@ sealed interface SettingsEvent {
  *    screen renders Loading first, then hydrates when the repo emits.
  *  - The sign-out flow is a two-step confirm pattern mirroring
  *    EditExpense's delete flow: tap opens an AlertDialog, Cancel closes,
- *    Confirm emits a one-shot [SettingsEvent.SignOutRequested] and
- *    closes the dialog so the host can run the destructive action.
+ *    Confirm runs the repository logout. On success the dialog closes
+ *    and a one-shot [SettingsEvent.NavigateToSignIn] fires so the host
+ *    can wipe the back stack. On failure the dialog stays open with an
+ *    inline error so the user can retry.
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SettingsUiState())
@@ -172,24 +191,74 @@ class SettingsViewModel @Inject constructor(
         _events.tryEmit(SettingsEvent.NavigateToAbout)
     }
 
-    /** User tapped the "Sign out" footer button. Opens the confirm dialog. */
+    /**
+     * User tapped the "Sign out" footer button. Opens the confirm dialog.
+     * Starts with no in-flight work and no prior error so a fresh tap
+     * after a cancelled error attempt doesn't resurrect the error line.
+     */
     fun onSignOutTapped() {
-        _state.update { it.copy(signOutDialogOpen = true) }
-    }
-
-    /** User tapped Cancel inside the confirm dialog. Closes without emitting. */
-    fun onDismissSignOut() {
-        _state.update { it.copy(signOutDialogOpen = false) }
+        _state.update {
+            it.copy(
+                signOutDialogOpen = true,
+                signOutInProgress = false,
+                signOutErrorVisible = false,
+            )
+        }
     }
 
     /**
-     * User tapped the destructive confirm. Closes the dialog and emits a
-     * one-shot event so the host can run the real logout (currently a
-     * Snackbar placeholder — story_zlaej1za owns the full flow).
+     * User tapped Cancel inside the confirm dialog. Closes without
+     * emitting. Ignored while a logout is in flight so the
+     * repository's clear-and-flip transaction can complete atomically.
+     */
+    fun onDismissSignOut() {
+        if (_state.value.signOutInProgress) return
+        _state.update {
+            it.copy(
+                signOutDialogOpen = false,
+                signOutErrorVisible = false,
+            )
+        }
+    }
+
+    /**
+     * User tapped the destructive confirm. Marks the dialog as in-flight,
+     * calls [AuthRepository.logout], and on success closes the dialog +
+     * emits [SettingsEvent.NavigateToSignIn] so the host can wipe the
+     * back stack and route to Sign-in (ac_d5d6482f / ac_d9dc2503).
+     * On failure the dialog stays open with an inline error line so the
+     * user can retry without re-navigating.
      */
     fun onConfirmSignOut() {
-        _state.update { it.copy(signOutDialogOpen = false) }
-        _events.tryEmit(SettingsEvent.SignOutRequested)
+        if (_state.value.signOutInProgress) return
+        _state.update {
+            it.copy(
+                signOutInProgress = true,
+                signOutErrorVisible = false,
+            )
+        }
+        viewModelScope.launch {
+            when (authRepository.logout()) {
+                LogoutResult.Success -> {
+                    _state.update {
+                        it.copy(
+                            signOutDialogOpen = false,
+                            signOutInProgress = false,
+                            signOutErrorVisible = false,
+                        )
+                    }
+                    _events.tryEmit(SettingsEvent.NavigateToSignIn)
+                }
+                LogoutResult.NetworkError -> {
+                    _state.update {
+                        it.copy(
+                            signOutInProgress = false,
+                            signOutErrorVisible = true,
+                        )
+                    }
+                }
+            }
+        }
     }
 
     /**

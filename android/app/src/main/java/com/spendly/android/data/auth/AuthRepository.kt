@@ -1,5 +1,7 @@
 package com.spendly.android.data.auth
 
+import kotlinx.coroutines.flow.Flow
+
 /**
  * Thin auth-boundary the Register / Sign-in flows call into.
  *
@@ -8,8 +10,20 @@ package com.spendly.android.data.auth
  * [InMemoryAuthRepository] simulates the outcomes the design spec cares about:
  *  - Register: success, 409 (email taken), network error.
  *  - Login:    success, 401 (invalid credentials), network error.
+ *  - Logout:   success, network error (best-effort — local session always clears).
  */
 interface AuthRepository {
+
+    /**
+     * Current session state. Starts in [SessionState.Authenticated] because
+     * the only code path reaching Settings today has already passed the
+     * splash token probe; the Sign-in / Register flows will flip this
+     * once they wire their success paths through the repository. The
+     * logout flow transitions this to [SessionState.SignedOut] and is
+     * the sole behavioural contract this story
+     * (story_xeb1e5fg / ac_d9dc2503) tests.
+     */
+    val sessionState: Flow<SessionState>
     /**
      * Attempt to register a new account.
      *
@@ -47,6 +61,21 @@ interface AuthRepository {
      * @param email trimmed email the user typed
      */
     suspend fun requestPasswordReset(email: String): PasswordResetResult
+
+    /**
+     * Sign the user out of the current device session (story_xeb1e5fg).
+     *
+     *  - Clears the local refresh token so a cold start routes to Sign-in
+     *    (ac_d9dc2503).
+     *  - Flips [sessionState] to [SessionState.SignedOut].
+     *  - Returns [LogoutResult.Success] once the local write completes.
+     *    A future network-backed implementation will best-effort hit the
+     *    server's revoke endpoint and surface [LogoutResult.NetworkError]
+     *    only when the local clear itself fails — the user's UX
+     *    expectation ("I tapped Log out and I am logged out") always
+     *    wins over a transient server miss.
+     */
+    suspend fun logout(): LogoutResult
 }
 
 /** Outcome of a register attempt as the ViewModel sees it. */
@@ -71,6 +100,36 @@ sealed interface LoginResult {
 
     /** Could not reach the server (no network, timeout, DNS, 5xx). */
     data object NetworkError : LoginResult
+}
+
+/**
+ * Current authentication state surfaced to feature screens. Only two
+ * terminal values today — a richer "refresh in flight" branch will be
+ * added when the token-refresh ticket (task_whkrcpuz) lands.
+ */
+sealed interface SessionState {
+    /** A refresh token is held; the user is signed in. */
+    data object Authenticated : SessionState
+
+    /** No refresh token; cold starts land on Sign-in. */
+    data object SignedOut : SessionState
+}
+
+/** Outcome of a logout attempt as the ViewModel sees it. */
+sealed interface LogoutResult {
+    /**
+     * Local session cleared. The ViewModel routes to Sign-in as soon as
+     * it observes this. The server-side revoke call (when it exists)
+     * is fire-and-forget and must not block this outcome.
+     */
+    data object Success : LogoutResult
+
+    /**
+     * Could not clear the local session (disk full, DataStore corruption,
+     * etc). The dialog keeps the destructive button enabled so the user
+     * can retry; the UI surfaces a transient error line.
+     */
+    data object NetworkError : LogoutResult
 }
 
 /**

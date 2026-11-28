@@ -59,6 +59,7 @@ class SplashViewModelTest {
             override fun hasRefreshToken() = flow<Boolean> {
                 throw IllegalStateException("datastore down")
             }
+            override suspend fun clearRefreshToken() = Unit
         }
 
         val vm = SplashViewModel(throwingStore)
@@ -73,5 +74,6 @@ class SplashViewModelTest {
     private fun fakeStore(hasToken: Boolean): AuthTokenStore =
         object : AuthTokenStore {
             override fun hasRefreshToken() = flowOf(hasToken)
+            override suspend fun clearRefreshToken() = Unit
         }
 }

@@ -3,8 +3,10 @@ package com.spendly.android.ui.register
 import app.cash.turbine.test
 import com.spendly.android.data.auth.AuthRepository
 import com.spendly.android.data.auth.LoginResult
+import com.spendly.android.data.auth.LogoutResult
 import com.spendly.android.data.auth.PasswordResetResult
 import com.spendly.android.data.auth.RegisterResult
+import com.spendly.android.data.auth.SessionState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -172,6 +174,9 @@ class RegisterViewModelTest {
     fun `second submit while loading is ignored`() = runTest {
         var calls = 0
         val countingRepo = object : AuthRepository {
+            override val sessionState: kotlinx.coroutines.flow.Flow<SessionState> =
+                kotlinx.coroutines.flow.MutableStateFlow(SessionState.Authenticated)
+
             override suspend fun register(
                 email: String,
                 password: String,
@@ -186,6 +191,9 @@ class RegisterViewModelTest {
 
             override suspend fun requestPasswordReset(email: String): PasswordResetResult =
                 error("requestPasswordReset not used in RegisterViewModelTest")
+
+            override suspend fun logout(): LogoutResult =
+                error("logout not used in RegisterViewModelTest")
         }
         val vm = RegisterViewModel(countingRepo)
         vm.onEmailChanged("sam@example.com")
@@ -232,6 +240,9 @@ class RegisterViewModelTest {
 
     private fun stubRepo(result: RegisterResult): AuthRepository =
         object : AuthRepository {
+            override val sessionState: kotlinx.coroutines.flow.Flow<SessionState> =
+                kotlinx.coroutines.flow.MutableStateFlow(SessionState.Authenticated)
+
             override suspend fun register(
                 email: String,
                 password: String,
@@ -243,5 +254,8 @@ class RegisterViewModelTest {
 
             override suspend fun requestPasswordReset(email: String): PasswordResetResult =
                 error("requestPasswordReset not used in RegisterViewModelTest")
+
+            override suspend fun logout(): LogoutResult =
+                error("logout not used in RegisterViewModelTest")
         }
 }
