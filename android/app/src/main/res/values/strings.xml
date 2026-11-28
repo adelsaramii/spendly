@@ -63,4 +63,14 @@
     <string name="forgot_success_heading">Check your inbox.</string>
     <string name="forgot_success_body">If this email is on file, a reset link is on its way. It can take a minute.</string>
     <string name="forgot_success_icon_description">Email sent confirmation</string>
+
+    <!-- App shell (scr_dashbrd1 bottom navigation) -->
+    <string name="shell_tab_dashboard">Dashboard</string>
+    <string name="shell_tab_expenses">Expenses</string>
+    <string name="shell_tab_categories">Categories</string>
+    <string name="shell_tab_settings">Settings</string>
+    <string name="shell_tab_selected_suffix">, selected</string>
+    <string name="expenses_stub">Expenses — stub</string>
+    <string name="categories_stub">Categories — stub</string>
+    <string name="settings_stub">Settings — stub</string>
 </resources>
