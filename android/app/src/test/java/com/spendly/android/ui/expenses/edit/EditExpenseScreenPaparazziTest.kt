@@ -14,6 +14,7 @@ import org.junit.Test
  *   - loading        (st_editload)
  *   - validation_failed (st_editvald)
  *   - error_save     (st_editerr1 save-failed branch)
+ *   - error_delete   (st_editerr1 delete-failed branch — pins delete copy)
  *   - error_fetch    (st_editerr1 fetch-failed branch)
  *   - confirm_delete (st_editconf)
  *
@@ -121,6 +122,28 @@ class EditExpenseScreenPaparazziTest {
                 EditExpenseScreenContent(
                     state = baseFormState().copy(
                         globalError = EditExpenseGlobalError.SaveNetwork,
+                    ),
+                    onAmountChanged = {}, onAmountBlur = {},
+                    onCategorySelected = {}, onDateChanged = {},
+                    onNoteChanged = {}, onSave = {}, onClose = {},
+                    onDeleteTapped = {}, onConfirmDeleteCancel = {},
+                    onConfirmDelete = {}, onRetryFetch = {},
+                    autoFocus = false,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun editExpense_errorDelete_showsGlobalErrorBanner() {
+        // Pins the delete-copy variant of the global error banner so a
+        // regression in GlobalErrorBlock's `when` mapping (which previously
+        // showed save-flow copy for delete failures) would fail verify.
+        paparazzi.snapshot {
+            SpendlyTheme {
+                EditExpenseScreenContent(
+                    state = baseFormState().copy(
+                        globalError = EditExpenseGlobalError.DeleteNetwork,
                     ),
                     onAmountChanged = {}, onAmountBlur = {},
                     onCategorySelected = {}, onDateChanged = {},

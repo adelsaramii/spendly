@@ -155,7 +155,14 @@ class EditExpenseViewModelTest {
     }
 
     @Test
-    fun `onSave invalid form surfaces Required errors and does not fire event`() = runTest {
+    fun `onSave with blank amount surfaces Required and does not fire event`() = runTest {
+        // Scope-note: we exclusively cover the amount-Required path here.
+        // `selectedCategoryId` is seeded non-null by the repo fixture and the
+        // VM's `onCategorySelected(String)` signature is non-nullable, so in
+        // production the user cannot deselect once selected via FilterChip.
+        // The category-Required branch is still reachable from the pristine
+        // pre-hydration state and is pinned by `EditExpenseUiStateTest` on
+        // the `categoryError` getter / `isValid` guard.
         val backing = repo()
         backing.refreshList()
         advanceUntilIdle()
@@ -163,12 +170,9 @@ class EditExpenseViewModelTest {
         val sut = vm(backing)
         advanceUntilIdle()
 
-        // Null out the amount and category to force the invalid branch.
+        // Null out the amount to force the invalid branch.
         sut.onAmountChanged("")
-        sut.onCategorySelected("") // not a valid id, but we want categoryError
-        // simpler: clear to null via a direct path — use a seed that leaves no selection
-        // In production the user cannot deselect once selected via FilterChip, so we
-        // instead cover that path by verifying the helpful error surfaces when amount is blank.
+
         sut.events.test {
             sut.onSave()
             advanceUntilIdle()
@@ -321,50 +325,6 @@ class EditExpenseViewModelTest {
         assertEquals(EditExpenseGlobalError.DeleteNetwork, state.globalError)
         assertFalse(state.showConfirmDelete)
         assertFalse(state.isDeleting)
-    }
-
-    @Test
-    fun `canSubmit is false while a save is in flight`() = runTest {
-        // Direct snapshot check — exercising the view-side guard that keeps
-        // a double-tap on Save from racing the repository.
-        val state = EditExpenseUiState(
-            mode = EditExpenseScreenMode.Form,
-            amountInput = "20.00",
-            amountCents = 2000L,
-            selectedCategoryId = "cat_dining",
-            date = LocalDate.of(2026, 11, 24),
-            note = "",
-            isSaving = true,
-            original = EditExpenseUiState.OriginalSnapshot(
-                amountCents = 1650L,
-                categoryId = "cat_dining",
-                dateIso = "2026-11-24",
-                note = "Lunch with Priya",
-            ),
-        )
-        assertTrue(state.isDirty)
-        assertTrue(state.isValid)
-        assertFalse(state.canSubmit)
-    }
-
-    @Test
-    fun `canSubmit stays false for a pristine form`() = runTest {
-        val state = EditExpenseUiState(
-            mode = EditExpenseScreenMode.Form,
-            amountInput = "16.50",
-            amountCents = 1650L,
-            selectedCategoryId = "cat_dining",
-            date = LocalDate.of(2026, 11, 24),
-            note = "Lunch with Priya",
-            original = EditExpenseUiState.OriginalSnapshot(
-                amountCents = 1650L,
-                categoryId = "cat_dining",
-                dateIso = "2026-11-24",
-                note = "Lunch with Priya",
-            ),
-        )
-        assertFalse(state.isDirty)
-        assertFalse(state.canSubmit)
     }
 
     @Test

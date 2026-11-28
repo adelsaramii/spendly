@@ -192,6 +192,10 @@ class InMemoryExpensesRepository @Inject constructor(
      */
     private fun findExpense(id: String): Expense? {
         val current = _listState.value
+        // TODO: remove fallback when the real Retrofit repo lands — in production
+        //  NotFound comes from the server, not a local sample fixture. Today this
+        //  masks Loading/Empty/Error list states so Paparazzi + unit tests that
+        //  skip refreshList can still hydrate the Edit form.
         val groups = when (current) {
             is ExpenseListResult.Data -> current.groups
             else -> sampleExpenseList(clock)

@@ -580,9 +580,11 @@ private fun DateRow(
 ) {
     val label = stringResource(R.string.edit_expense_date_label)
     val changeLabel = stringResource(R.string.edit_expense_date_change_action)
-    val onChangeTapped: () -> Unit = remember(date, onChange) {
-        { onChange(date.plusDays(1)) }
-    }
+    // TODO(scr_editexp1 date-picker): real DatePickerDialog follow-up — currently
+    //  ratchets forward only, mirroring Add Expense. Users cannot pick an earlier
+    //  date until the follow-up lands; the AC on story_7wm1qheo's "User can update
+    //  any field" is only satisfied in the forward direction for now.
+    val onChangeTapped: () -> Unit = { onChange(date.plusDays(1)) }
     val formattedDate = remember(date) {
         date.format(DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.getDefault()))
     }
@@ -690,10 +692,12 @@ private fun DeleteExpenseRegion(enabled: Boolean, onDelete: () -> Unit) {
 private fun GlobalErrorBlock(error: EditExpenseGlobalError) {
     val message = stringResource(
         when (error) {
-            EditExpenseGlobalError.SaveNetwork -> R.string.edit_expense_error_save
-            EditExpenseGlobalError.SaveServer -> R.string.edit_expense_error_save
-            EditExpenseGlobalError.DeleteNetwork -> R.string.edit_expense_error_save
-            EditExpenseGlobalError.DeleteServer -> R.string.edit_expense_error_save
+            EditExpenseGlobalError.SaveNetwork,
+            EditExpenseGlobalError.SaveServer,
+            -> R.string.edit_expense_error_save
+            EditExpenseGlobalError.DeleteNetwork,
+            EditExpenseGlobalError.DeleteServer,
+            -> R.string.edit_expense_error_delete
         },
     )
     Surface(
@@ -715,7 +719,7 @@ private fun GlobalErrorBlock(error: EditExpenseGlobalError) {
 
 /**
  * Destructive-safe confirmation dialog. We render an AlertDialog instead of
- * a ModalBottomSheet because the Add Expense screen is currently a
+ * a ModalBottomSheet because the Edit Expense screen is currently a
  * full-screen route (no sheet host); the AlertDialog gives the same
  * focus-trap-on-Cancel semantics without pulling in a bottom-sheet runtime
  * dependency on this slice.

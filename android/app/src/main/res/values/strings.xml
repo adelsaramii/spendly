@@ -128,6 +128,7 @@
     <string name="edit_expense_date_change_action">Change</string>
     <string name="edit_expense_note_label">Note (optional)</string>
     <string name="edit_expense_error_save">Couldn\'t save your changes. Check your connection and tap save again.</string>
+    <string name="edit_expense_error_delete">Couldn\'t delete this expense. Check your connection and tap delete again.</string>
     <string name="edit_expense_error_fetch_headline">Couldn\'t load this expense.</string>
     <string name="edit_expense_error_fetch_body">Check your connection, then tap Try again.</string>
     <string name="edit_expense_error_fetch_retry">Try again</string>
