@@ -12,6 +12,13 @@ concurrency:
   group: deploy-backend
   cancel-in-progress: false
 
+# Minimum-scope GITHUB_TOKEN. The Railway deploy uses RAILWAY_TOKEN (not
+# GITHUB_TOKEN), so this workflow only needs `contents: read` to check out
+# sources. Nothing here writes to the repo, releases, packages, or pull
+# requests. Any new scope must be justified in the step that needs it.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: deploy-backend
@@ -59,10 +66,30 @@ jobs:
 
       - name: Install Railway CLI
         if: steps.scaffold.outputs.present == 'true'
+        # Pinned Railway CLI release instead of `curl https://railway.com/install.sh | sh`.
+        # The previous pattern was an unpinned remote-script execution right
+        # before RAILWAY_TOKEN entered the shell env — a DNS/CDN compromise
+        # would exfiltrate the token. We now download a specific release
+        # tarball from GitHub, verify its sha256, and extract the `railway`
+        # binary to PATH. Bump RAILWAY_CLI_VERSION + RAILWAY_CLI_SHA256
+        # together when upgrading.
+        env:
+          RAILWAY_CLI_VERSION: 'v5.77.0'
+          RAILWAY_CLI_SHA256: '65f3027a4be59ebefd282aeaf406369df5222b37f71cb9bfaed4bc82ef0b0808'
         shell: bash
         run: |
-          curl -fsSL https://railway.com/install.sh | sh
+          set -euo pipefail
+          asset="railway-${RAILWAY_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          url="https://github.com/railwayapp/cli/releases/download/${RAILWAY_CLI_VERSION}/${asset}"
+          tmp="$(mktemp -d)"
+          echo "Downloading $url"
+          curl -fsSL --retry 3 --retry-delay 2 -o "$tmp/railway.tar.gz" "$url"
+          echo "${RAILWAY_CLI_SHA256}  $tmp/railway.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.railway/bin"
+          tar -xzf "$tmp/railway.tar.gz" -C "$HOME/.railway/bin" railway
+          chmod +x "$HOME/.railway/bin/railway"
           echo "$HOME/.railway/bin" >> "$GITHUB_PATH"
+          "$HOME/.railway/bin/railway" --version
 
       - name: Deploy to Railway
         if: steps.scaffold.outputs.present == 'true'
