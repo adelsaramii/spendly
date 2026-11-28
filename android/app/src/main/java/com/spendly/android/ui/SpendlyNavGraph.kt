@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.spendly.android.ui.expenses.add.AddExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
 import com.spendly.android.ui.register.RegisterScreen
 import com.spendly.android.ui.shell.AppShellScreen
@@ -24,6 +25,14 @@ object SpendlyRoutes {
      * destination inclusively.
      */
     const val APP_SHELL = "app-shell"
+
+    /**
+     * Add Expense form (scr_addexpn1). Shipped as a full-screen route for
+     * this slice; will upgrade to a ModalBottomSheet once the Quick-Add FAB
+     * ticket (story_qpqqn1dd) lands and we need the sheet dismissal
+     * behaviour.
+     */
+    const val ADD_EXPENSE = "add-expense"
 }
 
 @Composable
@@ -104,6 +113,20 @@ fun SpendlyNavGraph() {
                 },
             )
         }
-        composable(SpendlyRoutes.APP_SHELL) { AppShellScreen() }
+        composable(SpendlyRoutes.APP_SHELL) {
+            AppShellScreen(
+                onNavigateToAddExpense = {
+                    navController.navigate(SpendlyRoutes.ADD_EXPENSE) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(SpendlyRoutes.ADD_EXPENSE) {
+            AddExpenseScreen(
+                onDismiss = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+            )
+        }
     }
 }
