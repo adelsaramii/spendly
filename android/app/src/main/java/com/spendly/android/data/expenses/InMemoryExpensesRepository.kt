@@ -28,6 +28,7 @@ class InMemoryExpensesRepository @Inject constructor(
     private val clock: Clock = Clock.systemDefaultZone(),
     initialSeed: Seed = Seed.Default,
     initialListSeed: ListSeed = ListSeed.Default,
+    initialAddSeed: AddSeed = AddSeed.Success,
 ) : ExpensesRepository {
 
     /**
@@ -41,6 +42,13 @@ class InMemoryExpensesRepository @Inject constructor(
 
     /** Same idea as [seed] but for the expense-list flow. See [refreshList]. */
     var listSeed: ListSeed = initialListSeed
+
+    /**
+     * Controls what [addExpense] returns. Tests + Paparazzi flip this to walk
+     * through the three Add Expense terminal outcomes (Success / Network /
+     * Server).
+     */
+    var addSeed: AddSeed = initialAddSeed
 
     // Mimic production: even a successful summary briefly shows Loading
     // so the Dashboard's skeleton frame is reachable in previews. The seed
@@ -68,6 +76,45 @@ class InMemoryExpensesRepository @Inject constructor(
         _listState.update { listTerminalFor(listSeed) }
     }
 
+    override fun categories(): List<CategoryDescriptor> = ADD_EXPENSE_CATEGORIES
+
+    override suspend fun addExpense(draft: NewExpenseDraft): AddExpenseResult = when (addSeed) {
+        AddSeed.Success -> {
+            val id = "exp_new_" + nextLocalId()
+            val category = ADD_EXPENSE_CATEGORIES.firstOrNull { it.id == draft.categoryId }
+            // Prepend into the in-memory list state so the Expense List
+            // observer sees the row immediately; keeps AC "expense is
+            // created" verifiable without a round-trip to a server.
+            val expense = Expense(
+                id = id,
+                dateIso = draft.dateIso,
+                amountCents = draft.amountCents,
+                currencyCode = draft.currencyCode,
+                categoryId = draft.categoryId,
+                categoryName = category?.name ?: draft.categoryId,
+                hueToken = category?.hueToken ?: CategoryHue.Slate,
+                note = draft.note,
+            )
+            _listState.update { current ->
+                when (current) {
+                    is ExpenseListResult.Data -> current.copy(
+                        groups = prependExpense(current.groups, expense),
+                    )
+                    else -> current
+                }
+            }
+            AddExpenseResult.Success(id)
+        }
+        AddSeed.NetworkError -> AddExpenseResult.NetworkError
+        AddSeed.ServerError -> AddExpenseResult.ServerError
+    }
+
+    private var localIdCounter: Int = 0
+    private fun nextLocalId(): String {
+        localIdCounter += 1
+        return localIdCounter.toString()
+    }
+
     /**
      * What outcome to emit after [Loading]. Mapped 1:1 onto the states
      * enumerated in design spec scr_dashbrd1.
@@ -76,6 +123,9 @@ class InMemoryExpensesRepository @Inject constructor(
 
     /** Mirrors [Seed] but for scr_explist1's four states. */
     enum class ListSeed { Default, Empty, Error }
+
+    /** Terminal outcomes exposed to tests + Paparazzi for [addExpense]. */
+    enum class AddSeed { Success, NetworkError, ServerError }
 
     private fun terminalFor(seed: Seed): MonthlySummaryResult = when (seed) {
         Seed.Default -> MonthlySummaryResult.Data(sampleSummary(fromCache = false))
@@ -260,6 +310,45 @@ class InMemoryExpensesRepository @Inject constructor(
                         DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault()),
                     ),
                 )
+            }
+        }
+
+        /**
+         * Fixture category set used by the Add Expense form (scr_addexpn1).
+         * The six hues match the ones on the Dashboard + Expense List so the
+         * three screens share one color story.
+         */
+        val ADD_EXPENSE_CATEGORIES: List<CategoryDescriptor> = listOf(
+            CategoryDescriptor("cat_housing", "Housing", CategoryHue.Clay),
+            CategoryDescriptor("cat_groceries", "Groceries", CategoryHue.Moss),
+            CategoryDescriptor("cat_dining", "Dining out", CategoryHue.Rose),
+            CategoryDescriptor("cat_transport", "Transport", CategoryHue.Slate),
+            CategoryDescriptor("cat_subs", "Subscriptions", CategoryHue.Olive),
+            CategoryDescriptor("cat_misc", "Misc", CategoryHue.Ochre),
+        )
+
+        /**
+         * Prepend a new expense onto the day groups. If the top group already
+         * covers the expense's date, we add it at the top of that group;
+         * otherwise a fresh day group is inserted at the head. Keeps the
+         * "today first" ordering ac_dbcf5ed4 asks for.
+         */
+        private fun prependExpense(
+            groups: List<ExpenseDayGroup>,
+            expense: Expense,
+        ): List<ExpenseDayGroup> {
+            val existing = groups.firstOrNull()
+            return if (existing != null && existing.dateIso == expense.dateIso) {
+                listOf(
+                    existing.copy(expenses = listOf(expense) + existing.expenses),
+                ) + groups.drop(1)
+            } else {
+                val newGroup = ExpenseDayGroup(
+                    dayLabel = DayLabel.Absolute(expense.dateIso),
+                    dateIso = expense.dateIso,
+                    expenses = listOf(expense),
+                )
+                listOf(newGroup) + groups
             }
         }
     }

@@ -36,6 +36,50 @@ interface ExpensesRepository {
 
     /** Trigger a background refresh of the expense list. */
     suspend fun refreshList()
+
+    /**
+     * Static-ish list of categories used by the Add Expense form's chip grid
+     * (scr_addexpn1). Synchronous because the six-category set is bundled
+     * with the client; the real implementation keeps this shape and adopts a
+     * local DB row set once categories become user-editable.
+     */
+    fun categories(): List<CategoryDescriptor>
+
+    /**
+     * Persist a new expense. On [AddExpenseResult.Success], the row is
+     * prepended to the in-memory expense list so any active observer of
+     * [expenses] sees it without an explicit refresh — matches the
+     * "expense is created" AC on scr_addexpn1.
+     */
+    suspend fun addExpense(draft: NewExpenseDraft): AddExpenseResult
+}
+
+/** Form payload the Add Expense screen (scr_addexpn1) submits. */
+data class NewExpenseDraft(
+    val amountCents: Long,
+    val currencyCode: String,
+    val categoryId: String,
+    /** ISO-8601 `LocalDate` string ("YYYY-MM-DD"). */
+    val dateIso: String,
+    val note: String?,
+)
+
+/**
+ * Metadata for one entry in the Add Expense form's chip grid. The hue mirrors
+ * the hue already carried on each existing expense so the grid matches the
+ * Dashboard + Expense List color story.
+ */
+data class CategoryDescriptor(
+    val id: String,
+    val name: String,
+    val hueToken: CategoryHue,
+)
+
+/** Terminal outcomes for [ExpensesRepository.addExpense]. */
+sealed interface AddExpenseResult {
+    data class Success(val id: String) : AddExpenseResult
+    data object NetworkError : AddExpenseResult
+    data object ServerError : AddExpenseResult
 }
 
 /**
