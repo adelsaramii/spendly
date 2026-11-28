@@ -20,11 +20,14 @@ export default defineConfig({
         runtimeCaching: [
           {
             // API GETs: fresh when online, cached fallback when offline.
-            // Matches both same-origin /api/* paths and absolute VITE_API_URL
-            // calls routed through the Spendly backend.
-            urlPattern: ({ url, request }) =>
+            // Scoped to same-origin /api/* only so cross-origin fetches that
+            // happen to share a path segment never land in this bucket
+            // (CWE-525 defence). Opaque responses (status 0) are excluded to
+            // avoid a cache-poisoning surface (CWE-345); only 200 is stored.
+            urlPattern: ({ url, sameOrigin, request }) =>
               request.method === 'GET' &&
-              (url.pathname.startsWith('/api/') || /\/(auth|expenses|categories|budgets)(\/|$)/.test(url.pathname)),
+              sameOrigin &&
+              url.pathname.startsWith('/api/'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'spendly-api-get',
@@ -34,7 +37,7 @@ export default defineConfig({
                 maxAgeSeconds: 24 * 60 * 60, // 24h
               },
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
             },
           },
