@@ -1,0 +1,107 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-canvas);
+  color: var(--content-primary);
+  padding: var(--space-7);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--surface-raised, var(--surface-canvas));
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-8, 32px);
+  border: 1px solid var(--border-subtle);
+}
+
+.heading {
+  font-family: var(--family-display);
+  font-size: var(--size-28, 28px);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+  color: var(--content-primary);
+}
+
+.subhead {
+  color: var(--content-secondary, var(--content-primary));
+  font-size: var(--size-14);
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 4px);
+}
+
+.label {
+  font-size: var(--size-14);
+  color: var(--content-primary);
+  font-weight: 500;
+}
+
+.input {
+  appearance: none;
+  background-color: var(--surface-canvas);
+  color: var(--content-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--size-16);
+  font-family: inherit;
+  transition: border-color var(--duration-base) var(--easing-out-standard);
+  width: 100%;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+  border-color: var(--border-focus);
+}
+
+.submit {
+  appearance: none;
+  background-color: var(--accent-default);
+  color: var(--content-on-accent, #fff);
+  border: 1px solid var(--accent-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-7);
+  font-size: var(--size-16);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--easing-out-standard);
+  margin-top: var(--space-2);
+}
+
+.submit:hover:not(:disabled) {
+  background-color: var(--accent-hover, var(--accent-default));
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--feedback-danger-fg, #b00020);
+  font-size: var(--size-14);
+  margin: 0;
+}
