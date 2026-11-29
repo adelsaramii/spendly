@@ -29,9 +29,26 @@ jobs:
     # The backend module is not yet scaffolded. Gate the real work on the
     # presence of backend/pom.xml so this check appears on every PR touching
     # backend/** but no-ops cleanly until task_setup_backend ships the Maven
-    # project. Once pom.xml lands, this job runs ./mvnw -B verify (JUnit 5 +
-    # Testcontainers against a real Postgres via the Docker socket on the
-    # GitHub-hosted runner).
+    # project. Once pom.xml lands, this job runs ./mvnw -B verify (JUnit 5)
+    # against the Postgres service container below. Integration tests connect
+    # to localhost:5432 using application-test.yml, which matches the local
+    # dev workflow (scoop-installed Postgres). The Testcontainers deviation
+    # (ac_80786ac7) is tracked on exec_hbdr81cs attempt notes; switch back
+    # to Testcontainers once the local dev host has Docker installed.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: spendly_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
