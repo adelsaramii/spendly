@@ -18,7 +18,10 @@ spring:
 
 spendly:
   jwt:
-    secret: dev-only-secret-change-me-in-prod-at-least-32-chars-long
+    # Dev-only placeholders. In any non-dev environment override via env:
+    #   SPENDLY_JWT_SECRET, SPENDLY_JWT_REFRESH_SECRET
+    secret: ${SPENDLY_JWT_SECRET:dev-only-secret-change-me-in-prod-at-least-32-chars-long}
+    refresh-secret: ${SPENDLY_JWT_REFRESH_SECRET:dev-only-refresh-secret-change-me-in-prod-at-least-32-chars-long}
     issuer: spendly
 
 server:

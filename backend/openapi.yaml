@@ -1,0 +1,653 @@
+openapi: 3.0.3
+info:
+  title: Spendly API
+  version: 0.1.0
+  description: |
+    Spendly HTTP API — public contract consumed by the PWA and Android clients.
+
+    Auth endpoints (`/api/v1/auth/**`) are unauthenticated; all other endpoints
+    require an `Authorization: Bearer <access_token>` header.
+
+    All error responses share the opaque shape `{error, message, timestamp}`.
+    401 responses are deliberately indistinguishable between "bad password",
+    "unknown email", "expired refresh", and "revoked refresh" to prevent
+    account / token-state enumeration.
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+tags:
+  - name: Auth
+    description: Register / login / refresh / logout / forgot-password
+  - name: Categories
+    description: Spending categories (user-scoped)
+  - name: Expenses
+    description: Expense entries (user-scoped)
+  - name: Settings
+    description: Per-user preferences (currency, locale, dark mode)
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      operationId: register
+      summary: Register a new user
+      description: |
+        Creates a user with the given email + password. On success publishes a
+        `UserRegisteredEvent` which seeds default settings for the new user.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User created; token pair issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Email is already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Exchange email+password for a token pair
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated; token pair issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [Auth]
+      operationId: refresh
+      summary: Rotate a refresh token
+      description: |
+        Verifies the provided refresh token, revokes the backing row, inserts a
+        fresh row, and returns a new token pair. Rotated on every call — a
+        replayed refresh token always returns 401.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: New token pair
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Revoke a refresh token
+      description: |
+        Marks the backing `refresh_tokens` row as revoked. Idempotent — repeated
+        calls, malformed tokens, and already-revoked tokens all return 204.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+      responses:
+        '204':
+          description: Logout acknowledged (idempotent)
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/v1/auth/forgot-password:
+    post:
+      tags: [Auth]
+      operationId: forgotPassword
+      summary: Request a password-reset email
+      description: |
+        STUB: This endpoint accepts the request and returns 202 but does NOT
+        currently dispatch an email. A follow-up ticket will wire a provider.
+        The HTTP contract is final — clients can integrate now.
+        Always returns 202 regardless of whether the email exists, to prevent
+        user enumeration.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+      responses:
+        '202':
+          description: Request accepted (no body)
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/v1/categories:
+    get:
+      tags: [Categories]
+      operationId: listCategories
+      summary: List the caller's categories
+      responses:
+        '200':
+          description: Categories owned by the authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 1000
+                items:
+                  $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Categories]
+      operationId: createCategory
+      summary: Create a category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryCreate'
+      responses:
+        '201':
+          description: Category created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: A category with the same (user_id, lower(name)) already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/categories/{id}:
+    put:
+      tags: [Categories]
+      operationId: updateCategory
+      summary: Update a category
+      parameters:
+        - $ref: '#/components/parameters/UuidPathParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryUpdate'
+      responses:
+        '200':
+          description: Category updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Categories]
+      operationId: deleteCategory
+      summary: Delete a category
+      parameters:
+        - $ref: '#/components/parameters/UuidPathParam'
+      responses:
+        '204':
+          description: Category deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/expenses:
+    get:
+      tags: [Expenses]
+      operationId: listExpenses
+      summary: List the caller's expenses
+      responses:
+        '200':
+          description: Expenses owned by the authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 10000
+                items:
+                  $ref: '#/components/schemas/Expense'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Expenses]
+      operationId: createExpense
+      summary: Create an expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCreate'
+      responses:
+        '201':
+          description: Expense created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/expenses/{id}:
+    put:
+      tags: [Expenses]
+      operationId: updateExpense
+      summary: Update an expense
+      parameters:
+        - $ref: '#/components/parameters/UuidPathParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseUpdate'
+      responses:
+        '200':
+          description: Expense updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Expenses]
+      operationId: deleteExpense
+      summary: Delete an expense
+      parameters:
+        - $ref: '#/components/parameters/UuidPathParam'
+      responses:
+        '204':
+          description: Expense deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/settings:
+    get:
+      tags: [Settings]
+      operationId: getSettings
+      summary: Get the caller's settings (returns defaults if no row yet)
+      responses:
+        '200':
+          description: Settings for the authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [Settings]
+      operationId: upsertSettings
+      summary: Upsert the caller's settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettingsUpdate'
+      responses:
+        '200':
+          description: Settings saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    UuidPathParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+        maxLength: 36
+
+  responses:
+    BadRequest:
+      description: Request body failed validation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Missing / invalid / expired / revoked credentials
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Resource not found or not owned by the caller
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error, message, timestamp]
+      properties:
+        error:
+          type: string
+          maxLength: 64
+          description: Stable machine-readable error code
+          example: invalid_credentials
+        message:
+          type: string
+          maxLength: 1024
+          description: Human-readable description (do not display verbatim in UI)
+        timestamp:
+          type: string
+          format: date-time
+          maxLength: 40
+
+    RegisterRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          maxLength: 128
+
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+          maxLength: 4096
+
+    LogoutRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+          maxLength: 4096
+
+    ForgotPasswordRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+
+    User:
+      type: object
+      required: [id, email]
+      properties:
+        id:
+          type: string
+          format: uuid
+          maxLength: 36
+        email:
+          type: string
+          format: email
+          maxLength: 254
+
+    AuthResponse:
+      type: object
+      required: [access_token, refresh_token, expires_in, user]
+      properties:
+        access_token:
+          type: string
+          maxLength: 4096
+        refresh_token:
+          type: string
+          maxLength: 4096
+        expires_in:
+          type: integer
+          format: int64
+          description: Access-token lifetime in seconds
+          minimum: 0
+          maximum: 86400
+        user:
+          $ref: '#/components/schemas/User'
+
+    RefreshResponse:
+      type: object
+      required: [access_token, refresh_token, expires_in]
+      properties:
+        access_token:
+          type: string
+          maxLength: 4096
+        refresh_token:
+          type: string
+          maxLength: 4096
+        expires_in:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 86400
+
+    Category:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+          maxLength: 36
+        name:
+          type: string
+          maxLength: 64
+
+    CategoryCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+
+    CategoryUpdate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+
+    Expense:
+      type: object
+      required: [id, amount, occurred_on]
+      properties:
+        id:
+          type: string
+          format: uuid
+          maxLength: 36
+        amount:
+          type: string
+          description: Decimal amount as a string (to avoid float rounding on the wire)
+          maxLength: 32
+        currency_code:
+          type: string
+          minLength: 3
+          maxLength: 3
+        description:
+          type: string
+          nullable: true
+          maxLength: 255
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          maxLength: 36
+        occurred_on:
+          type: string
+          format: date
+          maxLength: 10
+
+    ExpenseCreate:
+      type: object
+      required: [amount, occurred_on]
+      properties:
+        amount:
+          type: string
+          maxLength: 32
+        currency_code:
+          type: string
+          minLength: 3
+          maxLength: 3
+        description:
+          type: string
+          nullable: true
+          maxLength: 255
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          maxLength: 36
+        occurred_on:
+          type: string
+          format: date
+          maxLength: 10
+
+    ExpenseUpdate:
+      type: object
+      required: [amount, occurred_on]
+      properties:
+        amount:
+          type: string
+          maxLength: 32
+        currency_code:
+          type: string
+          minLength: 3
+          maxLength: 3
+        description:
+          type: string
+          nullable: true
+          maxLength: 255
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          maxLength: 36
+        occurred_on:
+          type: string
+          format: date
+          maxLength: 10
+
+    Settings:
+      type: object
+      required: [currency_code, locale, dark_mode]
+      properties:
+        currency_code:
+          type: string
+          minLength: 3
+          maxLength: 3
+          pattern: '^[A-Z]{3}$'
+        locale:
+          type: string
+          maxLength: 35
+        dark_mode:
+          type: boolean
+
+    SettingsUpdate:
+      type: object
+      required: [currency_code, locale, dark_mode]
+      properties:
+        currency_code:
+          type: string
+          minLength: 3
+          maxLength: 3
+          pattern: '^[A-Z]{3}$'
+        locale:
+          type: string
+          maxLength: 35
+        dark_mode:
+          type: boolean

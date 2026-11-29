@@ -1,5 +1,7 @@
 package com.spendly.backend.common;
 
+import com.spendly.backend.auth.EmailAlreadyRegisteredException;
+import com.spendly.backend.auth.InvalidCredentialsException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,21 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleNotFound(NotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(errorBody("not_found", ex.getMessage()));
+    }
+
+    @ExceptionHandler(EmailAlreadyRegisteredException.class)
+    public ResponseEntity<Map<String, Object>> handleEmailAlreadyRegistered(EmailAlreadyRegisteredException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(errorBody("email_already_registered", ex.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidCredentials(InvalidCredentialsException ex) {
+        // Deliberately opaque. Do NOT leak which specific check failed (bad password
+        // vs unknown email vs expired refresh vs revoked refresh). All map to the
+        // same wire shape so the caller cannot enumerate accounts or token state.
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(errorBody("invalid_credentials", "invalid credentials"));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

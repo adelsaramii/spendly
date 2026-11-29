@@ -1,0 +1,38 @@
+=== 1. REGISTER ===
+{"user":{"id":"82e4a7c5-061a-46b0-a01d-df75b6185fa5","email":"smoke@example.com"},"access_token":"eyJhbGciOiJIUzM4NCJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwiaWF0IjoxNzk1OTI4NjgzLCJleHAiOjE3OTU5Mjk1ODN9.6VOitgwjCy90anPLrdAlS_BYOARAZJc7FGodiR7GNCLKOzqxFyvJO57pmwe7zVfM","refresh_token":"eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwianRpIjoiNmZiMjg5NzAtMDkzNC00NzY4LWFlYzUtMDljYTI4MmQyOTM0IiwidHlwIjoicmVmcmVzaCIsImlhdCI6MTc5NTkyODY4MywiZXhwIjoxNzk4NTIwNjgzfQ.Rqrb9p8Ahyc-vCek-gfQmhK5yx2QlbmYRkS0PweungwtVerLKMyfFhBCaLsDqxALBP_aZkiuPKmu5t0aGCAa5A","expires_in":900}
+STATUS=201
+
+=== 2. LOGIN ===
+{"user":{"id":"82e4a7c5-061a-46b0-a01d-df75b6185fa5","email":"smoke@example.com"},"access_token":"eyJhbGciOiJIUzM4NCJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwiaWF0IjoxNzk1OTI4Njg0LCJleHAiOjE3OTU5Mjk1ODR9.DuLW74_43t7sN5lhW7L69A0hsntjuIRVwzqINnpo4bLzwtcxRLrWrKPHkyBI3aWt","refresh_token":"eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwianRpIjoiYzc5M2RhZTktZGJkMC00MTQ3LWJiNTQtNDAxMGY5OGIwYzMwIiwidHlwIjoicmVmcmVzaCIsImlhdCI6MTc5NTkyODY4NCwiZXhwIjoxNzk4NTIwNjg0fQ.9-UsAo3PYPgb5lNzQGeKn2PKvyu7kH5lgyiR7R2FRCwef22x0-y_mwdIkHpPPfzT6pYOQKVllgjO7HZU_2bf7w","expires_in":900}
+STATUS=200
+
+=== 3. GET /api/v1/categories WITH ACCESS TOKEN ===
+[]
+STATUS=200
+
+=== 4. REFRESH ===
+{"access_token":"eyJhbGciOiJIUzM4NCJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwiaWF0IjoxNzk1OTI4Njg0LCJleHAiOjE3OTU5Mjk1ODR9.DuLW74_43t7sN5lhW7L69A0hsntjuIRVwzqINnpo4bLzwtcxRLrWrKPHkyBI3aWt","refresh_token":"eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzcGVuZGx5Iiwic3ViIjoiODJlNGE3YzUtMDYxYS00NmIwLWEwMWQtZGY3NWI2MTg1ZmE1IiwianRpIjoiNjY4ZGM2NDEtZTA3NC00MzFmLWIwYzYtYmI4NWM4NTBkYTEwIiwidHlwIjoicmVmcmVzaCIsImlhdCI6MTc5NTkyODY4NCwiZXhwIjoxNzk4NTIwNjg0fQ.g9ttozECHpFUStiFeDn63N4DpGSyZ9akMZowx7bh2lQHn7EpWFagF1oj4Cwmi9PpDgUPqknVP2H7mIkMZoCleA","expires_in":900}
+STATUS=200
+
+=== 5. LOGOUT with new refresh ===
+
+STATUS=204
+
+=== 6. REFRESH again with logged-out token (expect 401) ===
+{"error":"invalid_credentials","timestamp":"2026-11-29T06:04:45.368532500+01:00","message":"invalid credentials"}
+STATUS=401
+
+=== 7. FORGOT-PASSWORD (known + unknown) ===
+
+STATUS=202
+
+STATUS=202
+
+=== 8. REGISTER DUPLICATE (expect 409) ===
+{"error":"email_already_registered","timestamp":"2026-11-29T06:04:45.545520300+01:00","message":"email already registered"}
+STATUS=409
+       email       | currency_code | locale | dark_mode 
+-------------------+---------------+--------+-----------
+ smoke@example.com | USD           | en-US  | f
+(1 row)
+
