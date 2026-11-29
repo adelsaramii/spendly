@@ -1,0 +1,28 @@
+# Smoke test transcript - PR #58 Settings persistence backend
+# Generated 2026-11-29T04:46:42Z  user=6238c2b0-7575-4f1e-8bef-22f8e0402429
+# server: spring-boot:run against spendly_dev (localhost:5432)
+
+# 1. GET with no row yet - returns server-side defaults (not 404)
+$ curl -H 'Authorization: Bearer <JWT>' http://localhost:8080/api/v1/settings
+{"locale":"en-US","currency_code":"USD","dark_mode":false}
+HTTP 200
+
+# 2. PUT with valid body - persists + echoes saved values
+$ curl -X PUT -H 'Authorization: Bearer <JWT>' -H 'Content-Type: application/json' \
+    -d '{"currency_code":"EUR","locale":"fr-FR","dark_mode":true}' \
+    http://localhost:8080/api/v1/settings
+{"locale":"fr-FR","currency_code":"EUR","dark_mode":true}
+HTTP 200
+
+# 3. GET after PUT - round-trips persisted values
+$ curl -H 'Authorization: Bearer <JWT>' http://localhost:8080/api/v1/settings
+{"locale":"fr-FR","currency_code":"EUR","dark_mode":true}
+HTTP 200
+
+# 4. PUT with invalid currency_code - 400 with validation error referencing currencyCode
+$ curl -X PUT -H 'Authorization: Bearer <JWT>' -H 'Content-Type: application/json' \
+    -d '{"currency_code":"US","locale":"en-US","dark_mode":false}' \
+    http://localhost:8080/api/v1/settings
+{"error":"bad_request","timestamp":"2026-11-29T05:46:43.001087+01:00","message":"currencyCode: size must be between 3 and 3"}
+HTTP 400
+
