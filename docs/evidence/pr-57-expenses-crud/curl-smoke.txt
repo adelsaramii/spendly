@@ -1,0 +1,32 @@
+# Smoke test transcript — PR #57 Expenses CRUD backend
+# Generated 2026-11-29T04:29:07Z  user=ac01d248-f802-4d78-8bde-e433a851ae61  category=c513a0b0-1e8a-4f3e-abcf-3b1f62263468
+
+$ curl -H 'Authorization: Bearer <JWT>' 'http://localhost:8080/api/v1/expenses?month=2026-11'
+{"items":[],"total_minor_units":0,"per_category":[]}
+HTTP 200
+
+$ curl -X POST -H 'Authorization: Bearer <JWT>' -H 'Content-Type: application/json' \
+    -d '{"category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":1500,"currency_code":"USD","occurred_on":"2026-11-10","note":"milk"}' \
+    http://localhost:8080/api/v1/expenses
+{"id":"1798dfdb-7af7-40c7-8ef2-028b8d036065","note":"milk","category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":1500,"currency_code":"USD","occurred_on":"2026-11-10","created_at":"2026-11-29T04:29:07.628227Z"}
+HTTP 201
+
+$ curl -H 'Authorization: Bearer <JWT>' 'http://localhost:8080/api/v1/expenses?month=2026-11'
+{"items":[{"id":"1798dfdb-7af7-40c7-8ef2-028b8d036065","note":"milk","category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":1500,"currency_code":"USD","occurred_on":"2026-11-10","created_at":"2026-11-29T04:29:07.628227Z"}],"total_minor_units":1500,"per_category":[{"category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":1500}]}
+HTTP 200
+
+$ curl -X PUT -H 'Authorization: Bearer <JWT>' -H 'Content-Type: application/json' \
+    -d '{"category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":2200,"currency_code":"USD","occurred_on":"2026-11-10","note":"milk + bread"}' \
+    http://localhost:8080/api/v1/expenses/1798dfdb-7af7-40c7-8ef2-028b8d036065
+{"id":"1798dfdb-7af7-40c7-8ef2-028b8d036065","note":"milk + bread","category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":2200,"currency_code":"USD","occurred_on":"2026-11-10","created_at":"2026-11-29T04:29:07.628227Z"}
+HTTP 200
+
+$ curl -H 'Authorization: Bearer <JWT>' 'http://localhost:8080/api/v1/expenses?month=2026-11'
+{"items":[{"id":"1798dfdb-7af7-40c7-8ef2-028b8d036065","note":"milk + bread","category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":2200,"currency_code":"USD","occurred_on":"2026-11-10","created_at":"2026-11-29T04:29:07.628227Z"}],"total_minor_units":2200,"per_category":[{"category_id":"c513a0b0-1e8a-4f3e-abcf-3b1f62263468","minor_units":2200}]}
+
+$ curl -X DELETE -H 'Authorization: Bearer <JWT>' http://localhost:8080/api/v1/expenses/1798dfdb-7af7-40c7-8ef2-028b8d036065
+HTTP 204
+
+$ curl -H 'Authorization: Bearer <JWT>' 'http://localhost:8080/api/v1/expenses?month=2026-11'
+{"items":[],"total_minor_units":0,"per_category":[]}
+HTTP 200

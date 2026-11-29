@@ -1,0 +1,19 @@
+                               Table "public.expenses"
+    Column     |           Type           | Collation | Nullable |      Default       
+---------------+--------------------------+-----------+----------+--------------------
+ id            | uuid                     |           | not null | uuid_generate_v4()
+ user_id       | uuid                     |           | not null | 
+ category_id   | uuid                     |           | not null | 
+ minor_units   | bigint                   |           | not null | 
+ currency_code | character(3)             |           | not null | 
+ occurred_on   | date                     |           | not null | 
+ note          | text                     |           |          | 
+ created_at    | timestamp with time zone |           | not null | now()
+Indexes:
+    "expenses_pkey" PRIMARY KEY, btree (id)
+    "expenses_user_id_category_id_idx" btree (user_id, category_id)
+    "expenses_user_id_occurred_on_idx" btree (user_id, occurred_on)
+Foreign-key constraints:
+    "expenses_category_id_fkey" FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
+    "expenses_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+
