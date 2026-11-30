@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const EVIDENCE_DIR = path.resolve(
   __dirname,
@@ -15,10 +19,24 @@ test.describe('PWA offline experience (story_tsaqxlhg)', () => {
     page,
     context,
   }) => {
-    // Seed an auth token so the splash routes us to /dashboard (which is the
-    // screen the user is most likely to be on when they lose connectivity).
+    // Seed an authenticated session. task_kkibvrbo swapped the local storage
+    // layout to a refresh-token flow — we route the refresh endpoint to a
+    // canned 200 response so the AuthProvider's bootstrap succeeds without
+    // touching the real backend.
+    await page.route('**/api/v1/auth/refresh', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          access_token: 'fake-access',
+          refresh_token: 'fake-refresh-2',
+          expires_in: 900,
+        }),
+      });
+    });
     await page.goto('/');
     await page.evaluate(() => {
+      window.localStorage.setItem('spendly:auth:refresh', 'fake-refresh');
       window.localStorage.setItem('spendly:auth', 'fake-token');
     });
     await page.goto('/dashboard');
@@ -59,8 +77,20 @@ test.describe('PWA offline experience (story_tsaqxlhg)', () => {
     context,
   }) => {
     // --- Online pass: SW installs and precaches the app shell. ---
+    await page.route('**/api/v1/auth/refresh', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          access_token: 'fake-access',
+          refresh_token: 'fake-refresh-2',
+          expires_in: 900,
+        }),
+      });
+    });
     await page.goto('/');
     await page.evaluate(() => {
+      window.localStorage.setItem('spendly:auth:refresh', 'fake-refresh');
       window.localStorage.setItem('spendly:auth', 'fake-token');
     });
     await page.goto('/dashboard');

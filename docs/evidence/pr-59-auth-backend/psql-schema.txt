@@ -1,0 +1,48 @@
+                                 Table "public.users"
+    Column     |           Type           | Collation | Nullable |      Default       
+---------------+--------------------------+-----------+----------+--------------------
+ id            | uuid                     |           | not null | uuid_generate_v4()
+ email         | text                     |           | not null | 
+ created_at    | timestamp with time zone |           | not null | now()
+ password_hash | text                     |           | not null | ''::text
+Indexes:
+    "users_pkey" PRIMARY KEY, btree (id)
+    "users_email_key" UNIQUE CONSTRAINT, btree (email)
+Referenced by:
+    TABLE "categories" CONSTRAINT "categories_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    TABLE "expenses" CONSTRAINT "expenses_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    TABLE "refresh_tokens" CONSTRAINT "refresh_tokens_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    TABLE "user_settings" CONSTRAINT "user_settings_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+
+                           Table "public.refresh_tokens"
+   Column   |           Type           | Collation | Nullable |      Default       
+------------+--------------------------+-----------+----------+--------------------
+ id         | uuid                     |           | not null | uuid_generate_v4()
+ user_id    | uuid                     |           | not null | 
+ revoked_at | timestamp with time zone |           |          | 
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "refresh_tokens_pkey" PRIMARY KEY, btree (id)
+    "refresh_tokens_active_idx" btree (revoked_at) WHERE revoked_at IS NULL
+    "refresh_tokens_user_id_idx" btree (user_id)
+Foreign-key constraints:
+    "refresh_tokens_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+
+                             List of indexes
+ Schema |            Name            | Type  |  Owner   |     Table      
+--------+----------------------------+-------+----------+----------------
+ public | refresh_tokens_active_idx  | index | postgres | refresh_tokens
+ public | refresh_tokens_pkey        | index | postgres | refresh_tokens
+ public | refresh_tokens_user_id_idx | index | postgres | refresh_tokens
+(3 rows)
+
+ version |     description     |        installed_on        
+---------+---------------------+----------------------------
+ 1       | users               | 2026-11-29 05:40:29.184245
+ 2       | categories          | 2026-11-29 05:40:29.222747
+ 3       | expenses            | 2026-11-29 05:40:29.241129
+ 4       | user settings       | 2026-11-29 05:40:29.255561
+ 5       | refresh tokens      | 2026-11-29 06:04:14.06275
+ 6       | users password hash | 2026-11-29 06:04:14.136673
+(6 rows)
+

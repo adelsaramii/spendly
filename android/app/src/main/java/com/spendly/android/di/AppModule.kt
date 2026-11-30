@@ -3,8 +3,8 @@ package com.spendly.android.di
 import android.content.Context
 import com.spendly.android.data.auth.AuthRepository
 import com.spendly.android.data.auth.AuthTokenStore
-import com.spendly.android.data.auth.DataStoreAuthTokenStore
-import com.spendly.android.data.auth.InMemoryAuthRepository
+import com.spendly.android.data.auth.EncryptedSharedPreferencesAuthTokenStore
+import com.spendly.android.network.NetworkAuthRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -21,12 +21,20 @@ object AppModule {
     @Singleton
     fun provideAuthTokenStore(
         @ApplicationContext context: Context,
-    ): AuthTokenStore = DataStoreAuthTokenStore(context)
+    ): AuthTokenStore = EncryptedSharedPreferencesAuthTokenStore(context)
 }
 
 /**
- * Interface bindings. Separate from [AppModule] because `@Binds` requires an
- * abstract class / interface, which doesn't mix with an `object` provider.
+ * Binds the real network-backed [AuthRepository] into the Hilt graph.
+ * Replaces the InMemory stub that shipped in story_xeb1e5fg — now that
+ * the backend /api/v1/auth/{register,login,refresh,logout,forgot-password}
+ * endpoints are live (task_kkibvrbo backend
+ * slice), every sign-in / register / logout / refresh call goes against
+ * the real server.
+ *
+ * Interface bindings live in a separate `abstract class` module because
+ * `@Binds` requires an abstract class, which doesn't mix with the
+ * `object`-style provider module above.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -35,6 +43,6 @@ abstract class AuthBindingsModule {
     @Binds
     @Singleton
     abstract fun bindAuthRepository(
-        impl: InMemoryAuthRepository,
+        impl: NetworkAuthRepository,
     ): AuthRepository
 }

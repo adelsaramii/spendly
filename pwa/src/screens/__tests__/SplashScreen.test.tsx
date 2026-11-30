@@ -58,7 +58,7 @@ describe('SplashScreen', () => {
   });
 
   it('navigates to /dashboard when an auth token is stored', async () => {
-    window.localStorage.setItem('spendly:auth', 'fake-token');
+    window.localStorage.setItem('spendly:auth:refresh', 'fake-refresh-token');
 
     renderSplash();
 

@@ -19,6 +19,7 @@ spring:
 spendly:
   jwt:
     secret: dev-only-secret-change-me-in-prod-at-least-32-chars-long
+    refresh-secret: dev-only-refresh-secret-change-me-in-prod-at-least-32-chars-long
     issuer: spendly
 
 server:
