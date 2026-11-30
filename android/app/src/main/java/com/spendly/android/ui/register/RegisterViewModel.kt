@@ -96,6 +96,9 @@ class RegisterViewModel @Inject constructor(
     private val _events = MutableSharedFlow<RegisterEvent>(extraBufferCapacity = 1)
     val events: SharedFlow<RegisterEvent> = _events.asSharedFlow()
 
+    /** True once the Currency field has been focused at least once. */
+    private var currencyTouched = false
+
     fun onEmailChanged(value: String) {
         _state.update { it.copy(email = value, emailError = null, globalError = null) }
     }
@@ -117,7 +120,16 @@ class RegisterViewModel @Inject constructor(
         _state.update { it.copy(passwordError = validatePassword(it.password)) }
     }
 
+    /** Called when the Currency field gains focus; arms blur validation. */
+    fun onCurrencyFocus() {
+        currencyTouched = true
+    }
+
     fun onCurrencyBlur() {
+        // Compose reports an initial unfocused state when the field is first
+        // composed. Ignore blur until the user has actually focused the field,
+        // so "Choose a currency." never shows on an untouched form.
+        if (!currencyTouched) return
         _state.update { it.copy(currencyError = validateCurrency(it.currency)) }
     }
 
