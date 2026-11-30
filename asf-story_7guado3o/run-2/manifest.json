@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56+fix-001-uncommitted",
-  "generated_at": "2026-11-30T22:19:24Z",
-  "manifest_sha256": "46dcfd0c0e76b86f8ce1cb88604ff8803ab93d4e50383a48375e3d3936d64686",
+  "generated_at": "2026-11-30T22:23:40Z",
+  "manifest_sha256": "43a128b1e32e09783c68ae66f1b6dfb22694701ce3a8e0f168f3dc52841cec00",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -14,75 +14,51 @@
     },
     {
       "name": "SC-001-r2-flow-attempt2.mp4",
-      "sha256": "1f652e1df4e91da2d87ff9f7ad347d121be9667b1e7d45b119bba586d4bc762a",
-      "bytes": 1956311,
-      "captured_at": "2026-11-30T22:18:29Z",
-      "scenario": "SC-001",
-      "step": null
-    },
-    {
-      "name": "SC-001-r2-flow-attempt3.mp4",
-      "sha256": "201feec3599da7795b1e4d6e9222ba5081b35ad731b20fefc854a5f24a8b016b",
-      "bytes": 1912641,
-      "captured_at": "2026-11-30T22:19:24Z",
+      "sha256": "a6350945372ba69e035dd2485a380752aec44c7b24417c3f45957bde58dc1517",
+      "bytes": 1949715,
+      "captured_at": "2026-11-30T22:23:39Z",
       "scenario": "SC-001",
       "step": null
     },
     {
       "name": "SC-001-r2-flow.mp4",
-      "sha256": "665983c7d150f6a6366c7a606d7ea9ad02f676ea36b449eaebb03578b4dcaee1",
-      "bytes": 1925521,
-      "captured_at": "2026-11-30T22:17:32Z",
+      "sha256": "69c84e9d61d9ba57c4d8bc7ae86ab6437b7268b0d5d3e5b0ef1ffd96a375458e",
+      "bytes": 1841519,
+      "captured_at": "2026-11-30T22:22:53Z",
       "scenario": "SC-001",
       "step": null
     },
     {
       "name": "SC-001-r2-step12-sc-001-form-filled-attempt2.png",
-      "sha256": "6b30b69f43d4c50f8d3e83c1cbaa033a6cf3c76ed6050a3131e505cfe2e9e5a6",
-      "bytes": 102195,
-      "captured_at": "2026-11-30T22:18:11Z",
-      "scenario": "SC-001",
-      "step": null
-    },
-    {
-      "name": "SC-001-r2-step12-sc-001-form-filled-attempt3.png",
-      "sha256": "8674583e1cfefc7b379ec37ad8b6a50daee0d063e3ef4897366aea490f2807c4",
-      "bytes": 101496,
-      "captured_at": "2026-11-30T22:19:06Z",
+      "sha256": "b7e58d966a4161cf3225a14306d616bbdababb39d91c2793125b7a3960f2e7ec",
+      "bytes": 102516,
+      "captured_at": "2026-11-30T22:23:32Z",
       "scenario": "SC-001",
       "step": 12
     },
     {
       "name": "SC-001-r2-step12-sc-001-form-filled.png",
-      "sha256": "89c437e4542779c4991b6c5d3640db027c31d1f40cc8fcf06127106fd050d211",
-      "bytes": 100966,
-      "captured_at": "2026-11-30T22:17:14Z",
+      "sha256": "e1ad601ac872d1fe11f115641594c47794d7d09918687440469f078e9e071006",
+      "bytes": 102350,
+      "captured_at": "2026-11-30T22:22:45Z",
       "scenario": "SC-001",
       "step": null
     },
     {
-      "name": "SC-001-r2-step15-create-your-spendly-account-fail-attempt2.png",
-      "sha256": "337a40993e8c9fedd5ae4cbc25cc9487c66f43d11ad80749094744ca45069e76",
-      "bytes": 102384,
-      "captured_at": "2026-11-30T22:18:27Z",
+      "name": "SC-001-r2-step14-create-account-fail-attempt2.png",
+      "sha256": "1ca3320b90d8cb2c8e67f5288ec0f2f8f337f6d0078208ccde92fb710b58d7dd",
+      "bytes": 107614,
+      "captured_at": "2026-11-30T22:23:37Z",
       "scenario": "SC-001",
-      "step": 15
+      "step": 14
     },
     {
-      "name": "SC-001-r2-step15-create-your-spendly-account-fail-attempt3.png",
-      "sha256": "375704909dba3a25bd244852618e2c3a179d3d939846021a4c9daec8b3648bdc",
-      "bytes": 101736,
-      "captured_at": "2026-11-30T22:19:21Z",
+      "name": "SC-001-r2-step14-create-account-fail.png",
+      "sha256": "5138b8bce7716617c3f94b07e922f4e02689a053601d73cdcd4b2bd38b264a7f",
+      "bytes": 107853,
+      "captured_at": "2026-11-30T22:22:51Z",
       "scenario": "SC-001",
-      "step": 15
-    },
-    {
-      "name": "SC-001-r2-step15-create-your-spendly-account-fail.png",
-      "sha256": "4021bc4e2b3648d2c5bfbbfd5b8cd51c8c227130716621f468fa8cea19a82feb",
-      "bytes": 101208,
-      "captured_at": "2026-11-30T22:17:30Z",
-      "scenario": "SC-001",
-      "step": 15
+      "step": 14
     },
     {
       "name": "SC-001-step05-email-crash-moment-a.png",
