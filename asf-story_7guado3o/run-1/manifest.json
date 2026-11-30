@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
-  "generated_at": "2026-11-30T21:58:00Z",
-  "manifest_sha256": "cd73351c0064b846fdddb317fe595f4df433bc1248d433abd2368e6c513d4ade",
+  "generated_at": "2026-11-30T21:59:25Z",
+  "manifest_sha256": "2089743ec0cbb31dd78086036551c91fb05f41f3646ff9e1158ff385c6806bca",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -565,6 +565,14 @@
       "step": 8
     },
     {
+      "name": "SC-029-step12-after-second-back-launcher.png",
+      "sha256": "b79bfd120635e30f25599e898aa56ebb795f601d98881df0cfcb84d1a70bf42d",
+      "bytes": 1397085,
+      "captured_at": "2026-11-30T21:58:36Z",
+      "scenario": "SC-029",
+      "step": null
+    },
+    {
       "name": "SC-029-step12-create-your-spendly-account.png",
       "sha256": "92a04645ab767a61b525bdfefc82d782b75927ad10c04f95c6a23c1a17c7761d",
       "bytes": 88344,
@@ -595,6 +603,38 @@
       "captured_at": "2026-11-30T21:58:00Z",
       "scenario": "SC-030",
       "step": 9
+    },
+    {
+      "name": "SC-032-flow.mp4",
+      "sha256": "35cf72adef06e905e65cca5a7d850b9f6b8cb0372010c434a348c8e578428814",
+      "bytes": 1098768,
+      "captured_at": "2026-11-30T21:59:01Z",
+      "scenario": "SC-032",
+      "step": null
+    },
+    {
+      "name": "SC-032-step05-email-fail-attempt2.png",
+      "sha256": "c73114402f7e1789e93606675455055db09478b3d2ccc50a77741f5626db6bda",
+      "bytes": 1396856,
+      "captured_at": "2026-11-30T21:59:14Z",
+      "scenario": "SC-032",
+      "step": 5
+    },
+    {
+      "name": "SC-032-step05-email-fail-attempt3.png",
+      "sha256": "6bac9d04b90346b05fcc8652ebab0b711680a046a9c99e1f20cbc07bd78f2964",
+      "bytes": 1396768,
+      "captured_at": "2026-11-30T21:59:25Z",
+      "scenario": "SC-032",
+      "step": 5
+    },
+    {
+      "name": "SC-032-step05-email-fail.png",
+      "sha256": "8adc25dd6591b192ccde2da0e3db172bf3f3a6cdd6301bf4423056616ba18690",
+      "bytes": 557254,
+      "captured_at": "2026-11-30T21:58:59Z",
+      "scenario": "SC-032",
+      "step": 5
     },
     {
       "name": "SETUP-crash-email-tap-adb-input.png",
