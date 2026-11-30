@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002-uncommitted",
-  "generated_at": "2026-11-30T22:42:19Z",
-  "manifest_sha256": "110fdf8e8f2a1b16972ce3964bef01c50d6a931c8a60043122a500e1dae240b0",
+  "generated_at": "2026-11-30T22:44:36Z",
+  "manifest_sha256": "937964783b4a35642b7ede4eeb197435cb54ae94dfab12e80e63ee7e8d0d304a",
   "files": [
     {
       "name": "SC-001-r3-flow-attempt2.mp4",
@@ -51,6 +51,22 @@
       "captured_at": "2026-11-30T22:41:29Z",
       "scenario": "SC-001",
       "step": 14
+    },
+    {
+      "name": "SC-002-r3-flow.mp4",
+      "sha256": "c74f1245041fd71091ae417e1aedb3e999c05d2f81d4dfbfb3debb0acc2738b4",
+      "bytes": 1725797,
+      "captured_at": "2026-11-30T22:44:36Z",
+      "scenario": "SC-002",
+      "step": null
+    },
+    {
+      "name": "SC-002-r3-step18-sc-002-form-filled-eur.png",
+      "sha256": "71afd72686c8e36134b735ea00c679d5d30112f5d0521570f2fa9c7e51f279d9",
+      "bytes": 101646,
+      "captured_at": "2026-11-30T22:44:34Z",
+      "scenario": "SC-002",
+      "step": 18
     },
     {
       "name": "SC-028-r3-step04-create-an-account-immediate.png",
