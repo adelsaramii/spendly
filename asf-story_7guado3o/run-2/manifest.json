@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56+fix-001-uncommitted",
-  "generated_at": "2026-11-30T22:28:42Z",
-  "manifest_sha256": "9c5e4f4ebb914f30d5c6b6c2e9db15cf4780d5dbf2fba440a352d30852c2dc40",
+  "generated_at": "2026-11-30T22:29:39Z",
+  "manifest_sha256": "b767370e0c31b949c08f7a796d10f6cdf2b1a8e59445810775d4733b21d4a987",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -459,6 +459,22 @@
       "captured_at": "2026-11-30T21:47:37Z",
       "scenario": "SC-008",
       "step": null
+    },
+    {
+      "name": "SC-008-r2-flow.mp4",
+      "sha256": "3455ef8ddc2b62a4aaa1469e4d8a9ea901775ef20173976088def825f1816400",
+      "bytes": 1790545,
+      "captured_at": "2026-11-30T22:29:38Z",
+      "scenario": "SC-008",
+      "step": null
+    },
+    {
+      "name": "SC-008-r2-step12-create-account-fail.png",
+      "sha256": "252ee91865fe91c7c66c804a387cb4b2d62855b03915754ecaced73b8fc16544",
+      "bytes": 107596,
+      "captured_at": "2026-11-30T22:29:36Z",
+      "scenario": "SC-008",
+      "step": 12
     },
     {
       "name": "SC-008-step05-email-fail-attempt2.png",
