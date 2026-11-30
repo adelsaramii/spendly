@@ -25,13 +25,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.SerializationException
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.Response
+import retrofit2.Retrofit
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 /**
  * Tests for [NetworkAuthRepository]. Replaces the HTTP boundary with a
@@ -118,6 +123,82 @@ class NetworkAuthRepositoryTest {
         assertEquals(RegisterResult.EmailTaken, result)
         assertNull(store.readRefreshToken())
     }
+
+    /**
+     * Regression for the device failure where a 201 from /auth/register was
+     * shown as a network error: the body goes over real HTTP (MockWebServer)
+     * through Retrofit with the app's own Json, so a DTO the Json cannot
+     * decode makes this test fail the same way the device did.
+     */
+    @Test
+    fun `register 201 over HTTP decodes the body and flips authState to Authenticated`() =
+        runTest(testDispatcher) {
+            val server = MockWebServer()
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(201)
+                    .setHeader("Content-Type", "application/json")
+                    .setBody(
+                        """{"user":{"id":"6635dc12-984f-4095-a07a-ca3513c38b32","email":"qa@example.com"},""" +
+                            """"access_token":"fake-access-token",""" +
+                            """"refresh_token":"fake-refresh-token","expires_in":900}""",
+                    ),
+            )
+            server.start()
+            try {
+                val api = Retrofit.Builder()
+                    .baseUrl(server.url("/"))
+                    .addConverterFactory(
+                        NetworkModule.provideJson()
+                            .asConverterFactory("application/json".toMediaType()),
+                    )
+                    .build()
+                    .create(AuthApi::class.java)
+                val store = FakeAuthTokenStore()
+                val holder = AccessTokenHolder()
+                val sut = buildRepository(api, store, holder, backgroundScope)
+                advanceUntilIdle()
+
+                val result = sut.register("qa@example.com", "pw12345678", "EUR")
+                advanceUntilIdle()
+
+                assertEquals(RegisterResult.Success, result)
+                assertEquals("fake-access-token", holder.value)
+                assertEquals("fake-refresh-token", store.readRefreshToken())
+                val state = sut.authState.value
+                assertTrue(
+                    "After a 201 register authState must be Authenticated; was $state",
+                    state is AuthState.Authenticated,
+                )
+                assertEquals(
+                    "6635dc12-984f-4095-a07a-ca3513c38b32",
+                    (state as AuthState.Authenticated).user.id,
+                )
+                assertEquals("/api/v1/auth/register", server.takeRequest().path)
+            } finally {
+                server.shutdown()
+            }
+        }
+
+    @Test
+    fun `register keeps NetworkError when the call throws and persists nothing`() =
+        runTest(testDispatcher) {
+            val api = object : AuthApi by FakeAuthApi() {
+                override suspend fun register(body: RegisterRequest): Response<AuthResponse> =
+                    throw SerializationException("decode failed")
+            }
+            val store = FakeAuthTokenStore()
+            val holder = AccessTokenHolder()
+            val sut = buildRepository(api, store, holder, backgroundScope)
+            advanceUntilIdle()
+
+            val result = sut.register("qa@example.com", "pw12345678", "EUR")
+            advanceUntilIdle()
+
+            assertEquals(RegisterResult.NetworkError, result)
+            assertNull(holder.value)
+            assertNull(store.readRefreshToken())
+        }
 
     @Test
     fun `logout clears refresh token and authState`() = runTest(testDispatcher) {
