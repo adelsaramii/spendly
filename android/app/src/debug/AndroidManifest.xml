@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Debug-only manifest overlay, merged over src/main/AndroidManifest.xml
+        for the debug build type. It attaches a network security config that
+        permits cleartext HTTP to local development hosts only (see
+        res/xml/network_security_config.xml in this source set). The main
+        manifest deliberately has no networkSecurityConfig, so release builds
+        keep the platform default of HTTPS-only.
+    -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+
+</manifest>
