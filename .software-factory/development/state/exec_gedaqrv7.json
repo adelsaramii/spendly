@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_gedaqrv7",
+  "ticket_id": "story_ynhxm2dd",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_cxngmgtm",
+      "number": 1,
+      "started_at": "2026-11-28T22:06:44.560Z",
+      "actor": "--notes Covered by PR #52",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_46xr5paz",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T22:07:18.261Z",
+      "commit_sha": "bf3ef4bd17f00eb45aaffb8e4979d89393c14732",
+      "notes": "Covered by PR #52"
+    }
+  ],
+  "created_at": "2026-11-28T22:06:44.559Z",
+  "updated_at": "2026-11-28T22:07:18.486Z"
+}

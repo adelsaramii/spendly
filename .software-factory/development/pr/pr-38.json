@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 38,
+  "entry_id": "exec_yao25n9n",
+  "ticket_id": "task_e3ktoljs",
+  "branch": "ticket/task_e3ktoljs-ci-cd-pipeline",
+  "stacks": [
+    "devops"
+  ],
+  "created_at": "2026-11-28T13:50:00.521Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T13:52:03.766Z",
+      "finished_at": "2026-11-28T13:52:16.417Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T13:52:03.767Z",
+          "comment_count": 6,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-38-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "request_changes",
+          "at": "2026-11-28T13:52:16.416Z",
+          "comment_count": 6,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-38-1.json"
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at": "2026-11-28T13:58:44.438Z",
+      "finished_at": "2026-11-28T13:58:53.293Z",
+      "verdicts": {
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T13:58:44.439Z",
+          "comment_count": 5,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-38-2.json"
+        },
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T13:58:53.292Z",
+          "comment_count": 1,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-38-2.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T14:01:13.463Z",
+      "finished_at": "2026-11-28T14:01:13.463Z",
+      "verdict": "approve",
+      "findings_count": 6,
+      "findings_file": "C:/Users/PcVIP/AppData/Local/Temp/qa-findings-38-1.json",
+      "pixel_check": "not_applicable_devops_ticket"
+    }
+  ],
+  "status": "merged",
+  "merged": true,
+  "merge_sha": "3115a2242d80633a035c4bae6225c373aef604e4",
+  "merged_at": "2026-11-28T14:27:50Z"
+}

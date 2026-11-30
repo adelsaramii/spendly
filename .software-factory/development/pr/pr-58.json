@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 58,
+  "entry_id": "exec_gpke2gqk",
+  "ticket_id": "task_opljt128",
+  "branch": "ticket/task_opljt128-settings-persistence",
+  "stacks": [
+    "backend"
+  ],
+  "created_at": "2026-11-29T04:48:03.087Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-29T04:49:46.868Z",
+      "finished_at": "2026-11-29T04:49:46.941Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-29T04:49:46.869Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-58-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-29T04:49:46.940Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-58-1.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-29T04:51:13.599Z",
+      "finished_at": "2026-11-29T04:51:13.599Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": null,
+      "pixel_check": null
+    }
+  ],
+  "evidence_plan": null,
+  "external_qa_iterations": [],
+  "status": "qa_green",
+  "merged": false,
+  "merge_sha": null
+}

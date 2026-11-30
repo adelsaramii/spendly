@@ -1,0 +1,53 @@
+{
+  "id": "story_x5wq35of",
+  "type": "story",
+  "title": "Delete Category",
+  "description": "User deletes a category with a confirmation dialog.",
+  "acceptance_criteria": [
+    {
+      "id": "ac_f003b2d9",
+      "statement": "User taps delete on a category",
+      "format": "plain"
+    },
+    {
+      "id": "ac_26fa1933",
+      "statement": "Confirmation dialog shown",
+      "format": "plain"
+    },
+    {
+      "id": "ac_8b49555f",
+      "statement": "On confirm, category removed from list",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_catlist1"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_backend0",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:58.852Z",
+  "version": 3
+}

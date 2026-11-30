@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_4uugsxma",
+  "ticket_id": "story_tsaqxlhg",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_6bkzbd0n",
+      "number": 1,
+      "started_at": "2026-11-28T22:48:18.772Z",
+      "actor": "--notes PWA Service Worker + Offline",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_ffioycqh",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T23:07:16.532Z",
+      "commit_sha": "7e42e899998347bc3d94aa717c69693bb120266f",
+      "notes": "PR #55 merged. Reviewer fight: CQ iter-1 approve / Security iter-2 approve (3 MAJORs fixed). QA 3/3 ACs green. Precaches 10 entries, OfflineBanner aria-live, API cache cleared on logout."
+    }
+  ],
+  "created_at": "2026-11-28T22:48:18.772Z",
+  "updated_at": "2026-11-28T23:07:16.764Z"
+}

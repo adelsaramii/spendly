@@ -1,0 +1,25 @@
+{
+  "qa": "ticket-qa-runner",
+  "iteration": 1,
+  "head_sha": "b95a946",
+  "pr_number": 55,
+  "ticket_id": "story_tsaqxlhg",
+  "branch": "ticket/story_tsaqxlhg-pwa-sw-offline",
+  "verdict": "approve",
+  "summary": "All 3 ACs verified. ac_dbf778b5 (SW precache): vite build emits dist/sw.js + workbox-5b3f2944.js + manifest precaching 10 entries / 208.84 KiB — authoritative artifact evidence per spec. ac_d59ca8b0 (offline banner + aria-live): e2e spec asserts role='status', aria-live='polite', and copy regex; screenshot offline-banner-visible.png confirms brown-brand sticky banner with warning icon, correct copy, and 'Last synced at 11:59 PM' hint. ac_02aba6ad (cached dashboard readable offline): offline-cached-dashboard.png shows Dashboard heading + content still rendered post-offline reload with banner above. Brief fidelity passes: cream bg, brown accent, composition matches dashboard-with-offline-alert pattern. 16/16 unit tests green, security reviewer fixes verified in compiled SW. No blockers.",
+  "pixel_check": "pass",
+  "findings": [],
+  "acs_verified": 3,
+  "acs_total": 3,
+  "stacks": ["pwa"],
+  "evidence": {
+    "screenshots": [
+      "docs/evidence/pr-55-pwa-sw-offline/online-no-banner.png",
+      "docs/evidence/pr-55-pwa-sw-offline/offline-banner-visible.png",
+      "docs/evidence/pr-55-pwa-sw-offline/offline-cached-dashboard.png"
+    ],
+    "e2e_spec": "pwa/e2e/offline.spec.ts",
+    "unit_tests": "16/16 green (OfflineBanner, lastSynced, storage)",
+    "build_artifact": "dist/sw.js + workbox-5b3f2944.js + manifest.webmanifest, 10 precache entries / 208.84 KiB"
+  }
+}

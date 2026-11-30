@@ -1,0 +1,58 @@
+{
+  "id": "story_z8y8qkax",
+  "type": "story",
+  "title": "Expense List",
+  "description": "Date-descending list of all expenses.",
+  "acceptance_criteria": [
+    {
+      "id": "ac_dbcf5ed4",
+      "statement": "User sees expenses in date-descending order",
+      "format": "plain"
+    },
+    {
+      "id": "ac_874f5383",
+      "statement": "Loading state shown while fetching",
+      "format": "plain"
+    },
+    {
+      "id": "ac_b4fc2dbc",
+      "statement": "Empty state shown when no expenses",
+      "format": "plain"
+    },
+    {
+      "id": "ac_cb2c4f4b",
+      "statement": "Tapping expense navigates to Edit Expense",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_explist1"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_backend0",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:59.016Z",
+  "version": 3
+}

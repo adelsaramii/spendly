@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_qimutfp2",
+  "entry_id": "exec_wmdeszrm",
+  "attempt_id": "att_jlwcc9of",
+  "risk_level": "critical",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": true,
+      "evidence_ids": [
+        "ev_xcwhidqm"
+      ],
+      "reason": "pass from vitest"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": true,
+      "evidence_ids": [
+        "ev_skx8gezv"
+      ],
+      "reason": "pass from eslint"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "integration_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "e2e_test",
+      "required": true,
+      "satisfied": true,
+      "evidence_ids": [
+        "ev_nxwxdduo"
+      ],
+      "reason": "pass from playwright"
+    },
+    {
+      "capability": "architecture_review",
+      "required": true,
+      "satisfied": false,
+      "reason": "critical risk requires an approved architecture review"
+    },
+    {
+      "capability": "security_review",
+      "required": true,
+      "satisfied": false,
+      "reason": "critical risk requires an approved security review"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "5 required capability(ies) unmet: format, static_analysis, integration_test, architecture_review, security_review. [OVERRIDDEN by workflow-v2 at 2026-11-28T12:31:38.423Z]",
+    "unmet_requirements": [
+      "format",
+      "static_analysis",
+      "integration_test",
+      "architecture_review",
+      "security_review"
+    ],
+    "override": {
+      "approved_by": "workflow-v2",
+      "reason": "PR #36 passed PR-flow: both reviewers green iter 2, QA green iter 1, merged as d663e1b. Legacy capability-gate bypassed by design in new workflow (readiness-gate -> planner -> pair-dev -> PR -> reviewer fight -> QA fight -> merge-on-green).",
+      "at": "2026-11-28T12:31:38.423Z"
+    }
+  },
+  "evaluated_at": "2026-11-28T12:31:27.125Z"
+}

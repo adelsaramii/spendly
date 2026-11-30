@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "prof_taxv3qzy",
+  "scope": {
+    "ticket_id": "story_khqdkjl3",
+    "entry_id": "exec_9o6vp1lp",
+    "module_id": "mod_androidx"
+  },
+  "stack_slugs": [
+    "backend-java-spring-boot",
+    "frontend-react",
+    "mobile-android-compose",
+    "db-postgresql",
+    "infra-docker",
+    "infra-github-actions",
+    "testing-playwright"
+  ],
+  "capabilities": [
+    {
+      "capability": "unit_test",
+      "tool_slug": "backend-java-spring-boot",
+      "tool_name": "Java Spring Boot",
+      "invocation": {
+        "transport": "bash",
+        "command": "JUnit 5"
+      },
+      "required": true,
+      "risk_floor": "low",
+      "status": "selected"
+    },
+    {
+      "capability": "lint",
+      "tool_slug": "backend-java-spring-boot",
+      "tool_name": "Java Spring Boot",
+      "invocation": {
+        "transport": "bash",
+        "command": "Checkstyle ."
+      },
+      "required": true,
+      "risk_floor": "low",
+      "status": "selected"
+    },
+    {
+      "capability": "format",
+      "tool_slug": "backend-java-spring-boot",
+      "tool_name": "Java Spring Boot",
+      "invocation": {
+        "transport": "bash",
+        "command": "Spotless ."
+      },
+      "required": false,
+      "risk_floor": "low",
+      "status": "selected"
+    },
+    {
+      "capability": "static_analysis",
+      "tool_slug": "backend-java-spring-boot",
+      "tool_name": "Java Spring Boot",
+      "invocation": {
+        "transport": "bash",
+        "command": "SpotBugs ."
+      },
+      "required": false,
+      "risk_floor": "medium",
+      "status": "selected"
+    },
+    {
+      "capability": "integration_test",
+      "tool_slug": "backend-java-spring-boot",
+      "tool_name": "Java Spring Boot",
+      "invocation": {
+        "transport": "bash",
+        "command": "Testcontainers"
+      },
+      "required": false,
+      "risk_floor": "medium",
+      "status": "selected"
+    },
+    {
+      "capability": "e2e_test",
+      "tool_slug": "frontend-react",
+      "tool_name": "React",
+      "invocation": {
+        "transport": "bash",
+        "command": "Playwright"
+      },
+      "required": false,
+      "risk_floor": "high",
+      "status": "selected"
+    }
+  ],
+  "missing_capabilities": [
+    {
+      "capability": "build",
+      "reason": "No tool found in catalog for stack backend-java-spring-boot, frontend-react, mobile-android-compose, db-postgresql, infra-docker, infra-github-actions, testing-playwright."
+    }
+  ],
+  "resolved_at": "2026-11-28T22:06:06.077Z"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_mwae3ndm",
+  "ticket_id": "story_7mph7wlv",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_q9szxsie",
+      "number": 1,
+      "started_at": "2026-11-28T20:04:44.410Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_pkq0udwd",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T20:05:02.627Z",
+      "commit_sha": "a1ce83a970118bd2774272f3528677dc778f031d",
+      "notes": "Delivered as part of PR #47 (Edit Expense). Delete button + ConfirmSheet + delete action + DismissWithDeleteSuccess path all shipped; 2 AC covered by editExpense_confirmDelete + VM delete-flow tests."
+    }
+  ],
+  "created_at": "2026-11-28T20:04:44.409Z",
+  "updated_at": "2026-11-28T20:05:02.871Z"
+}

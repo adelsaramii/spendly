@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_g1sdjyuv",
+  "ticket_id": "story_upagmqzt",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_04l2mfeo",
+      "number": 1,
+      "started_at": "2026-11-28T14:57:50.960Z",
+      "actor": "workflow-v2",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_x9ft01ne",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T14:57:58.783Z"
+    }
+  ],
+  "created_at": "2026-11-28T14:57:50.959Z",
+  "updated_at": "2026-11-28T14:57:59.080Z"
+}

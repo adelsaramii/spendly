@@ -1,0 +1,65 @@
+{
+  "id": "task_opljt128",
+  "type": "task",
+  "title": "Settings persistence",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Implement the server-side user settings persistence and the GET/PUT /api/v1/settings endpoints consumed by the Settings screen on both clients. Scope is per-user and includes: display currency (ISO 4217 code), preferred locale, dark-mode preference. Owns the user_settings table (Flyway), the entity + repository + service + REST controller, and the DTO. Default row is created on user registration (hook into the existing registration flow).",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [],
+    "architecture_refs": [
+      "module:mod_backend0",
+      "module:mod_postgres"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.401Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_0ef215d5",
+      "statement": "GET /api/v1/settings with a valid JWT returns 200 and {currency_code, locale, dark_mode} for the authenticated user.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_4ce75891",
+      "statement": "PUT /api/v1/settings with a valid body persists the change and the response echoes the saved values.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_e88b8b69",
+      "statement": "PUT /api/v1/settings with an invalid currency_code (not ISO 4217) returns 400 with a validation error referencing the offending field.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_0950a52b",
+      "statement": "A Flyway migration adds `user_settings (user_id uuid pk fk users.id on delete cascade, currency_code char(3) not null default 'USD', locale text not null default 'en-US', dark_mode boolean not null default false, updated_at timestamptz not null default now())`.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_2dfebab5",
+      "statement": "Registering a new account creates the default settings row (integration test asserts GET /api/v1/settings returns the defaults immediately after registration).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_329569a7",
+      "statement": "An integration test against a real Postgres container exercises get → put → get and asserts the value round-trips.",
+      "format": "plain"
+    }
+  ]
+}

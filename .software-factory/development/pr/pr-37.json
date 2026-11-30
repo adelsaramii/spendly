@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 37,
+  "entry_id": "exec_zic6gqlr",
+  "ticket_id": "task_ctiiveqz",
+  "branch": "ticket/task_ctiiveqz-setup-android",
+  "stacks": [
+    "android"
+  ],
+  "created_at": "2026-11-28T12:59:50.046Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T13:01:45.436Z",
+      "finished_at": "2026-11-28T13:02:07.233Z",
+      "verdicts": {
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T13:01:45.437Z",
+          "comment_count": 3,
+          "comments_file": "C:/Users/PcVIP/spendly/.tmp-sec-findings-37-1.json"
+        },
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T13:02:07.233Z",
+          "comment_count": 2,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/review-cq-37-1.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T13:06:56.335Z",
+      "finished_at": "2026-11-28T13:06:56.335Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": "C:/Users/PcVIP/.software-factory/development/reports/exec_zic6gqlr/qa-iter-1/findings.json",
+      "pixel_check": null
+    }
+  ],
+  "status": "merged",
+  "merged": true,
+  "merge_sha": "3a8512ad42499ac7b1bd591375a7fa44aaca87a6",
+  "merged_at": "2026-11-28T13:07:46Z"
+}

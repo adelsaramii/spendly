@@ -1,0 +1,63 @@
+{
+  "id": "story_rbddpdry",
+  "type": "story",
+  "title": "Add Expense Form",
+  "description": "Form to add a new expense with amount, category, date, and note.",
+  "acceptance_criteria": [
+    {
+      "id": "ac_d1d8d676",
+      "statement": "User fills amount, category, date, and note",
+      "format": "plain"
+    },
+    {
+      "id": "ac_97d31f2a",
+      "statement": "User taps save and expense is created",
+      "format": "plain"
+    },
+    {
+      "id": "ac_11f4a56d",
+      "statement": "Inline validation errors shown for invalid input",
+      "format": "plain"
+    },
+    {
+      "id": "ac_fc05fb6a",
+      "statement": "Loading state shown during save",
+      "format": "plain"
+    },
+    {
+      "id": "ac_277eb8fa",
+      "statement": "Success confirmation on save",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_addexpn1"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_backend0",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:58.720Z",
+  "version": 3
+}

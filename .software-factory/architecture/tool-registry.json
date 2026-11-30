@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "tools": [
+    {
+      "tool_id": "tool_imdl4rrr",
+      "slug": "backend-java-spring-boot",
+      "capability": "format",
+      "scope": "project_dev",
+      "name": "Spotless",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:11.080Z"
+    },
+    {
+      "tool_id": "tool_5wclgpx1",
+      "slug": "backend-java-spring-boot",
+      "capability": "lint",
+      "scope": "project_dev",
+      "name": "Checkstyle",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:11.331Z"
+    },
+    {
+      "tool_id": "tool_fvrlbcqm",
+      "slug": "backend-java-spring-boot",
+      "capability": "static_analysis",
+      "scope": "project_dev",
+      "name": "SpotBugs",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:11.545Z"
+    },
+    {
+      "tool_id": "tool_ksxwhzqk",
+      "slug": "backend-java-spring-boot",
+      "capability": "unit_test",
+      "scope": "project_dev",
+      "name": "JUnit 5",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:11.760Z"
+    },
+    {
+      "tool_id": "tool_hd6m5pfo",
+      "slug": "backend-java-spring-boot",
+      "capability": "integration_test",
+      "scope": "project_dev",
+      "name": "Testcontainers",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:11.971Z"
+    },
+    {
+      "tool_id": "tool_utfmuqae",
+      "slug": "frontend-react",
+      "capability": "lint",
+      "scope": "project_dev",
+      "name": "ESLint",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:15.830Z"
+    },
+    {
+      "tool_id": "tool_apk5tq1b",
+      "slug": "frontend-react",
+      "capability": "format",
+      "scope": "project_dev",
+      "name": "Prettier",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:16.056Z"
+    },
+    {
+      "tool_id": "tool_da7hvm9x",
+      "slug": "frontend-react",
+      "capability": "unit_test",
+      "scope": "project_dev",
+      "name": "Vitest + React Testing Library",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:16.268Z"
+    },
+    {
+      "tool_id": "tool_fkbmlsig",
+      "slug": "frontend-react",
+      "capability": "e2e_test",
+      "scope": "project_dev",
+      "name": "Playwright",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:16.488Z"
+    },
+    {
+      "tool_id": "tool_1hzwfb4c",
+      "slug": "mobile-android-compose",
+      "capability": "lint",
+      "scope": "project_dev",
+      "name": "ktlint",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:20.076Z"
+    },
+    {
+      "tool_id": "tool_nt1spwcw",
+      "slug": "mobile-android-compose",
+      "capability": "static_analysis",
+      "scope": "project_dev",
+      "name": "detekt",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:20.293Z"
+    },
+    {
+      "tool_id": "tool_ydpeo75v",
+      "slug": "mobile-android-compose",
+      "capability": "unit_test",
+      "scope": "project_dev",
+      "name": "JUnit 4 + Compose UI Test",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:20.517Z"
+    },
+    {
+      "tool_id": "tool_g8cqtimf",
+      "slug": "db-postgresql",
+      "capability": "lint",
+      "scope": "project_dev",
+      "name": "sqlfluff",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:24.815Z"
+    },
+    {
+      "tool_id": "tool_l8ejserg",
+      "slug": "infra-docker",
+      "capability": "lint",
+      "scope": "project_ci",
+      "name": "hadolint",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:25.026Z"
+    },
+    {
+      "tool_id": "tool_8rc4gqpu",
+      "slug": "infra-docker",
+      "capability": "security_scan",
+      "scope": "project_ci",
+      "name": "Trivy",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:25.239Z"
+    },
+    {
+      "tool_id": "tool_mhvphfvm",
+      "slug": "infra-github-actions",
+      "capability": "lint",
+      "scope": "project_ci",
+      "name": "actionlint",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:25.453Z"
+    },
+    {
+      "tool_id": "tool_nyekqdn6",
+      "slug": "infra-github-actions",
+      "capability": "secret_scan",
+      "scope": "project_ci",
+      "name": "gitleaks",
+      "status": "approved",
+      "approved_by": "tech-lead",
+      "approved_at": "2026-11-26T23:33:25.671Z"
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-11-26T23:33:11.080Z",
+      "operation": "approve",
+      "slug": "backend-java-spring-boot",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:11.331Z",
+      "operation": "approve",
+      "slug": "backend-java-spring-boot",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:11.545Z",
+      "operation": "approve",
+      "slug": "backend-java-spring-boot",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:11.760Z",
+      "operation": "approve",
+      "slug": "backend-java-spring-boot",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:11.971Z",
+      "operation": "approve",
+      "slug": "backend-java-spring-boot",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:15.830Z",
+      "operation": "approve",
+      "slug": "frontend-react",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:16.056Z",
+      "operation": "approve",
+      "slug": "frontend-react",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:16.268Z",
+      "operation": "approve",
+      "slug": "frontend-react",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:16.488Z",
+      "operation": "approve",
+      "slug": "frontend-react",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:20.076Z",
+      "operation": "approve",
+      "slug": "mobile-android-compose",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:20.293Z",
+      "operation": "approve",
+      "slug": "mobile-android-compose",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:20.517Z",
+      "operation": "approve",
+      "slug": "mobile-android-compose",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:24.815Z",
+      "operation": "approve",
+      "slug": "db-postgresql",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:25.026Z",
+      "operation": "approve",
+      "slug": "infra-docker",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:25.239Z",
+      "operation": "approve",
+      "slug": "infra-docker",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:25.453Z",
+      "operation": "approve",
+      "slug": "infra-github-actions",
+      "actor": "cli",
+      "outcome": "success"
+    },
+    {
+      "at": "2026-11-26T23:33:25.671Z",
+      "operation": "approve",
+      "slug": "infra-github-actions",
+      "actor": "cli",
+      "outcome": "success"
+    }
+  ]
+}

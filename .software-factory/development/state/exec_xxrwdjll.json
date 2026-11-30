@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_xxrwdjll",
+  "ticket_id": "story_6opymdgd",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_kjqhrcul",
+      "number": 1,
+      "started_at": "2026-11-28T17:03:47.650Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_jfyb5uuu",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T17:41:13.329Z",
+      "commit_sha": "7f64cc13b9a038870bc794ac3150c8563d8a752c",
+      "notes": "PR #44 merged; CQ+security+QA approved; gate overridden"
+    }
+  ],
+  "created_at": "2026-11-28T17:03:47.649Z",
+  "updated_at": "2026-11-28T17:41:13.643Z"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "task_kkibvrbo",
+  "type": "task",
+  "title": "Auth API integration",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Implement the client-side authentication plumbing in both the PWA and the Android app: a shared contract (register, login, refresh, logout, forgot-password) wired to the backend's /api/v1/auth/* endpoints. PWA: a typed API client generated from backend/openapi.yaml, a React Query mutation + context hook providing `useAuth()`, token storage in localStorage + silent refresh on 401, and a route guard that redirects unauthenticated routes to /signin. Android: a Retrofit interface generated from the same OpenAPI spec, a Hilt-provided AuthRepository persisting the refresh token to DataStore, an OkHttp Authenticator for silent refresh, and a navigation guard redirecting unauthenticated destinations to the Sign In screen.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_signin01"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.793Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_47134df5",
+      "statement": "In the PWA, signing in with valid credentials (`POST /api/v1/auth/login` → 200) populates `useAuth().user`, stores the access + refresh tokens, and navigates to the Dashboard.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_418af01d",
+      "statement": "In the PWA, an expired access token triggers a silent refresh via the stored refresh token and the original request is retried transparently; a Playwright test asserts this using a backend that returns 401 then 200 after refresh.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_e619b16f",
+      "statement": "In the PWA, navigating to a protected route while unauthenticated redirects to the Sign In screen (scr_signin01).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_ded47862",
+      "statement": "In Android, signing in persists the refresh token to DataStore and subsequent app launches start on the Dashboard (verified by instrumented test with ADB clear + relaunch).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_9c900842",
+      "statement": "In Android, an expired access token triggers the OkHttp Authenticator to refresh and retry; an instrumented test asserts the end-to-end flow against a running backend.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_e1918733",
+      "statement": "In Android, navigating to a protected composable while unauthenticated redirects to the Sign In screen (scr_signin01).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_ffe63a64",
+      "statement": "Both clients consume a typed client generated from backend/openapi.yaml — no hand-rolled request shapes for auth endpoints (CI check).",
+      "format": "plain"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "task_yu2fx8ej",
+  "type": "task",
+  "title": "Expense CRUD API",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Implement the server-side CRUD endpoints for user-scoped expense entries, including list (optionally grouped by day), create, update, delete, and a monthly aggregation endpoint used by the Dashboard. Owns the expenses table (Flyway), the Jpa entity/repository/service, the @RestController under /api/v1/expenses, and the DTOs. All endpoints require a valid bearer JWT and enforce user scoping. The monthly aggregation endpoint returns both the running total for the requested month and the per-category breakdown used by the dashboard donut.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [],
+    "architecture_refs": [
+      "module:mod_backend0",
+      "module:mod_postgres"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.441Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_71539968",
+      "statement": "GET /api/v1/expenses?month=YYYY-MM returns 200 and {items:[...], total_minor_units, per_category:[{category_id, minor_units}]} scoped to the caller's user_id.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_1033297e",
+      "statement": "POST /api/v1/expenses with a valid body returns 201 and the created expense; a follow-up GET includes the new row and the total/per-category totals shift accordingly.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_073defa9",
+      "statement": "PUT /api/v1/expenses/{id} owned by another user returns 404 (ownership non-enumerable).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_e33bbb77",
+      "statement": "DELETE /api/v1/expenses/{id} returns 204; follow-up GET does not include the id and the aggregated totals reflect the removal.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_f9a4d355",
+      "statement": "A Flyway migration creates `expenses (id uuid pk, user_id uuid fk users.id on delete cascade, category_id uuid fk categories.id on delete restrict, minor_units bigint not null, currency_code char(3) not null, occurred_on date not null, note text, created_at timestamptz not null default now())` plus indexes on (user_id, occurred_on) and (user_id, category_id).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_217242e5",
+      "statement": "An integration test against a real Postgres container exercises the full flow including the monthly aggregation math and asserts user scoping on every endpoint.",
+      "format": "plain"
+    }
+  ]
+}

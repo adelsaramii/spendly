@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 43,
+  "entry_id": "exec_oqz7auxd",
+  "ticket_id": "story_yagqao1v",
+  "branch": "ticket/story_yagqao1v-app-shell-android",
+  "stacks": [
+    "android"
+  ],
+  "created_at": "2026-11-28T16:53:05.171Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T17:10:00.000Z",
+      "finished_at": "2026-11-28T17:15:00.000Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T17:12:00.000Z",
+          "comment_count": 3,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-43-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T17:14:00.000Z",
+          "comment_count": 1,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-43-1.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T17:16:00.000Z",
+      "finished_at": "2026-11-28T17:20:00.000Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": "C:/Users/PcVIP/AppData/Local/Temp/qa-findings-43-1.json",
+      "pixel_check": null
+    }
+  ],
+  "status": "merged",
+  "merged": true,
+  "merge_sha": "7700684e5195c8fdc1bb6647ddb66089d24e2efa",
+  "merged_at": "2026-11-28T17:03:11Z"
+}

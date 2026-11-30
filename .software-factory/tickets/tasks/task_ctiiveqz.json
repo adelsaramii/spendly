@@ -1,0 +1,61 @@
+{
+  "id": "task_ctiiveqz",
+  "type": "task",
+  "title": "Setup Android project",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Scaffold the Android application module: create a fresh Kotlin + Jetpack Compose single-activity project under android/, wire Gradle version catalogs, configure MinSdk/CompileSdk per engineering standards, add Hilt, Navigation Compose, Retrofit, DataStore, and Paparazzi dependencies. Produce a runnable app whose entry point is a Splash composable that routes to Sign In (unauthenticated) or Dashboard (authenticated) based on DataStore. No business logic beyond the splash + auth-aware routing — subsequent tickets populate real screens. CI build must succeed from a clean checkout.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_splash01"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.507Z",
+  "version": 4,
+  "acceptance_criteria": [
+    {
+      "id": "ac_6b821d1b",
+      "statement": "`./gradlew :app:assembleDebug` succeeds from a clean checkout and produces app-debug.apk.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_fee5535f",
+      "statement": "`./gradlew :app:connectedDebugAndroidTest` runs the baseline Paparazzi screenshot test asserting the Splash composable renders with the brand mark.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_3aebab6f",
+      "statement": "Launching the installed APK shows the Splash screen (centered wordmark on the brand surface, per scr_splash01), then routes to Sign In when no auth token is stored.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_d5545cbb",
+      "statement": "A README.md under android/ documents how to build, run, and swap the backend base URL via `local.properties`.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_38c406f4",
+      "statement": "Hilt, Navigation Compose, Retrofit, DataStore, and Paparazzi all appear in gradle/libs.versions.toml with pinned versions and are referenced from `:app` build.gradle.kts.",
+      "format": "plain"
+    }
+  ]
+}

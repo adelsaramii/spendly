@@ -1,0 +1,51 @@
+{
+  "id": "story_tsaqxlhg",
+  "type": "story",
+  "title": "PWA Service Worker / Offline",
+  "description": "PWA caches assets for offline use. App shows offline banner when network unavailable.",
+  "acceptance_criteria": [
+    {
+      "id": "ac_dbf778b5",
+      "statement": "Service worker caches app shell",
+      "format": "plain"
+    },
+    {
+      "id": "ac_d59ca8b0",
+      "statement": "Offline banner shown when network unavailable",
+      "format": "plain"
+    },
+    {
+      "id": "ac_02aba6ad",
+      "statement": "Cached data shown in offline mode",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_dashbrd1"
+    ],
+    "architecture_refs": [
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:58.762Z",
+  "version": 4
+}

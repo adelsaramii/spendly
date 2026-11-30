@@ -1,0 +1,61 @@
+{
+  "id": "task_d8buhx29",
+  "type": "task",
+  "title": "Setup PWA project",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Scaffold the PWA application module: create a fresh React + Vite + TypeScript project under pwa/, add react-router, react-hook-form, zod, @tanstack/react-query, vite-plugin-pwa, and openapi-typescript-codegen (consuming backend/openapi.yaml). Configure the Web App Manifest + service worker precache. Produce a runnable PWA whose entry point is a Splash route that reads auth state and navigates to Sign In (unauthenticated) or Dashboard (authenticated). No business logic beyond auth-aware routing — subsequent tickets populate real screens. `npm run build` must succeed and Playwright smoke test must pass against the dev server.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_splash01"
+    ],
+    "architecture_refs": [
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.569Z",
+  "version": 4,
+  "acceptance_criteria": [
+    {
+      "id": "ac_dff960bb",
+      "statement": "`npm ci && npm run build` succeeds from a clean checkout and produces a dist/ bundle including the service worker and manifest.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_33916936",
+      "statement": "`npm run dev` on port 5173 renders the Splash route (centered wordmark on the brand surface, per scr_splash01) and navigates to /signin when no token is stored.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_0a08a85f",
+      "statement": "A Playwright smoke test asserts the Splash → Sign-In redirect in an unauthenticated browser context.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_840a83b2",
+      "statement": "The Web App Manifest declares name=\"Spendly\", theme_color from the brand token, and supplies the required 192×192 and 512×512 icons.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_df8c1ad5",
+      "statement": "A README.md under pwa/ documents how to build, run, and swap the backend base URL via `VITE_API_URL`.",
+      "format": "plain"
+    }
+  ]
+}

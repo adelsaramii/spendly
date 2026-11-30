@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 46,
+  "entry_id": "exec_5lq7mdnz",
+  "ticket_id": "story_rbddpdry",
+  "branch": "ticket/story_rbddpdry-add-expense-android",
+  "stacks": [
+    "android"
+  ],
+  "created_at": "2026-11-28T19:20:46.355Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T19:23:00.000Z",
+      "finished_at": "2026-11-28T19:26:07.038Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "request_changes",
+          "at": "2026-11-28T19:26:07.038Z",
+          "comment_count": 8,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-46-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T19:23:31.271Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-46-1.json"
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at": "2026-11-28T19:34:29.720Z",
+      "finished_at": "2026-11-28T19:34:33.327Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T19:34:29.722Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-46-2.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T19:34:33.326Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-46-1.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T19:37:17.677Z",
+      "finished_at": "2026-11-28T19:37:17.677Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": "C:/Users/PcVIP/AppData/Local/Temp/qa-findings-46-1.json",
+      "pixel_check": {
+        "result": "pass",
+        "screen_id": "scr_addexpn1",
+        "snapshots_matched": [
+          "addExpense_default_rendersEmptyForm",
+          "addExpense_filledValid_enablesSave",
+          "addExpense_validationFailed_showsInlineErrors",
+          "addExpense_loading_disablesFormAndShowsSpinner",
+          "addExpense_error_showsGlobalErrorBlock"
+        ],
+        "notes": "Judged on brief fidelity per feedback_figma_audit_criteria (composition / mood / right-screen-for-flow), not font census. All 5 states match scr_addexpn1 spec: Close + 'Add expense' + Save top bar; Amount input with currency affix; Category chip grid with hue dots per design system (Housing, Groceries, Dining out, Transport, Subscriptions, Misc); Date row with Change action; optional Note field. Inline red errors in validation state, global error banner above form in server/network error state. Warm paper surface + brand brown primary CTA consistent with design system."
+      }
+    }
+  ],
+  "evidence_plan": null,
+  "external_qa_iterations": [],
+  "status": "qa_green",
+  "merged": false,
+  "merge_sha": null
+}

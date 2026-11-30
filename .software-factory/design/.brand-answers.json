@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-11-26T00:00:00Z",
+  "answers": {
+    "tone": ["warm", "confident", "grounded"],
+    "precedents": [
+      {
+        "name": "Monzo",
+        "why": "Big-type balances and friendly coral accents. Consumer-first, rejects enterprise sterility."
+      },
+      {
+        "name": "Copilot",
+        "why": "Expressive category colors and card-based month view. Human, warm, personal-finance-native."
+      }
+    ],
+    "mood": "A calm wallet — warm light, soft edges, weightless motion. Feels like opening a well-made leather wallet. Warm paper-ish neutrals, soft shadows, type that breathes. Nothing shouts. Confidence through restraint.",
+    "density": "balanced",
+    "formality": "neutral",
+    "formality_qualifier": "professional but warm — leans neutral, with human warmth",
+    "dark_mode": true,
+    "dark_mode_priority": "light-primary, dark supported",
+    "anti_patterns": [
+      "No navy-blue + white bank-dashboard palette",
+      "No 'big number on a card' hero metric",
+      "No gradient-washed metric tiles",
+      "No corporate stock-photo empty states",
+      "Not another Stripe/Linear clone — warmer, more human"
+    ]
+  }
+}

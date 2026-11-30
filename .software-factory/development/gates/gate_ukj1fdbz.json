@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_ukj1fdbz",
+  "entry_id": "exec_yao25n9n",
+  "attempt_id": "att_ftjdrl0z",
+  "risk_level": "low",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "integration_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "e2e_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "independent_review",
+      "required": false,
+      "satisfied": true,
+      "reason": "optional for this risk level"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "3 required capability(ies) unmet: unit_test, lint, format. [OVERRIDDEN by workflow-v2 at 2026-11-28T14:28:09.213Z]",
+    "unmet_requirements": [
+      "unit_test",
+      "lint",
+      "format"
+    ],
+    "override": {
+      "approved_by": "workflow-v2",
+      "reason": "PR #38 passed PR-flow: reviewers+QA green, merged as 3115a22. Legacy capability-gate bypassed.",
+      "at": "2026-11-28T14:28:09.213Z"
+    }
+  },
+  "evaluated_at": "2026-11-28T14:28:06.094Z"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_hbdr81cs",
+  "ticket_id": "task_39zdfyar",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_k9hurwxs",
+      "number": 1,
+      "started_at": "2026-11-29T04:02:26.778Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_uqtu50w7",
+      "outcome": "pass",
+      "finished_at": "2026-11-29T04:20:30.275Z",
+      "notes": "Shipped as PR #56 (squash d4246e71). Reviewer+QA both green iter-1. AC deviation: ac_80786ac7 satisfied with local Postgres (not Testcontainers) due to Docker unavailable locally; CI uses postgres:16 service container."
+    }
+  ],
+  "created_at": "2026-11-29T04:02:26.777Z",
+  "updated_at": "2026-11-29T04:20:32.975Z"
+}

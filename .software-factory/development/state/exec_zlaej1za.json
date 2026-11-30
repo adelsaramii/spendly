@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_zlaej1za",
+  "ticket_id": "story_xeb1e5fg",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_ckhm8eko",
+      "number": 1,
+      "started_at": "2026-11-28T22:07:52.236Z",
+      "actor": "--notes Logout from Settings",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_dghahltk",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T22:34:07.571Z",
+      "commit_sha": "215135626780de99e488ae0288b93c34d6579657",
+      "notes": "PR #53 merged, Logout feature shipped"
+    }
+  ],
+  "created_at": "2026-11-28T22:07:52.235Z",
+  "updated_at": "2026-11-28T22:34:07.786Z"
+}

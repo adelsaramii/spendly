@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 40,
+  "entry_id": "exec_wdztua7x",
+  "ticket_id": "story_7guado3o",
+  "branch": "ticket/story_7guado3o-register-android",
+  "stacks": [
+    "android"
+  ],
+  "created_at": "2026-11-28T14:30:06.381Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T14:45:00.000Z",
+      "finished_at": "2026-11-28T14:45:00.000Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "request_changes",
+          "at": "2026-11-28T14:45:00.000Z",
+          "comment_count": 6,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-40-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T14:45:00.000Z",
+          "comment_count": 10,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-40-1.json"
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at": "2026-11-28T15:00:00.000Z",
+      "finished_at": "2026-11-28T15:00:00.000Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T15:00:00.000Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/spendly/review-cq-40-2.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T15:00:00.000Z",
+          "comment_count": 10,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-40-1.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T14:55:14.932Z",
+      "finished_at": "2026-11-28T14:55:14.932Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": null,
+      "pixel_check": null
+    }
+  ],
+  "status": "merged",
+  "merged": true,
+  "merge_sha": "086d51ab84b42967d9dd3adc36634539de3eebe3",
+  "merged_at": "2026-11-28T14:56:03Z"
+}

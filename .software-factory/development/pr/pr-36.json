@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 36,
+  "entry_id": "exec_wmdeszrm",
+  "ticket_id": "task_d8buhx29",
+  "branch": "ticket/task_d8buhx29-setup-pwa-project",
+  "stacks": [
+    "pwa"
+  ],
+  "created_at": "2026-11-28T12:00:45.322Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T12:18:23.248Z",
+      "finished_at": "2026-11-28T12:19:42.784Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T12:18:23.249Z",
+          "comment_count": 3,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/review-cq-36-1.json"
+        },
+        "security-reviewer": {
+          "verdict": "request_changes",
+          "at": "2026-11-28T12:19:42.784Z",
+          "comment_count": 3,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/sec-findings-36-1.json"
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at": "2026-11-28T12:22:54.011Z",
+      "finished_at": "2026-11-28T12:23:18.879Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T12:22:54.012Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/review-cq-36-2.json"
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T12:23:18.878Z",
+          "comment_count": 0,
+          "comments_file": "C:/Users/PcVIP/AppData/Local/Temp/review-sec-36-2.json"
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T12:30:05.851Z",
+      "finished_at": "2026-11-28T12:30:05.851Z",
+      "verdict": "approve",
+      "findings_count": 2,
+      "findings_file": "C:/Users/PcVIP/.software-factory/development/reports/exec_wmdeszrm/qa-iter-1/findings.json",
+      "pixel_check": "skipped_no_figma_reference"
+    }
+  ],
+  "status": "merged",
+  "merged": true,
+  "merge_sha": "d663e1b09ca58911d4da22f76bdbe348c0dcb41c",
+  "merged_at": "2026-11-28T12:30:58Z"
+}

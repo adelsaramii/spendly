@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_mioegrqf",
+  "ticket_id": "story_x5wq35of",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_dglerjk1",
+      "number": 1,
+      "started_at": "2026-11-28T22:06:44.775Z",
+      "actor": "--notes Covered by PR #52",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_l1aqlnr4",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T22:07:26.940Z",
+      "commit_sha": "bf3ef4bd17f00eb45aaffb8e4979d89393c14732",
+      "notes": "Covered by PR #52"
+    }
+  ],
+  "created_at": "2026-11-28T22:06:44.774Z",
+  "updated_at": "2026-11-28T22:07:27.165Z"
+}

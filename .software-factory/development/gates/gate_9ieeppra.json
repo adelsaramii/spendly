@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_9ieeppra",
+  "entry_id": "exec_9o6vp1lp",
+  "attempt_id": "att_45mmvcq2",
+  "risk_level": "low",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "integration_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "e2e_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "independent_review",
+      "required": false,
+      "satisfied": true,
+      "reason": "optional for this risk level"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "3 required capability(ies) unmet: unit_test, lint, format. [OVERRIDDEN by adelsaarami at 2026-11-28T22:06:18.235Z]",
+    "unmet_requirements": [
+      "unit_test",
+      "lint",
+      "format"
+    ],
+    "override": {
+      "approved_by": "adelsaarami",
+      "reason": "PR #52 merged bf3ef4b; reviewers + QA green; android stack uses gradle not catalog tools (legacy capability-gate mismatch)",
+      "at": "2026-11-28T22:06:18.235Z"
+    }
+  },
+  "evaluated_at": "2026-11-28T22:06:08.618Z"
+}

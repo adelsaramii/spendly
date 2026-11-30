@@ -1,0 +1,282 @@
+[
+  {
+    "canonical_id": "epic_cpw5e6gq",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKT0Q",
+    "external_key": "#1",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/1",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "epic_2p8iskaz",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKV2A",
+    "external_key": "#2",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/2",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "epic_d6buwd0o",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKXsA",
+    "external_key": "#3",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/3",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "epic_hoaihgdk",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKb2g",
+    "external_key": "#4",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/4",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "epic_pnbfcgaw",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKd5g",
+    "external_key": "#5",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/5",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "epic_wh28ije4",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKffA",
+    "external_key": "#6",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/6",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_dwqp5ut5",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKmQQ",
+    "external_key": "#7",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/7",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_non0uvms",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKpSg",
+    "external_key": "#8",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/8",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_7guado3o",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKrwA",
+    "external_key": "#9",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/9",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_p4b1b5ui",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKwpA",
+    "external_key": "#10",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/10",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_6opymdgd",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioKzqw",
+    "external_key": "#11",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/11",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_qpqqn1dd",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioK2_w",
+    "external_key": "#12",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/12",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_rbddpdry",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioK7dg",
+    "external_key": "#13",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/13",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_7wm1qheo",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioK_NQ",
+    "external_key": "#14",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/14",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_z8y8qkax",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLB9A",
+    "external_key": "#15",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/15",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_7mph7wlv",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLHdg",
+    "external_key": "#16",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/16",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_khqdkjl3",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLKvg",
+    "external_key": "#17",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/17",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_obasmg5q",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLNiQ",
+    "external_key": "#18",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/18",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_ynhxm2dd",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLS8Q",
+    "external_key": "#19",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/19",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_x5wq35of",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLVVQ",
+    "external_key": "#20",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/20",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_pvoh8sxr",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLYyQ",
+    "external_key": "#21",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/21",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_f5ciyw89",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLdxQ",
+    "external_key": "#22",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/22",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_xeb1e5fg",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLg1A",
+    "external_key": "#23",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/23",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_tsaqxlhg",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLjbw",
+    "external_key": "#24",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/24",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_yagqao1v",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLoCQ",
+    "external_key": "#25",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/25",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "story_upagmqzt",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLqpg",
+    "external_key": "#26",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/26",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_ctiiveqz",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioLzvw",
+    "external_key": "#27",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/27",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_d8buhx29",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioL2MA",
+    "external_key": "#28",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/28",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_kkibvrbo",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioL3Zw",
+    "external_key": "#29",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/29",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_yu2fx8ej",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioL7aA",
+    "external_key": "#30",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/30",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_39zdfyar",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioL8qw",
+    "external_key": "#31",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/31",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_opljt128",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioL9yQ",
+    "external_key": "#32",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/32",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_e3ktoljs",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioMBaQ",
+    "external_key": "#33",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/33",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_gue5yghh",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioMC-w",
+    "external_key": "#34",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/34",
+    "transport": "mcp"
+  },
+  {
+    "canonical_id": "task_whkrcpuz",
+    "provider": "github",
+    "external_id": "I_kwDOV8ZBLc8AAAABioMEJQ",
+    "external_key": "#35",
+    "external_url": "https://github.com/adelsaramii/spendly/issues/35",
+    "transport": "mcp"
+  }
+]

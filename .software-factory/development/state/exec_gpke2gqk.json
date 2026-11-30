@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_gpke2gqk",
+  "ticket_id": "task_opljt128",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_eenjnz1a",
+      "number": 1,
+      "started_at": "2026-11-29T04:36:04.397Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_zo6rcubt",
+      "outcome": "pass",
+      "finished_at": "2026-11-29T04:51:35.212Z",
+      "notes": "Shipped as PR #58 (squash a4a23419). Reviewer+QA both green iter-1 (2 nits advisory, 0 critical/major). AC deviation: ac_329569a7 satisfied with local Postgres 16; CI uses postgres:16 service container. Registration hook (UserRegisteredEvent) provided for task_kkibvrbo to publish from /auth/register."
+    }
+  ],
+  "created_at": "2026-11-29T04:36:04.396Z",
+  "updated_at": "2026-11-29T04:51:35.536Z"
+}

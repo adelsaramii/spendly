@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_5lq7mdnz",
+  "ticket_id": "story_rbddpdry",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_kpn8ajx4",
+      "number": 1,
+      "started_at": "2026-11-28T18:06:53.037Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_dsdkiuas",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T19:37:53.939Z",
+      "commit_sha": "36d69d45b4549b2c5b101ed4d8257ac40382f852",
+      "notes": "Merged PR #46: Add Expense Form. 1 CQ iter + fix + CQ approve, security approve, QA approve, 5 Paparazzi snapshots pass."
+    }
+  ],
+  "created_at": "2026-11-28T18:06:53.036Z",
+  "updated_at": "2026-11-28T19:37:54.176Z"
+}

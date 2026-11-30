@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_oqz7auxd",
+  "ticket_id": "story_yagqao1v",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_cb9s3r6j",
+      "number": 1,
+      "started_at": "2026-11-28T16:36:02.225Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_3whc9s9g",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T17:03:25.677Z"
+    }
+  ],
+  "created_at": "2026-11-28T16:36:02.224Z",
+  "updated_at": "2026-11-28T17:03:25.925Z"
+}

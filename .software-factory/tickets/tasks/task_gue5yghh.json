@@ -1,0 +1,62 @@
+{
+  "id": "task_gue5yghh",
+  "type": "task",
+  "title": "Figma design tokens export",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Export the approved Figma design tokens (from `.software-factory/design/system.json`) into machine-readable token files consumed by the PWA and Android clients. Produce (1) pwa/src/design/tokens.css with CSS custom properties for color, spacing, radius, and text styles (dark-mode via `[data-theme=\"dark\"]` scope), (2) android/app/src/main/res/values/tokens.xml plus a Compose `Tokens` object mapping the same names to Compose types, (3) a tiny Node script under scripts/sync-tokens.mjs that regenerates both outputs from system.json so future design changes are a single command away. Visual proof: a rendered Dashboard screen in both clients applies the tokens identically.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_dashbrd1"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.703Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_9d7714af",
+      "statement": "`node scripts/sync-tokens.mjs` reads `.software-factory/design/system.json` and overwrites pwa/src/design/tokens.css + android/app/src/main/res/values/tokens.xml + android/app/src/main/kotlin/.../Tokens.kt deterministically.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_b96e4afc",
+      "statement": "Every semantic color role in system.json (surface, surface.container, text.primary, text.secondary, accent, danger, etc.) has a corresponding CSS custom property and Compose token with matching hex values.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_754099a2",
+      "statement": "Dark-mode values in system.json appear under `[data-theme=\"dark\"]` in the CSS output and under a Compose `DarkColorScheme` in Kotlin.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_caeb9103",
+      "statement": "A Playwright screenshot of the PWA Dashboard (scr_dashbrd1) uses tokens exclusively (no hard-coded hex in the component tree — grep check in CI).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_8ca81d31",
+      "statement": "A Paparazzi screenshot of the Android Dashboard composable renders the same color roles in the same slots.",
+      "format": "plain"
+    }
+  ]
+}

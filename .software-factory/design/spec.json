@@ -1,0 +1,1064 @@
+{
+  "schema_version": "1.0.0",
+  "design_spec": {
+    "id": "ds_idp9uapb",
+    "created_at": "2026-11-26T12:17:16.464Z",
+    "updated_at": "2026-11-27T21:58:29.904Z"
+  },
+  "source_prd": {
+    "prd_id": "prd_spendly1",
+    "prd_path": "C:\\Users\\PcVIP\\.software-factory\\product\\requirements.json",
+    "prd_approved_at": "2026-11-25T00:00:00.000Z"
+  },
+  "information_architecture": {
+    "top_level_groups": [
+      {
+        "id": "grp_onboard1",
+        "name": "Onboarding",
+        "description": "Pre-auth surfaces: splash, sign in, sign up, forgot password. Not a persistent nav destination once authenticated.",
+        "screen_ids": [
+          "scr_splash01",
+          "scr_signin01",
+          "scr_signup01",
+          "scr_forgot01"
+        ]
+      },
+      {
+        "id": "grp_dashbrd1",
+        "name": "Dashboard",
+        "description": "Default landing after sign-in. Monthly total, per-category breakdown, FAB to quick-add. The signature count-up lives here.",
+        "screen_ids": [
+          "scr_dashbrd1"
+        ]
+      },
+      {
+        "id": "grp_expense1",
+        "name": "Expenses",
+        "description": "All expense entries, grouped by day. Entry point for add / edit / delete flows.",
+        "screen_ids": [
+          "scr_explist1",
+          "scr_addexpn1",
+          "scr_editexp1"
+        ]
+      },
+      {
+        "id": "grp_setting1",
+        "name": "Settings",
+        "description": "Preferences and category management. Currency display, category list, sign-out.",
+        "screen_ids": [
+          "scr_settng01",
+          "scr_catlist1",
+          "scr_crncy001"
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "shell_kind": "tabbed_mobile",
+    "primary_nav": [
+      {
+        "id": "nav_dash0001",
+        "label": "Dashboard",
+        "target_screen_id": "scr_dashbrd1"
+      },
+      {
+        "id": "nav_expn0001",
+        "label": "Expenses",
+        "target_screen_id": "scr_explist1"
+      },
+      {
+        "id": "nav_sett0001",
+        "label": "Settings",
+        "target_screen_id": "scr_settng01"
+      }
+    ],
+    "secondary_nav": [
+      {
+        "id": "nav_cats0001",
+        "label": "Categories",
+        "target_screen_id": "scr_catlist1"
+      }
+    ]
+  },
+  "screens": [
+    {
+      "id": "scr_splash01",
+      "name": "Splash",
+      "group_id": "grp_onboard1",
+      "purpose": "Brand moment on cold launch. Reads auth state and routes to Dashboard or Sign In.",
+      "route_hint": "/",
+      "ticket_refs": [
+        "story_dwqp5ut5",
+        "story_yagqao1v",
+        "task_ctiiveqz",
+        "task_d8buhx29",
+        "task_e3ktoljs"
+      ],
+      "states": [
+        {
+          "id": "st_x0000000",
+          "kind": "default",
+          "description": "Centered wordmark on warm paper surface. No spinner for the first 400ms to avoid a flash; after 400ms a hairline Spinner fades in beneath the mark. Layout: centered column, 24px vertical rhythm. Components used: Icon (brand mark, slot=body), Spinner (slot=body, appears after 400ms). Copy: no visible text other than the wordmark.",
+          "trigger": "App launch."
+        },
+        {
+          "id": "st_x0000001",
+          "kind": "loading",
+          "description": "Auth probe in flight. Same composition as default; Spinner stays visible. A single quiet indicator. Dismisses on first auth resolution.",
+          "trigger": "Auth state probe pending beyond 400ms."
+        },
+        {
+          "id": "st_x0000002",
+          "kind": "error",
+          "description": "Auth probe failed. Replace Spinner with inline error text and a Button labeled Try again. Copy: 'Couldn’t reach your account. Check your connection and try again.' Components: Icon (brand), Button (role=retry, slot=body).",
+          "trigger": "Auth probe threw after retry budget exhausted."
+        }
+      ],
+      "component_refs": [
+        "comp_18nldxr0",
+        "comp_18nldxk0",
+        "comp_18nlds10"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "aria-busy=true on the root while probing. Brand mark has aria-label='Spendly'. Error retry Button is the sole focusable element in error state. Reduced-motion: skip the 400ms spinner delay."
+    },
+    {
+      "id": "scr_signin01",
+      "name": "Sign In",
+      "group_id": "grp_onboard1",
+      "purpose": "Return user signs in with email and password. Routes to Dashboard on success.",
+      "route_hint": "/sign-in",
+      "ticket_refs": [
+        "story_non0uvms",
+        "task_kkibvrbo",
+        "task_whkrcpuz"
+      ],
+      "states": [
+        {
+          "id": "st_x0000003",
+          "kind": "default",
+          "description": "Single AuthCard centered on warm paper surface. Inside: two FormRow wrappers holding Input (email) and Input (password), a Button (role=primary, label=Sign in), and a Link (role=secondary, label=Forgot password). Below the card, a secondary Link labeled 'Create an account'. Card heading 'Sign in to Spendly' (sentence case). Email placeholder: 'you@example.com'. Password placeholder empty, label handles affordance. No social sign-in buttons in MVP.",
+          "trigger": "User lands on sign-in route."
+        },
+        {
+          "id": "st_x0000004",
+          "kind": "loading",
+          "description": "Sign-in request in flight. Primary Button enters loading state (Spinner inside, label hidden), inputs become disabled. No full-screen overlay. Button aria-label switches to 'Signing you in'.",
+          "trigger": "User submits valid-looking credentials."
+        },
+        {
+          "id": "st_x0000005",
+          "kind": "validation_failed",
+          "description": "Client-side validation failed. Input components show error border + inline helper text. Primary Button stays enabled so users can retry. Copy: 'Enter the email you signed up with.' and 'Enter your password.' No exclamation marks.",
+          "trigger": "User submits incomplete form."
+        },
+        {
+          "id": "st_x0000006",
+          "kind": "error",
+          "description": "Server rejected credentials or the request failed. Toast appears at the top for 5s with retry affordance, and an inline error row appears under the password input. 401 copy: 'That email and password don’t match. Try again or reset your password.' Network copy: 'Couldn’t reach the server. Check your connection and tap retry.' Added components: Toast, Link (role=forgot).",
+          "trigger": "401 from auth service or network failure."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle210",
+        "comp_18nldyf0",
+        "comp_18nldun0",
+        "comp_18nlds10",
+        "comp_18nldxu0",
+        "comp_18nldzr0",
+        "comp_18nldxk0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "Tab order: email, password, Sign in, Forgot password, Create account. Password input exposes a show/hide toggle with aria-pressed. Error rows use aria-live=polite. Autofocus the email Input on first render."
+    },
+    {
+      "id": "scr_signup01",
+      "name": "Sign Up",
+      "group_id": "grp_onboard1",
+      "purpose": "New user registers with email, password, and a starting display currency. Routes to Dashboard on success.",
+      "route_hint": "/sign-up",
+      "ticket_refs": [
+        "story_7guado3o"
+      ],
+      "states": [
+        {
+          "id": "st_x0000007",
+          "kind": "default",
+          "description": "AuthCard with FormRow x3: Input (email), Input (password, with show/hide), Select (currency with common codes pre-sorted by region). Primary Button labeled 'Create account'. Secondary Link below card: 'Have an account? Sign in'. Heading: 'Create your Spendly account'. Helper under password: 'At least 8 characters.' No marketing copy, no checkboxes for newsletters.",
+          "trigger": "User lands on sign-up route."
+        },
+        {
+          "id": "st_x0000008",
+          "kind": "loading",
+          "description": "Registration in flight. Primary Button shows Spinner, all inputs disabled.",
+          "trigger": "User submits valid form."
+        },
+        {
+          "id": "st_x0000009",
+          "kind": "validation_failed",
+          "description": "Inline validation fires on blur and on submit. Email: 'Enter a valid email.' Password: 'Use at least 8 characters.' Currency: 'Choose a currency.' Each FormRow owns its error. No global error banner at this stage.",
+          "trigger": "Client-side validation failed."
+        },
+        {
+          "id": "st_x0000010",
+          "kind": "error",
+          "description": "Server returned 409 (email taken) or network failed. 409 maps to inline error under email: 'An account with this email already exists. Sign in instead.' with a Link to Sign In. Network maps to Toast: 'Couldn’t reach the server. Check your connection and tap retry.'",
+          "trigger": "409 conflict or network failure."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle210",
+        "comp_18nldyf0",
+        "comp_18nldun0",
+        "comp_18nldvv0",
+        "comp_18nlds10",
+        "comp_18nldxu0",
+        "comp_18nldzr0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "Password field honours autocomplete=new-password. Currency Select is keyboard-navigable with type-ahead. Form-level error summary appears above the submit Button for screen readers when multiple fields fail."
+    },
+    {
+      "id": "scr_forgot01",
+      "name": "Forgot Password",
+      "group_id": "grp_onboard1",
+      "purpose": "User requests a password-reset email. Confirms submission in-place rather than routing away.",
+      "route_hint": "/forgot-password",
+      "ticket_refs": [
+        "story_p4b1b5ui"
+      ],
+      "states": [
+        {
+          "id": "st_frgtdef1",
+          "kind": "default",
+          "description": "AuthCard with heading 'Reset your password', one-line body 'Enter the email you signed up with and we’ll send a reset link.' One FormRow + Input (email). Primary Button 'Send reset link'. Secondary Link below card: 'Back to sign in'.",
+          "trigger": "User tapped Forgot password from Sign In."
+        },
+        {
+          "id": "st_frgtload",
+          "kind": "loading",
+          "description": "Request in flight. Primary Button shows Spinner, Input disabled.",
+          "trigger": "User submits an email."
+        },
+        {
+          "id": "st_frgtsucc",
+          "kind": "success",
+          "description": "Reset email dispatched. Replace the form region with a quiet confirmation block: Icon (role=confirmation) + Fraunces line 'Check your inbox.' + Söhne paragraph 'If this email is on file, a reset link is on its way. It can take a minute.' Keep the 'Back to sign in' Link visible. No auto-redirect. Copy is intentionally vague on whether the email exists, to avoid account enumeration.",
+          "trigger": "Server accepted the request (always 202 regardless of email existence)."
+        },
+        {
+          "id": "st_frgtvald",
+          "kind": "validation_failed",
+          "description": "Empty or malformed email. FormRow error: 'Enter a valid email.'",
+          "trigger": "Client-side validation failed."
+        },
+        {
+          "id": "st_frgterr1",
+          "kind": "error",
+          "description": "Network failed. Toast: 'Couldn’t reach the server. Check your connection and tap retry.'",
+          "trigger": "Network failure."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle210",
+        "comp_18nldyf0",
+        "comp_18nldun0",
+        "comp_18nlds10",
+        "comp_18nldxu0",
+        "comp_18nldxr0",
+        "comp_18nldzr0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "On success, move focus to the confirmation heading and announce via aria-live=polite. The 'Back to sign in' Link remains the last tab stop in every state."
+    },
+    {
+      "id": "scr_dashbrd1",
+      "name": "Dashboard",
+      "group_id": "grp_dashbrd1",
+      "purpose": "Default landing after auth. Surfaces the month-to-date total, per-category breakdown, and a FAB for quick-add. The signature count-up animates here.",
+      "route_hint": "/",
+      "ticket_refs": [
+        "story_6opymdgd",
+        "story_qpqqn1dd",
+        "story_yagqao1v",
+        "story_tsaqxlhg",
+        "story_upagmqzt",
+        "task_gue5yghh",
+        "task_whkrcpuz"
+      ],
+      "states": [
+        {
+          "id": "st_dashdef1",
+          "kind": "default",
+          "description": "Top: TopAppBar with the month label (Fraunces, e.g. 'November') and a settings IconButton on the trailing side. Body: DashboardSummaryCard holds the running total (role=hero total, slot=body) rendered via AmountDisplay in the display scale. Under it, a muted caption 'Spent this month'. Below the card, a 'By category' Fraunces section header, then a stack of CategoryBreakdownRow (one per category, sorted by spend descending). Floating: FAB at bottom-trailing (role=quick-add). Bottom: BottomNavigation on Android, hidden on PWA at >=1024 (replaced by a top tab bar via Tabs). Copy: section header 'By category'. No prescriptive subtitles.",
+          "trigger": "Auth session present, dashboard data resolved."
+        },
+        {
+          "id": "st_dashload",
+          "kind": "loading",
+          "description": "First paint before data resolves. DashboardSummaryCard shows an AmountDisplay in skeleton mode (dimmed glyph silhouette, no count-up). CategoryBreakdownRow stack renders three ghost rows using the component's loading slot. TopAppBar and FAB stay fully rendered to preserve navigation availability. ProgressBar (indeterminate, hairline) sits beneath TopAppBar.",
+          "trigger": "Initial data fetch after mount, or pull-to-refresh."
+        },
+        {
+          "id": "st_dashemp1",
+          "kind": "empty",
+          "description": "User has no expenses for the current month. Replace DashboardSummaryCard's content with an EmptyStateBlock (role=empty hero, slot=body): small Icon (role=illustration, one of the six muted category hues), Fraunces line 'No expenses yet this month.', Söhne body 'Tap the plus button to log your first one.' FAB stays visible and becomes the only call to action. Category section is hidden entirely, no 'No categories' row filler.",
+          "trigger": "Server returned an empty month collection."
+        },
+        {
+          "id": "st_dasherr1",
+          "kind": "error",
+          "description": "Fetch failed. DashboardSummaryCard body swaps to an EmptyStateBlock with a muted tone: Fraunces line 'Couldn’t load this month.', Söhne body 'Check your connection, then pull down to refresh.', and an inline Button labeled 'Try again'. FAB stays available; users can still queue an expense offline.",
+          "trigger": "Fetch rejected after retries."
+        },
+        {
+          "id": "st_dashoff1",
+          "kind": "offline",
+          "description": "Network lost after an authenticated session. A thin Badge-style offline indicator pins to the top of TopAppBar reading 'Offline, showing last synced data.' Underneath, DashboardSummaryCard renders the last-cached total and category rows with a slightly muted treatment (reduced contrast on the amount). New expenses added here are queued by the service worker.",
+          "trigger": "navigator.onLine=false or service-worker fetch failure on cached route."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle0f0",
+        "comp_18nle130",
+        "comp_18nldz50",
+        "comp_18nle160",
+        "comp_18nle0t0",
+        "comp_18nle0i0",
+        "comp_18nldzz0",
+        "comp_18nldz20",
+        "comp_18nldzw0",
+        "comp_18nldww0",
+        "comp_18nldxr0",
+        "comp_18nlds10",
+        "comp_18nldu20"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "AmountDisplay for the running total carries aria-live=polite so the count-up tick is announced once per settle, not per digit. Count-up respects prefers-reduced-motion by snapping to the final value. Section header 'By category' uses role=heading level=2. FAB has aria-label='Add expense'. BottomNavigation items expose aria-current=page."
+    },
+    {
+      "id": "scr_addexpn1",
+      "name": "Add Expense",
+      "group_id": "grp_expense1",
+      "purpose": "Add a new expense (amount, category, date, optional note). Bottom sheet on mobile, centered modal on PWA desktop.",
+      "route_hint": "/expenses/new",
+      "ticket_refs": [
+        "story_rbddpdry",
+        "story_qpqqn1dd"
+      ],
+      "states": [
+        {
+          "id": "st_addedef1",
+          "kind": "default",
+          "description": "Sheet / modal presentation. Header strip with a close IconButton (leading) and a Button labeled 'Save' (trailing, primary, disabled until amount is valid). Body stacks four FormRow wrappers: CurrencyInput (role=amount, slot=body) autofocused and dominating the top with large Fraunces display size numerals; CategoryPicker (opens inline chip grid of Chips); DatePicker (defaults to today); TextField for the optional note labeled 'Note (optional)'. No stepper, no 'Hey!' copy. Sheet edge softly shadowed to match the layered elevation token.",
+          "trigger": "User tapped FAB or opened /expenses/new."
+        },
+        {
+          "id": "st_addeload",
+          "kind": "loading",
+          "description": "Save in flight. Save Button shows Spinner, inputs disabled. Sheet does not dismiss until the save resolves.",
+          "trigger": "User tapped Save on a valid form."
+        },
+        {
+          "id": "st_addesucc",
+          "kind": "success",
+          "description": "Expense created. Sheet animates out downward (mobile) or scales out (PWA) with duration-standard. A Toast appears above the FAB on the Dashboard: 'Added.' (single word; no exclamation; no 'Expense added successfully!'). The Dashboard running total then runs its count-up to the new total.",
+          "trigger": "Server accepted the new expense."
+        },
+        {
+          "id": "st_addevald",
+          "kind": "validation_failed",
+          "description": "Amount missing or <= 0, or category missing. FormRow-level errors: 'Enter an amount greater than zero.' and 'Pick a category.' Save Button stays visible but is disabled while required fields are invalid.",
+          "trigger": "Client-side validation failed."
+        },
+        {
+          "id": "st_addeerr1",
+          "kind": "error",
+          "description": "Server rejected or network failed. Inline error row inside the sheet (not a Toast, since the sheet is modal): 'Couldn’t save this expense. Check your connection and tap save again.' Save Button re-enables.",
+          "trigger": "Save failed."
+        }
+      ],
+      "component_refs": [
+        "comp_18nldu20",
+        "comp_18nlds10",
+        "comp_18nldyf0",
+        "comp_18nldvg0",
+        "comp_18nldz80",
+        "comp_18nldx20",
+        "comp_18nldzj0",
+        "comp_18nldy70",
+        "comp_18nldzr0",
+        "comp_18nldxk0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "On open, focus moves to the CurrencyInput. Escape closes the sheet (asks confirm if dirty). Close IconButton has aria-label='Close'. The sheet traps focus and restores focus to the FAB on dismiss. aria-labelledby on the sheet points to the hidden heading 'Add expense'."
+    },
+    {
+      "id": "scr_explist1",
+      "name": "Expense List",
+      "group_id": "grp_expense1",
+      "purpose": "All expenses in date-descending order, grouped by day. Entry point to edit any single expense.",
+      "route_hint": "/expenses",
+      "ticket_refs": [
+        "story_z8y8qkax",
+        "story_yagqao1v"
+      ],
+      "states": [
+        {
+          "id": "st_x0000011",
+          "kind": "default",
+          "description": "TopAppBar with title 'Expenses'. Body: ExpenseList (role=main list, slot=body) renders day groupings — a Fraunces date label per day ('Today', 'Yesterday', then 'Tue 18 Nov' style for older entries) and a stack of ListItem rows under it. Each row: leading Chip in the category color, category name (Söhne), note preview as a second line, trailing AmountDisplay (tabular numerals). Divider between rows is implicit (hairline). FAB bottom-trailing for quick-add.",
+          "trigger": "User navigated to /expenses."
+        },
+        {
+          "id": "st_x0000012",
+          "kind": "loading",
+          "description": "Initial fetch. ExpenseList renders five skeleton rows using the component's loading slot. ProgressBar (indeterminate hairline) under TopAppBar. FAB stays rendered.",
+          "trigger": "Initial fetch after mount, or pull-to-refresh."
+        },
+        {
+          "id": "st_x0000013",
+          "kind": "empty",
+          "description": "No expenses at all (not just this month). ExpenseList is replaced by an EmptyStateBlock: muted Icon (role=illustration), Fraunces line 'No expenses yet.', Söhne body 'Tap the plus button to add your first one.' FAB stays visible. No motivational copy, no 'Get started!' button duplication.",
+          "trigger": "Server returned an empty collection."
+        },
+        {
+          "id": "st_x0000014",
+          "kind": "error",
+          "description": "Fetch failed. EmptyStateBlock in a muted tone: Fraunces 'Couldn’t load your expenses.', Söhne 'Check your connection, then pull down to refresh.', and a Button 'Try again'.",
+          "trigger": "Fetch rejected after retries."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle0f0",
+        "comp_18nle0z0",
+        "comp_18nldyp0",
+        "comp_18nldx20",
+        "comp_18nldz50",
+        "comp_18nldxo0",
+        "comp_18nle0t0",
+        "comp_18nle0i0",
+        "comp_18nldz20",
+        "comp_18nldzw0",
+        "comp_18nlds10"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "Day headings use role=heading level=2. ListItem rows are role=button with aria-label composed as '[category], [amount], [date], [note preview]'. Virtualised list exposes aria-rowcount for screen readers. FAB aria-label='Add expense'."
+    },
+    {
+      "id": "scr_editexp1",
+      "name": "Edit Expense",
+      "group_id": "grp_expense1",
+      "purpose": "Edit an existing expense or delete it. Opens in the same sheet / modal pattern as Add Expense, pre-populated.",
+      "route_hint": "/expenses/:id",
+      "ticket_refs": [
+        "story_7wm1qheo",
+        "story_7mph7wlv"
+      ],
+      "states": [
+        {
+          "id": "st_editdef1",
+          "kind": "default",
+          "description": "Same sheet composition as Add Expense (CurrencyInput, CategoryPicker, DatePicker, TextField), pre-populated. Header strip: close IconButton (leading), 'Save' Button (trailing, primary). Below the form, a quiet destructive region: a Button (role=destructive, variant=text) labeled 'Delete expense'. No full-screen 'are you sure' until the user taps it.",
+          "trigger": "User tapped a row in Expense List."
+        },
+        {
+          "id": "st_editload",
+          "kind": "loading",
+          "description": "Fetching expense detail. Form region shows a Spinner in place of inputs. Header Save Button stays disabled.",
+          "trigger": "Initial fetch on sheet open."
+        },
+        {
+          "id": "st_editvald",
+          "kind": "validation_failed",
+          "description": "Same rules as Add Expense. FormRow-level errors on amount / category. Save Button disables while invalid.",
+          "trigger": "Client-side validation failed on save."
+        },
+        {
+          "id": "st_editsucc",
+          "kind": "success",
+          "description": "Save succeeded. Sheet dismisses with duration-standard. Toast on Expense List: 'Updated.' Dashboard total runs its count-up next time it mounts.",
+          "trigger": "Server accepted the update."
+        },
+        {
+          "id": "st_editerr1",
+          "kind": "error",
+          "description": "Save or fetch failed. Inline error row inside the sheet: 'Couldn’t save your changes. Check your connection and tap save again.' If fetch failed, empty-state-style error in the body: 'Couldn’t load this expense.' + Button 'Try again'.",
+          "trigger": "Save or fetch failed."
+        },
+        {
+          "id": "st_editconf",
+          "kind": "selected",
+          "description": "User tapped Delete. A ConfirmSheet rises from the bottom (mobile) or a Dialog centers (PWA). Copy: Fraunces heading 'Delete this expense?', Söhne body 'This can’t be undone.', two Buttons: 'Cancel' (secondary) and 'Delete' (destructive). No 'Are you sure?' preamble.",
+          "trigger": "User tapped the destructive Delete expense Button."
+        }
+      ],
+      "component_refs": [
+        "comp_18nldu20",
+        "comp_18nlds10",
+        "comp_18nldyf0",
+        "comp_18nldvg0",
+        "comp_18nldz80",
+        "comp_18nldx20",
+        "comp_18nldzj0",
+        "comp_18nldy70",
+        "comp_18nle2n0",
+        "comp_18nle240",
+        "comp_18nldzr0",
+        "comp_18nldxk0",
+        "comp_18nldz20"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "On confirm-delete, ConfirmSheet traps focus on Cancel first (destructive-safe default). After delete, focus returns to the Expense List row's prior index (or the day heading if the group emptied). Delete Button has aria-describedby pointing at a visually-hidden helper 'Permanently removes this expense.'"
+    },
+    {
+      "id": "scr_catlist1",
+      "name": "Categories",
+      "group_id": "grp_setting1",
+      "purpose": "View, add, rename, and delete custom expense categories. Reachable from Settings as a secondary destination.",
+      "route_hint": "/settings/categories",
+      "ticket_refs": [
+        "story_khqdkjl3",
+        "story_obasmg5q",
+        "story_ynhxm2dd",
+        "story_x5wq35of"
+      ],
+      "states": [
+        {
+          "id": "st_catldef1",
+          "kind": "default",
+          "description": "TopAppBar with title 'Categories' and a back IconButton. Body: a plain vertical stack of ListItem rows, one per category. Each row: leading Chip (role=color swatch, in the category's muted hue), category name (Söhne), trailing IconButton (role=overflow). Overflow opens an inline menu with 'Rename' and 'Delete'. Footer: a single Button (role=primary, variant=text) 'Add category' pinned to the bottom of the content area — not floating, since the FAB pattern is reserved for expenses. No search field in MVP.",
+          "trigger": "User navigated from Settings."
+        },
+        {
+          "id": "st_catlload",
+          "kind": "loading",
+          "description": "Categories fetch in flight. Three skeleton ListItem rows render. 'Add category' Button is visible but disabled.",
+          "trigger": "Initial fetch."
+        },
+        {
+          "id": "st_catlemp1",
+          "kind": "empty",
+          "description": "No categories yet. EmptyStateBlock replaces the list: Fraunces line 'No categories yet.', Söhne body 'Add one to start grouping your expenses.' The 'Add category' Button stays at the bottom and is enabled.",
+          "trigger": "Server returned an empty collection."
+        },
+        {
+          "id": "st_catlerr1",
+          "kind": "error",
+          "description": "Fetch failed. EmptyStateBlock muted: 'Couldn’t load your categories.', 'Check your connection, then pull down to refresh.', inline Button 'Try again'.",
+          "trigger": "Fetch rejected."
+        },
+        {
+          "id": "st_catladd1",
+          "kind": "selected",
+          "description": "User tapped 'Add category'. A Dialog centers (both platforms) with: Input (label='Category name'), Button 'Cancel', Button 'Add' (primary, disabled until non-empty). Validation: empty name shows inline error 'Enter a name.' No color picker here — a muted hue is auto-assigned round-robin per the design-language open question default.",
+          "trigger": "User tapped 'Add category'."
+        },
+        {
+          "id": "st_catlren1",
+          "kind": "selected",
+          "description": "User tapped Rename on a row's overflow. Dialog opens pre-filled with the current name. Validation: empty name shows 'Enter a name.' Primary Button is 'Save'.",
+          "trigger": "User tapped Rename."
+        },
+        {
+          "id": "st_catldel1",
+          "kind": "selected",
+          "description": "User tapped Delete on a row's overflow. ConfirmSheet rises: Fraunces 'Delete this category?', Söhne 'Expenses using it will keep their amount and date but lose their category.', Buttons 'Cancel' and 'Delete' (destructive).",
+          "trigger": "User tapped Delete."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle0f0",
+        "comp_18nldu20",
+        "comp_18nldyp0",
+        "comp_18nldx20",
+        "comp_18nlds10",
+        "comp_18nle240",
+        "comp_18nldun0",
+        "comp_18nldyf0",
+        "comp_18nle2n0",
+        "comp_18nldz20",
+        "comp_18nldzw0",
+        "comp_18nldxk0",
+        "comp_18nldxo0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "Each row is role=listitem; the overflow IconButton has aria-haspopup=menu. The add/rename Dialog uses aria-labelledby=heading and aria-describedby=inline-error when invalid. ConfirmSheet default focus on Cancel. Announce category add / rename / delete via aria-live=polite ('Added groceries.', 'Renamed groceries to food.', 'Deleted groceries.')."
+    },
+    {
+      "id": "scr_settng01",
+      "name": "Settings",
+      "group_id": "grp_setting1",
+      "purpose": "User preferences: currency display, category management entry point, sign out. Shows the signed-in email as a quiet header.",
+      "route_hint": "/settings",
+      "ticket_refs": [
+        "story_pvoh8sxr",
+        "story_xeb1e5fg",
+        "story_f5ciyw89",
+        "task_whkrcpuz"
+      ],
+      "states": [
+        {
+          "id": "st_settdef1",
+          "kind": "default",
+          "description": "TopAppBar with title 'Settings'. Body: a header block with Avatar (role=identity, initials-based), the email in Söhne, and a muted 'Signed in' caption. Below, a stack of SettingsRow entries: 'Currency' (trailing value shows current currency code), 'Categories' (trailing chevron, navigates to Categories), 'About' (trailing version). Footer region (visually separated by a Divider + extra whitespace) holds one Button (role=destructive, variant=text) 'Sign out'. Not an alarming red — the design language's muted palette means destructive copy uses a quiet clay tone.",
+          "trigger": "User navigated to /settings."
+        },
+        {
+          "id": "st_settload",
+          "kind": "loading",
+          "description": "Preferences fetch in flight. Avatar and SettingsRow trailing values render as skeleton glyphs. 'Sign out' Button stays visible and enabled; sign-out does not require the preferences payload.",
+          "trigger": "Initial mount."
+        },
+        {
+          "id": "st_setterr1",
+          "kind": "error",
+          "description": "Preferences fetch failed. Toast at top: 'Couldn’t load your settings. Pull down to refresh.' SettingsRow entries render with placeholder trailing values like '—'.",
+          "trigger": "Fetch rejected."
+        },
+        {
+          "id": "st_settout1",
+          "kind": "selected",
+          "description": "User tapped 'Sign out'. ConfirmSheet rises: Fraunces 'Sign out of Spendly?', Söhne 'You can sign back in anytime.', Buttons 'Cancel' and 'Sign out' (destructive).",
+          "trigger": "User tapped Sign out."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle0f0",
+        "comp_18nldwp0",
+        "comp_18nle270",
+        "comp_18nldxo0",
+        "comp_18nlds10",
+        "comp_18nle2n0",
+        "comp_18nldzr0",
+        "comp_18nldzw0",
+        "comp_18nle0i0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "SettingsRow is role=link when it navigates and role=button when it opens a dialog. Avatar carries aria-label with the full email. Sign-out ConfirmSheet traps focus on Cancel. After sign-out, announce 'Signed out.' on the Sign In screen via aria-live=polite."
+    },
+    {
+      "id": "scr_crncy001",
+      "name": "Currency",
+      "group_id": "grp_setting1",
+      "purpose": "Pick the display currency. Opens from Settings. Full-screen list on mobile, centered Dialog on PWA desktop.",
+      "route_hint": "/settings/currency",
+      "ticket_refs": [
+        "story_f5ciyw89"
+      ],
+      "states": [
+        {
+          "id": "st_crncdef1",
+          "kind": "default",
+          "description": "TopAppBar with title 'Currency' and a back IconButton. Body: SearchField pinned at the top (role=filter), then a vertically scrolling list of ListItem rows (one per supported currency), each with a trailing Radio in a selected / unselected state. Current selection is scrolled into view on open. Save is implicit — picking a row commits the choice and navigates back with a Toast 'Currency updated.' No separate Save button.",
+          "trigger": "User tapped Currency in Settings."
+        },
+        {
+          "id": "st_crncload",
+          "kind": "loading",
+          "description": "Current preference loading. SearchField and list render; selection Radio is in indeterminate state. Rare, as the preference is usually hydrated already.",
+          "trigger": "Fresh mount without cached preference."
+        },
+        {
+          "id": "st_crncerr1",
+          "kind": "error",
+          "description": "Save failed after tap. Row snaps back to previous selection, Toast: 'Couldn’t update your currency. Check your connection and try again.'",
+          "trigger": "Server rejected the preference update."
+        },
+        {
+          "id": "st_crncsrch",
+          "kind": "focused",
+          "description": "User focused the SearchField and typed. List filters in-place by currency code and name (case-insensitive). If no matches: show a thin EmptyStateBlock below the field: Söhne 'No currencies match that search. Try a different term.' No illustration here — the field itself is the subject.",
+          "trigger": "User typed into SearchField."
+        }
+      ],
+      "component_refs": [
+        "comp_18nle0f0",
+        "comp_18nldu20",
+        "comp_18nldyi0",
+        "comp_18nldyp0",
+        "comp_18nldwb0",
+        "comp_18nldzr0",
+        "comp_18nldz20",
+        "comp_18nldxk0"
+      ],
+      "responsive_breakpoint_ids": [
+        "bp_2gm3ysfz",
+        "bp_l9icvvdh",
+        "bp_i0vzlhja"
+      ],
+      "a11y_notes": "Radios form a single radiogroup; up / down arrow moves selection, Enter commits. SearchField aria-label='Search currencies'. On commit, focus returns to the Currency SettingsRow on the previous screen."
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int_spla2sin",
+      "kind": "navigate",
+      "from_screen_id": "scr_splash01",
+      "from_state_id": "st_x0000000",
+      "to_screen_id": "scr_signin01",
+      "to_state_id": "st_x0000003",
+      "trigger": "Auth probe resolved: no session. Cross-fade over duration-standard with easing-standard."
+    },
+    {
+      "id": "int_spla2das",
+      "kind": "navigate",
+      "from_screen_id": "scr_splash01",
+      "from_state_id": "st_x0000000",
+      "to_screen_id": "scr_dashbrd1",
+      "to_state_id": "st_dashload",
+      "trigger": "Auth probe resolved: valid session. Cross-fade over duration-standard with easing-standard."
+    },
+    {
+      "id": "int_sin2dash",
+      "kind": "submit",
+      "from_screen_id": "scr_signin01",
+      "from_state_id": "st_x0000004",
+      "to_screen_id": "scr_dashbrd1",
+      "to_state_id": "st_dashload",
+      "trigger": "Credentials accepted. Forward slide over duration-standard with easing-standard."
+    },
+    {
+      "id": "int_sin2sup1",
+      "kind": "navigate",
+      "from_screen_id": "scr_signin01",
+      "from_state_id": "st_x0000003",
+      "to_screen_id": "scr_signup01",
+      "to_state_id": "st_x0000007",
+      "trigger": "User tapped Create an account Link."
+    },
+    {
+      "id": "int_sin2frg1",
+      "kind": "navigate",
+      "from_screen_id": "scr_signin01",
+      "from_state_id": "st_x0000003",
+      "to_screen_id": "scr_forgot01",
+      "to_state_id": "st_frgtdef1",
+      "trigger": "User tapped Forgot password Link."
+    },
+    {
+      "id": "int_sup2dash",
+      "kind": "submit",
+      "from_screen_id": "scr_signup01",
+      "from_state_id": "st_x0000008",
+      "to_screen_id": "scr_dashbrd1",
+      "to_state_id": "st_dashload",
+      "trigger": "Registration accepted. Forward slide over duration-standard with easing-standard."
+    },
+    {
+      "id": "int_frg2sin1",
+      "kind": "navigate",
+      "from_screen_id": "scr_forgot01",
+      "from_state_id": "st_frgtsucc",
+      "to_screen_id": "scr_signin01",
+      "to_state_id": "st_x0000003",
+      "trigger": "User tapped Back to sign in Link. Backward slide."
+    },
+    {
+      "id": "int_das2add1",
+      "kind": "open_sheet",
+      "from_screen_id": "scr_dashbrd1",
+      "from_state_id": "st_dashdef1",
+      "to_screen_id": "scr_addexpn1",
+      "to_state_id": "st_addedef1",
+      "trigger": "User tapped FAB (role=quick-add). Sheet rises on mobile over duration-standard, scales in on PWA desktop over duration-standard with easing-standard."
+    },
+    {
+      "id": "int_add2das1",
+      "kind": "submit",
+      "from_screen_id": "scr_addexpn1",
+      "from_state_id": "st_addeload",
+      "to_screen_id": "scr_dashbrd1",
+      "to_state_id": "st_dashdef1",
+      "trigger": "Save succeeded. Sheet dismisses, then the Dashboard total runs the signature count-up: AmountDisplay digit-by-digit tick from the previous total to the new total over duration-signature with easing-emphasis. Count-up respects prefers-reduced-motion by snapping to the final value."
+    },
+    {
+      "id": "int_das2exp1",
+      "kind": "navigate",
+      "from_screen_id": "scr_dashbrd1",
+      "from_state_id": "st_dashdef1",
+      "to_screen_id": "scr_explist1",
+      "to_state_id": "st_x0000011",
+      "trigger": "User tapped Expenses tab in BottomNavigation. Cross-fade over duration-fast."
+    },
+    {
+      "id": "int_das2set1",
+      "kind": "navigate",
+      "from_screen_id": "scr_dashbrd1",
+      "from_state_id": "st_dashdef1",
+      "to_screen_id": "scr_settng01",
+      "to_state_id": "st_settdef1",
+      "trigger": "User tapped Settings tab in BottomNavigation or settings IconButton in TopAppBar. Cross-fade over duration-fast."
+    },
+    {
+      "id": "int_exp2edit",
+      "kind": "navigate",
+      "from_screen_id": "scr_explist1",
+      "from_state_id": "st_x0000011",
+      "to_screen_id": "scr_editexp1",
+      "to_state_id": "st_editload",
+      "trigger": "User tapped a ListItem row. Forward slide over duration-standard; on PWA desktop, open as a centered Dialog instead."
+    },
+    {
+      "id": "int_exp2add1",
+      "kind": "open_sheet",
+      "from_screen_id": "scr_explist1",
+      "from_state_id": "st_x0000011",
+      "to_screen_id": "scr_addexpn1",
+      "to_state_id": "st_addedef1",
+      "trigger": "User tapped FAB on Expense List."
+    },
+    {
+      "id": "int_edt2exp1",
+      "kind": "submit",
+      "from_screen_id": "scr_editexp1",
+      "from_state_id": "st_editload",
+      "to_screen_id": "scr_explist1",
+      "to_state_id": "st_x0000011",
+      "trigger": "Save succeeded. Sheet dismisses; Toast 'Updated.' appears above the Expense List."
+    },
+    {
+      "id": "int_edt2dcnf",
+      "kind": "open_sheet",
+      "from_screen_id": "scr_editexp1",
+      "from_state_id": "st_editdef1",
+      "to_screen_id": "scr_editexp1",
+      "to_state_id": "st_editconf",
+      "trigger": "User tapped Delete expense Button. ConfirmSheet rises over duration-standard."
+    },
+    {
+      "id": "int_edt2dels",
+      "kind": "submit",
+      "from_screen_id": "scr_editexp1",
+      "from_state_id": "st_editconf",
+      "to_screen_id": "scr_explist1",
+      "to_state_id": "st_x0000011",
+      "trigger": "User confirmed delete. ConfirmSheet dismisses; Toast 'Deleted.' appears on the Expense List."
+    },
+    {
+      "id": "int_set2cat1",
+      "kind": "navigate",
+      "from_screen_id": "scr_settng01",
+      "from_state_id": "st_settdef1",
+      "to_screen_id": "scr_catlist1",
+      "to_state_id": "st_catldef1",
+      "trigger": "User tapped Categories SettingsRow. Forward slide."
+    },
+    {
+      "id": "int_set2crn1",
+      "kind": "navigate",
+      "from_screen_id": "scr_settng01",
+      "from_state_id": "st_settdef1",
+      "to_screen_id": "scr_crncy001",
+      "to_state_id": "st_crncdef1",
+      "trigger": "User tapped Currency SettingsRow. Forward slide on mobile; centered Dialog on PWA desktop."
+    },
+    {
+      "id": "int_crn2set1",
+      "kind": "submit",
+      "from_screen_id": "scr_crncy001",
+      "from_state_id": "st_crncdef1",
+      "to_screen_id": "scr_settng01",
+      "to_state_id": "st_settdef1",
+      "trigger": "User tapped a currency Radio. Backward slide; Toast 'Currency updated.' appears on Settings."
+    },
+    {
+      "id": "int_cat2addd",
+      "kind": "open_dialog",
+      "from_screen_id": "scr_catlist1",
+      "from_state_id": "st_catldef1",
+      "to_screen_id": "scr_catlist1",
+      "to_state_id": "st_catladd1",
+      "trigger": "User tapped Add category Button. Dialog fades in over duration-fast with easing-standard."
+    },
+    {
+      "id": "int_cat2rend",
+      "kind": "open_dialog",
+      "from_screen_id": "scr_catlist1",
+      "from_state_id": "st_catldef1",
+      "to_screen_id": "scr_catlist1",
+      "to_state_id": "st_catlren1",
+      "trigger": "User tapped Rename in a row's overflow menu."
+    },
+    {
+      "id": "int_cat2dels",
+      "kind": "open_sheet",
+      "from_screen_id": "scr_catlist1",
+      "from_state_id": "st_catldef1",
+      "to_screen_id": "scr_catlist1",
+      "to_state_id": "st_catldel1",
+      "trigger": "User tapped Delete in a row's overflow menu. ConfirmSheet rises."
+    },
+    {
+      "id": "int_set2oout",
+      "kind": "open_sheet",
+      "from_screen_id": "scr_settng01",
+      "from_state_id": "st_settdef1",
+      "to_screen_id": "scr_settng01",
+      "to_state_id": "st_settout1",
+      "trigger": "User tapped Sign out Button. ConfirmSheet rises."
+    },
+    {
+      "id": "int_set2sin1",
+      "kind": "submit",
+      "from_screen_id": "scr_settng01",
+      "from_state_id": "st_settout1",
+      "to_screen_id": "scr_signin01",
+      "to_state_id": "st_x0000003",
+      "trigger": "User confirmed sign-out. Session cleared; cross-fade over duration-standard. aria-live announces 'Signed out.' on Sign In."
+    },
+    {
+      "id": "int_dashcnup",
+      "kind": "trigger",
+      "from_screen_id": "scr_dashbrd1",
+      "from_state_id": "st_dashdef1",
+      "trigger": "Signature moment — running-total count-up. AmountDisplay in the DashboardSummaryCard ticks digit-by-digit from the previous persisted total to the newly fetched or newly saved total over duration-signature (320ms) with easing-emphasis (cubic-bezier(0.22, 1, 0.36, 1)). Announced once via aria-live=polite on settle. Reduced-motion snaps to the final value instantly."
+    }
+  ],
+  "responsive": {
+    "breakpoints": [
+      {
+        "id": "bp_2gm3ysfz",
+        "name": "mobile",
+        "min_width": 0,
+        "max_width": 599,
+        "frame_width_px": 375,
+        "device_hint": "mobile"
+      },
+      {
+        "id": "bp_l9icvvdh",
+        "name": "tablet",
+        "min_width": 600,
+        "max_width": 1023,
+        "frame_width_px": 768,
+        "device_hint": "tablet"
+      },
+      {
+        "id": "bp_i0vzlhja",
+        "name": "desktop",
+        "min_width": 1024,
+        "frame_width_px": 1440,
+        "device_hint": "desktop"
+      }
+    ]
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "min_contrast_ratio": 4.5,
+    "keyboard_navigable": true,
+    "focus_indicator_required": true,
+    "screen_reader_tested": false,
+    "notes": "Mobile-first; PWA shell adds visible focus indicators with the warm-amber accent at 3px offset. Count-up on Dashboard is aria-live=polite and respects prefers-reduced-motion. Every form error row is aria-live=polite. Every destructive ConfirmSheet traps focus on Cancel first."
+  },
+  "quality": {
+    "status": "approved",
+    "evaluated_at": "2026-11-27T16:22:58.120Z",
+    "checks": [
+      {
+        "id": "ia.min",
+        "name": "IA has ≥ 1 top-level group",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "screens.min",
+        "name": "Spec has ≥ 1 screen",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "screens.group_links",
+        "name": "Every screen links to a defined IA group",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "screens.ticket_refs",
+        "name": "Every screen references ≥ 1 ticket",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "screens.ticket_ids_exist",
+        "name": "Every ticket_ref resolves to a canonical ticket",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "tickets.ui_coverage",
+        "name": "Every feature/story ticket has at least one screen",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "screens.default_state",
+        "name": "Every screen has a default state",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "responsive.min",
+        "name": "Spec has ≥ 1 responsive breakpoint",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "interactions.integrity",
+        "name": "Every interaction references existing screens and states",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "a11y.target",
+        "name": "Accessibility target is explicit",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "approval": {
+    "approved": true,
+    "approved_at": "2026-11-26T16:59:54.173Z",
+    "approved_by": "user"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "pr_number": 47,
+  "entry_id": "exec_gy3hsvei",
+  "ticket_id": "story_7wm1qheo",
+  "branch": "ticket/story_7wm1qheo-edit-expense-android",
+  "stacks": [
+    "android"
+  ],
+  "created_at": "2026-11-28T19:41:59.965Z",
+  "review_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T19:54:44.612Z",
+      "finished_at": "2026-11-28T19:56:21.777Z",
+      "verdicts": {
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T19:54:44.613Z",
+          "comment_count": 0,
+          "comments_file": null
+        },
+        "code-quality-reviewer": {
+          "verdict": "request_changes",
+          "at": "2026-11-28T19:56:21.776Z",
+          "comment_count": 0,
+          "comments_file": null
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at": "2026-11-28T20:02:32.288Z",
+      "finished_at": "2026-11-28T20:02:43.255Z",
+      "verdicts": {
+        "code-quality-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T20:02:32.288Z",
+          "comment_count": 0,
+          "comments_file": null
+        },
+        "security-reviewer": {
+          "verdict": "approve",
+          "at": "2026-11-28T20:02:43.254Z",
+          "comment_count": 0,
+          "comments_file": null
+        }
+      }
+    }
+  ],
+  "qa_iterations": [
+    {
+      "iteration": 1,
+      "started_at": "2026-11-28T20:04:08.754Z",
+      "finished_at": "2026-11-28T20:04:08.754Z",
+      "verdict": "approve",
+      "findings_count": 0,
+      "findings_file": null,
+      "pixel_check": null
+    }
+  ],
+  "evidence_plan": null,
+  "external_qa_iterations": [],
+  "status": "qa_green",
+  "merged": false,
+  "merge_sha": null
+}

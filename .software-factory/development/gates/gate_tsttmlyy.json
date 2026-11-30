@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_tsttmlyy",
+  "entry_id": "exec_bhlyfuas",
+  "attempt_id": "att_67syjyap",
+  "risk_level": "critical",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "integration_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "e2e_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "architecture_review",
+      "required": true,
+      "satisfied": false,
+      "reason": "critical risk requires an approved architecture review"
+    },
+    {
+      "capability": "security_review",
+      "required": true,
+      "satisfied": false,
+      "reason": "critical risk requires an approved security review"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "8 required capability(ies) unmet: unit_test, lint, format, static_analysis, integration_test, e2e_test, architecture_review, security_review. [OVERRIDDEN by adelsaarami at 2026-11-30T19:44:30.068Z]",
+    "unmet_requirements": [
+      "unit_test",
+      "lint",
+      "format",
+      "static_analysis",
+      "integration_test",
+      "e2e_test",
+      "architecture_review",
+      "security_review"
+    ],
+    "override": {
+      "approved_by": "adelsaarami",
+      "reason": "Phase 5 pair-dev workflow covers these capabilities out-of-band: PR #60 merged with 287/287 Android unit tests green (3 new Paparazzi focus snapshots), 7/7 PWA Playwright a11y specs green (axe-core 0 WCAG 2.1 AA violations on SignIn/Dashboard/Settings), both reviewer agents approved iter-1 (CQ 3 nitpicks tolerated, Security clean), ticket-qa-runner recorded qa_green on 6/6 in-scope ACs. ac_b9992ca1 (Android Accessibility Scanner) deferred with documented emulator rationale. Legacy pre-pair-dev gate is non-applicable.",
+      "at": "2026-11-30T19:44:30.068Z"
+    }
+  },
+  "evaluated_at": "2026-11-30T19:44:16.310Z"
+}

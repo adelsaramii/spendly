@@ -1,0 +1,69 @@
+{
+  "id": "task_e3ktoljs",
+  "type": "task",
+  "title": "CI/CD pipeline",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Stand up the CI/CD pipeline covering every stack. GitHub Actions workflows: (1) backend-ci — Java 21 + Testcontainers runs `./mvnw -B verify` on every PR; (2) pwa-ci — Node LTS runs `npm ci && npm run lint && npm run test && npm run build`; (3) android-ci — Java 21 + Android SDK runs `./gradlew :app:assembleDebug :app:testDebugUnitTest`; (4) deploy-backend — on push to main, builds the Spring Boot jar and triggers Railway deploy; (5) deploy-pwa — on push to main, builds pwa and uploads dist/ to Railway static. Required checks on main: backend-ci, pwa-ci, android-ci. A smoke-test job in each deploy workflow hits /actuator/health (backend) or the root route (pwa) after deploy and fails the run on non-200.",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_splash01"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_backend0",
+      "module:mod_postgres",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.635Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_97b0a33b",
+      "statement": "A PR touching backend/** triggers backend-ci and blocks merge on failure; the job uses Testcontainers against a real Postgres.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_081f7156",
+      "statement": "A PR touching pwa/** triggers pwa-ci and blocks merge on failure.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_5cb4fbb1",
+      "statement": "A PR touching android/** triggers android-ci and blocks merge on failure.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_717ac469",
+      "statement": "A push to main that changes backend/** deploys to Railway and the smoke test asserts `GET /actuator/health` returns 200 with status:UP.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_717d13bb",
+      "statement": "A push to main that changes pwa/** deploys the static bundle and the smoke test asserts the root route renders the Splash wordmark (scr_splash01).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_9eb5ef0b",
+      "statement": "Branch protection on main requires the three CI jobs green and at least one approving review before merge.",
+      "format": "plain"
+    }
+  ]
+}

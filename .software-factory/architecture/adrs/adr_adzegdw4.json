@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "id": "adr_adzegdw4",
+  "number": 7,
+  "title": "Deploy the backend + Postgres on Railway (or Render) with Docker + GitHub Actions CI",
+  "status": "accepted",
+  "decision_authority": "human_decided",
+  "context": "We need to ship a Spring Boot container + a managed Postgres + the PWA's static bundle for v1. Solo developer, personal-finance side project, expected traffic measured in single-digit RPS. The deployment target should: accept a Dockerfile, provision managed Postgres with daily backups, auto-TLS a custom domain, surface logs without extra infrastructure, and cost under $20/mo at idle. No Kubernetes, no Terraform, no on-call rotation.",
+  "requirements": [],
+  "decision": "Host the Spring Boot backend on Railway as a Dockerfile-built service with a managed Postgres add-on provisioned alongside. Push to `main` via GitHub Actions triggers a Railway deploy. Static PWA bundle is also deployed to Railway as a sibling static service (or served from Spring's `/` route — choose based on asset size in Phase 5). Secrets live in Railway's secret store, referenced via `${{ secrets.X }}` in deploy config. Local dev uses `docker-compose up` (Spring + Postgres) with Flyway migrations applied on container start. Render is an interchangeable fallback if Railway's pricing or terms change; both platforms accept the same Dockerfile.",
+  "rationale": "Railway and Render are the right abstraction layer for a solo-dev v1 MVP: more control than PaaS-above-Node (Vercel), far less ceremony than Kubernetes. Dockerfile-based deploys mean the production artifact matches what runs locally. Managed Postgres with backups and version upgrades removes the single highest-stakes ops task (keeping the DB alive and not losing data) from the developer's plate. GitHub Actions is the default CI story paired with these PaaSes. Fly.io is a strong equal — the pick comes down to Railway's slightly simpler UI and more generous starter Postgres tier. Self-hosted VPS (Hetzner/DO) costs less at idle but costs much more in attention (OS patches, TLS cert renewals, Postgres version upgrades, backup verification) — wrong trade for a solo side project. AWS ECS + RDS is the right answer at scale; it is wrong at v1 because the complexity cost is real and the scale justification is not.",
+  "alternatives": [
+    {
+      "name": "Railway (primary) / Render (fallback) + Docker + GitHub Actions",
+      "summary": "Chosen. Dockerfile deploys, managed Postgres add-on, git-push CI/CD.",
+      "pros": [
+        "Zero-to-deployed in ~15 minutes from a Dockerfile",
+        "Managed Postgres handles backups, version upgrades, TLS",
+        "Logs, metrics, environment variables, custom domains all in one dashboard",
+        "Portable — same Dockerfile runs on Render or Fly.io if Railway terms change"
+      ],
+      "cons": [
+        "Per-GB-hour pricing can surprise once you have real traffic; monitor and alarm on cost",
+        "Vendor-specific dashboard; infra-as-code story is weaker than Terraform-on-cloud"
+      ],
+      "chosen": true
+    },
+    {
+      "name": "Self-hosted VPS (Hetzner / DigitalOcean) + docker-compose",
+      "summary": "Rent a $5–10/mo VPS, run docker-compose, nginx-reverse-proxy, certbot, pgBackRest.",
+      "pros": [
+        "Lowest cost at idle ($5/mo)",
+        "Full control; no vendor lock-in"
+      ],
+      "cons": [
+        "You own OS patches, kernel upgrades, firewall rules, TLS cert renewals, Postgres version migrations, backup verification — all of which are not writing product code",
+        "A failed overnight unattended-upgrade can take the app down with no automatic recovery",
+        "Wrong trade-off for a solo-dev side project"
+      ],
+      "chosen": false
+    },
+    {
+      "name": "AWS ECS Fargate + RDS Postgres + ALB + Secrets Manager",
+      "summary": "Production-grade cloud with container orchestration and managed Postgres.",
+      "pros": [
+        "Infinitely scalable; audit-friendly; well-understood by hiring pipelines",
+        "Terraform-friendly; fully reproducible infra"
+      ],
+      "cons": [
+        "Baseline cost $60+/mo with RDS + ALB + NAT + Fargate idle time",
+        "IAM + VPC + security groups + task definitions = weeks of learning for a solo dev whose problem could be solved by `fly deploy`",
+        "Massive overkill for v1"
+      ],
+      "chosen": false
+    },
+    {
+      "name": "Fly.io",
+      "summary": "Globally-distributed Dockerfile PaaS with Fly Postgres.",
+      "pros": [
+        "Excellent CLI; edge-region deploys; scale-to-zero machines",
+        "Fly Postgres has reasonable pricing and backup story"
+      ],
+      "cons": [
+        "Fly Postgres historically had rougher ops than Railway/Render managed add-ons",
+        "CLI-first — less friendly to a dashboard-only workflow"
+      ],
+      "chosen": false
+    }
+  ],
+  "consequences": {
+    "positive": [
+      "~15min to a live URL on first deploy",
+      "Backups + TLS + log pipeline + env var store — all in one vendor, zero bespoke config",
+      "Dockerfile portability means the migration path to self-hosted or AWS later is low-risk"
+    ],
+    "negative": [
+      "Railway cost scales with GB-hours; a runaway memory leak could bill meaningfully — add a cost alarm on day one",
+      "Infra-as-code story is weak; if we outgrow Railway, we are re-authoring deploy config"
+    ]
+  },
+  "trade_offs": "Chose developer-experience and ops-simplicity over cost-at-scale. At MVP traffic Railway will cost under $20/mo; at 10x that we revisit.",
+  "owner": "tech-lead",
+  "related_adrs": [],
+  "related_ticket_ids": [],
+  "related_catalog_slugs": [
+    "infra-docker",
+    "infra-github-actions"
+  ],
+  "approval": {
+    "approved": true,
+    "approved_at": "2026-11-26T22:14:45.044Z",
+    "approved_by": "user"
+  },
+  "created_at": "2026-11-26T19:45:00.000Z",
+  "updated_at": "2026-11-26T22:14:45.045Z",
+  "supersedes": null,
+  "superseded_by": null
+}

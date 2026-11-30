@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_y1mqijvk",
+  "ticket_id": "task_yu2fx8ej",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_hozo0ov3",
+      "number": 1,
+      "started_at": "2026-11-29T04:20:53.479Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_sqzvf2lk",
+      "outcome": "pass",
+      "finished_at": "2026-11-29T04:35:50.227Z",
+      "notes": "Shipped as PR #57 (squash b2b7c57f). Reviewer+QA both green iter-1 (3 nits + 3 minors, 0 critical/major). AC deviation: ac_217242e5 satisfied with local Postgres 16 (not Testcontainers) — Docker unavailable locally; CI uses postgres:16 service container."
+    }
+  ],
+  "created_at": "2026-11-29T04:20:53.478Z",
+  "updated_at": "2026-11-29T04:35:50.556Z"
+}

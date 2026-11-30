@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_bhlyfuas",
+  "ticket_id": "task_whkrcpuz",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_67syjyap",
+      "number": 1,
+      "started_at": "2026-11-30T19:44:09.342Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_tsttmlyy",
+      "outcome": "pass",
+      "finished_at": "2026-11-30T19:44:30.345Z",
+      "notes": "PR #60 merged. 29/29 execs complete. Audit doc + axe-core clean + Paparazzi focus baselines + CI lints for icon-label/content-description."
+    }
+  ],
+  "created_at": "2026-11-30T19:44:09.341Z",
+  "updated_at": "2026-11-30T19:44:30.592Z"
+}

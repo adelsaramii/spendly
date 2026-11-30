@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_u8wjlmwm",
+  "entry_id": "exec_ox7omwge",
+  "attempt_id": "att_ktsi2sky",
+  "risk_level": "low",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "integration_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "e2e_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "independent_review",
+      "required": false,
+      "satisfied": true,
+      "reason": "optional for this risk level"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "3 required capability(ies) unmet: unit_test, lint, format. [OVERRIDDEN by merge-on-green at 2026-11-28T20:22:43.020Z]",
+    "unmet_requirements": [
+      "unit_test",
+      "lint",
+      "format"
+    ],
+    "override": {
+      "approved_by": "merge-on-green",
+      "reason": "PR #48 merged (0e9c6b1e) after CQ + security approve iter-1 + QA iter-1 approve with 4 Paparazzi snapshots pinning scr_settng01 default/loading/error/signOutConfirm.",
+      "at": "2026-11-28T20:22:43.020Z"
+    }
+  },
+  "evaluated_at": "2026-11-28T20:22:37.226Z"
+}

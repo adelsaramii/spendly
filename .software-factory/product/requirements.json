@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "prd": {
+    "id": "prd_spendly1",
+    "title": "Spendly — Personal Expense Tracker",
+    "version": "1.0.0",
+    "created_at": "2026-11-25T00:00:00.000Z",
+    "updated_at": "2026-11-25T00:00:00.000Z"
+  },
+  "product": {
+    "name": "Spendly",
+    "tagline": "Track spending, understand your money.",
+    "type": "consumer",
+    "platforms": ["android", "pwa"],
+    "target_users": "Individuals who want a simple, fast way to log and review personal expenses."
+  },
+  "features": [
+    {
+      "id": "feat_auth",
+      "name": "Authentication",
+      "description": "Users can register with email and password, choose a display currency at sign-up, log in, and reset a forgotten password.",
+      "acceptance_criteria": [
+        "User can register with email, password, and a currency selector",
+        "User can log in with email and password",
+        "User can request a password-reset email",
+        "Unauthenticated users are redirected to Login"
+      ]
+    },
+    {
+      "id": "feat_dashboard",
+      "name": "Dashboard",
+      "description": "Home screen showing monthly spending totals broken down by category, plus a quick-add FAB to log a new expense.",
+      "acceptance_criteria": [
+        "User sees current-month total and per-category totals",
+        "User sees a floating action button to add an expense",
+        "Dashboard shows empty state when no expenses exist for the month",
+        "Dashboard shows loading state while data is fetching"
+      ]
+    },
+    {
+      "id": "feat_expenses",
+      "name": "Expense Management",
+      "description": "Users can add, view, edit, and delete expenses. Each expense has an amount, category, date, and optional note.",
+      "acceptance_criteria": [
+        "User can add an expense with amount, category, date, and note",
+        "User can view all expenses in date-descending order",
+        "User can tap an expense to edit it",
+        "User can delete an expense from the edit form",
+        "Forms show inline validation errors",
+        "Forms show a success confirmation on save"
+      ]
+    },
+    {
+      "id": "feat_categories",
+      "name": "Category Management",
+      "description": "Users can create, rename, and delete custom expense categories.",
+      "acceptance_criteria": [
+        "User can view the list of categories",
+        "User can add a new category",
+        "User can rename an existing category",
+        "User can delete a category (with confirmation dialog)",
+        "Empty state shown when no categories exist"
+      ]
+    },
+    {
+      "id": "feat_settings",
+      "name": "Settings",
+      "description": "Users can change their currency display preference and log out.",
+      "acceptance_criteria": [
+        "User can change the currency display setting",
+        "User can log out from Settings"
+      ]
+    },
+    {
+      "id": "feat_splash",
+      "name": "Splash / Loading",
+      "description": "An initial splash screen shown while the app bootstraps and checks auth state.",
+      "acceptance_criteria": [
+        "App shows a branded splash screen on cold launch",
+        "Splash auto-navigates to Dashboard if authenticated, or Login if not"
+      ]
+    }
+  ],
+  "non_functional_requirements": [
+    "WCAG AA accessibility on all screens",
+    "Offline-capable via service worker caching (PWA)",
+    "Android native target: minSdk 24"
+  ],
+  "approval": {
+    "approved": true,
+    "approved_at": "2026-11-25T00:00:00.000Z",
+    "approved_by": "product-owner"
+  }
+}

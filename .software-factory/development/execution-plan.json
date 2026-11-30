@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0.0",
+  "plan": {
+    "id": "exec_ext00fex",
+    "version": 5
+  },
+  "source": {
+    "architecture_path": "C:\\Users\\PcVIP\\.software-factory\\architecture\\architecture.json",
+    "tickets_index_path": "C:\\Users\\PcVIP\\.software-factory\\tickets\\index.json",
+    "architecture_id": "arch_2zzoocvd",
+    "architecture_approved_at": "2026-11-26T22:49:29.562Z"
+  },
+  "entries": [
+    {
+      "entry_id": "exec_xxrwdjll",
+      "ticket_id": "story_6opymdgd",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_dapibofj",
+      "last_attempt_id": "att_kjqhrcul"
+    },
+    {
+      "entry_id": "exec_wdztua7x",
+      "ticket_id": "story_7guado3o",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_dv8vrb34",
+      "last_attempt_id": "att_psh5lji5"
+    },
+    {
+      "entry_id": "exec_mwae3ndm",
+      "ticket_id": "story_7mph7wlv",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_dclgn0ig",
+      "last_attempt_id": "att_q9szxsie",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_gy3hsvei",
+      "ticket_id": "story_7wm1qheo",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_4jharqv2",
+      "last_attempt_id": "att_qrmsc219",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_bx7jvzly",
+      "ticket_id": "story_dwqp5ut5",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_vmhlnfuh",
+      "last_attempt_id": "att_61ebug26"
+    },
+    {
+      "entry_id": "exec_rgibj5nn",
+      "ticket_id": "story_f5ciyw89",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_jyeibgbh",
+      "last_attempt_id": "att_qyrvqqmc",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_9o6vp1lp",
+      "ticket_id": "story_khqdkjl3",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_taxv3qzy",
+      "last_attempt_id": "att_45mmvcq2",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_3xj2iqj1",
+      "ticket_id": "story_non0uvms",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_afxqdhv1",
+      "last_attempt_id": "att_rko8abvi"
+    },
+    {
+      "entry_id": "exec_b2rtxziu",
+      "ticket_id": "story_obasmg5q",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_jjrqmm6o",
+      "last_attempt_id": "att_xbfy01ab",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_6zvt442i",
+      "ticket_id": "story_p4b1b5ui",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_ji2ukrhx",
+      "last_attempt_id": "att_3ueq2slc"
+    },
+    {
+      "entry_id": "exec_ox7omwge",
+      "ticket_id": "story_pvoh8sxr",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_ntxzwceb",
+      "last_attempt_id": "att_ktsi2sky",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_oztlsfz6",
+      "ticket_id": "story_qpqqn1dd",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_jwikcm7g",
+      "last_attempt_id": "att_qewxdn11",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_5lq7mdnz",
+      "ticket_id": "story_rbddpdry",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_gizaq01w",
+      "last_attempt_id": "att_kpn8ajx4",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_4uugsxma",
+      "ticket_id": "story_tsaqxlhg",
+      "ticket_type": "story",
+      "module_id": "mod_pwaclnt1",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "medium",
+      "risk_signals": [
+        "async/background"
+      ],
+      "capability_profile_id": "prof_uaqjihw2",
+      "last_attempt_id": "att_6bkzbd0n",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_g1sdjyuv",
+      "ticket_id": "story_upagmqzt",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_o4gclvlf",
+      "last_attempt_id": "att_04l2mfeo"
+    },
+    {
+      "entry_id": "exec_mioegrqf",
+      "ticket_id": "story_x5wq35of",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_rwuthops",
+      "last_attempt_id": "att_dglerjk1",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_zlaej1za",
+      "ticket_id": "story_xeb1e5fg",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_u9vwocl6",
+      "last_attempt_id": "att_ckhm8eko",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_oqz7auxd",
+      "ticket_id": "story_yagqao1v",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_eqwvnjkt",
+      "last_attempt_id": "att_cb9s3r6j"
+    },
+    {
+      "entry_id": "exec_gedaqrv7",
+      "ticket_id": "story_ynhxm2dd",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_bsinoxbj",
+      "last_attempt_id": "att_cxngmgtm",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_qk7xsna7",
+      "ticket_id": "story_z8y8qkax",
+      "ticket_type": "story",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_dawwhitg",
+      "last_attempt_id": "att_ys6znmmz",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_hbdr81cs",
+      "ticket_id": "task_39zdfyar",
+      "ticket_type": "task",
+      "module_id": "mod_backend0",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface",
+        "data migration"
+      ],
+      "capability_profile_id": "prof_r4adj68y",
+      "last_attempt_id": "att_k9hurwxs",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_zic6gqlr",
+      "ticket_id": "task_ctiiveqz",
+      "ticket_type": "task",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_sqtgllok",
+      "last_attempt_id": "att_pif9xs1n"
+    },
+    {
+      "entry_id": "exec_wmdeszrm",
+      "ticket_id": "task_d8buhx29",
+      "ticket_type": "task",
+      "module_id": "mod_pwaclnt1",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_euaxtdss",
+      "last_attempt_id": "att_jlwcc9of"
+    },
+    {
+      "entry_id": "exec_yao25n9n",
+      "ticket_id": "task_e3ktoljs",
+      "ticket_type": "task",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "low",
+      "risk_signals": [],
+      "capability_profile_id": "prof_rseyhjey",
+      "last_attempt_id": "att_ftjdrl0z"
+    },
+    {
+      "entry_id": "exec_u2qkretn",
+      "ticket_id": "task_gue5yghh",
+      "ticket_type": "task",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_xg7u3dav",
+      "last_attempt_id": "att_oxnyd8rs"
+    },
+    {
+      "entry_id": "exec_zazagm0o",
+      "ticket_id": "task_kkibvrbo",
+      "ticket_type": "task",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface"
+      ],
+      "capability_profile_id": "prof_f53l2un6",
+      "last_attempt_id": "att_qoiphyia",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_gpke2gqk",
+      "ticket_id": "task_opljt128",
+      "ticket_type": "task",
+      "module_id": "mod_backend0",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface",
+        "data migration"
+      ],
+      "capability_profile_id": "prof_ucttdbdd",
+      "last_attempt_id": "att_eenjnz1a",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_bhlyfuas",
+      "ticket_id": "task_whkrcpuz",
+      "ticket_type": "task",
+      "module_id": "mod_androidx",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "auth/credential surface",
+        "regulatory data"
+      ],
+      "capability_profile_id": "prof_apmihodd",
+      "last_attempt_id": "att_67syjyap",
+      "readiness_reason": "approved by reviewer"
+    },
+    {
+      "entry_id": "exec_y1mqijvk",
+      "ticket_id": "task_yu2fx8ej",
+      "ticket_type": "task",
+      "module_id": "mod_backend0",
+      "parent_entry_id": null,
+      "blocked_by_entry_ids": [],
+      "file_ownership": [],
+      "readiness": "done",
+      "risk_level": "critical",
+      "risk_signals": [
+        "data migration"
+      ],
+      "capability_profile_id": "prof_v4wkjppx",
+      "last_attempt_id": "att_hozo0ov3",
+      "readiness_reason": "approved by reviewer"
+    }
+  ],
+  "edges": [],
+  "quality": {
+    "status": "ready_for_execution",
+    "evaluated_at": "2026-11-28T17:41:58.943Z",
+    "checks": [
+      {
+        "id": "entries.module_links",
+        "name": "Every entry with a module links to an existing module",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "entries.no_cycles",
+        "name": "Entry dependency graph is acyclic",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "entries.all_assigned",
+        "name": "Every entry has a module assignment",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "created_at": "2026-11-27T00:14:56.393Z",
+  "updated_at": "2026-11-30T19:44:30.595Z"
+}

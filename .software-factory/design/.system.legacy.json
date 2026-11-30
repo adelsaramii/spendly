@@ -1,0 +1,1472 @@
+{
+  "schema_version": "1.0.0",
+  "design_system": {
+    "id": "ds_sysspnd1",
+    "name": "Spendly Design System",
+    "created_at": "2026-11-25T00:00:00.000Z",
+    "updated_at": "2026-11-26T03:36:40.497Z"
+  },
+  "design_spec_id": "ds_spndly01",
+  "variable_collections": [
+    {
+      "id": "vc_color001",
+      "name": "Color",
+      "resolved_type": "COLOR",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "id": "v_clrprim1",
+          "name": "color/primary/default",
+          "description": "Primary indigo brand colour used on interactive elements",
+          "values": {
+            "Light": "#5C6BC0"
+          }
+        },
+        {
+          "id": "v_clrprim2",
+          "name": "color/primary/dark",
+          "description": "Darker indigo for pressed states and high-contrast contexts",
+          "values": {
+            "Light": "#3F51B5"
+          }
+        },
+        {
+          "id": "v_clrbg001",
+          "name": "color/background/default",
+          "description": "App background — off-white surface",
+          "values": {
+            "Light": "#F5F5F5"
+          }
+        },
+        {
+          "id": "v_clrbg002",
+          "name": "color/background/surface",
+          "description": "Card and sheet surface colour",
+          "values": {
+            "Light": "#FFFFFF"
+          }
+        },
+        {
+          "id": "v_clrerrr1",
+          "name": "color/semantic/error",
+          "description": "Error / destructive action colour",
+          "values": {
+            "Light": "#E53935"
+          }
+        },
+        {
+          "id": "v_clrsucc1",
+          "name": "color/semantic/success",
+          "description": "Success confirmation colour",
+          "values": {
+            "Light": "#43A047"
+          }
+        },
+        {
+          "id": "v_clrtxt01",
+          "name": "color/text/primary",
+          "description": "Primary body text colour",
+          "values": {
+            "Light": "#212121"
+          }
+        },
+        {
+          "id": "v_clrtxt02",
+          "name": "color/text/secondary",
+          "description": "Secondary / hint text colour",
+          "values": {
+            "Light": "#757575"
+          }
+        },
+        {
+          "id": "v_clrtxt03",
+          "name": "color/text/on-primary",
+          "description": "Text/icon colour on primary-coloured backgrounds",
+          "values": {
+            "Light": "#FFFFFF"
+          }
+        },
+        {
+          "id": "v_clrdivdr",
+          "name": "color/divider",
+          "description": "Thin rule and separator colour",
+          "values": {
+            "Light": "#E0E0E0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vc_space001",
+      "name": "Spacing",
+      "resolved_type": "FLOAT",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "id": "v_spcxs001",
+          "name": "spacing/xs",
+          "description": "4dp base unit",
+          "values": {
+            "Default": 4
+          }
+        },
+        {
+          "id": "v_spcsm001",
+          "name": "spacing/sm",
+          "description": "8dp — tight internal padding",
+          "values": {
+            "Default": 8
+          }
+        },
+        {
+          "id": "v_spcmd001",
+          "name": "spacing/md",
+          "description": "16dp — standard component padding",
+          "values": {
+            "Default": 16
+          }
+        },
+        {
+          "id": "v_spclg001",
+          "name": "spacing/lg",
+          "description": "24dp — section gaps",
+          "values": {
+            "Default": 24
+          }
+        },
+        {
+          "id": "v_spcxl001",
+          "name": "spacing/xl",
+          "description": "32dp — large section gaps",
+          "values": {
+            "Default": 32
+          }
+        },
+        {
+          "id": "v_spcxxl01",
+          "name": "spacing/xxl",
+          "description": "48dp — page-level breathing room",
+          "values": {
+            "Default": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "vc_radius01",
+      "name": "Radius",
+      "resolved_type": "FLOAT",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "id": "v_radsm001",
+          "name": "radius/sm",
+          "description": "4dp — small chips and badges",
+          "values": {
+            "Default": 4
+          }
+        },
+        {
+          "id": "v_radmd001",
+          "name": "radius/md",
+          "description": "8dp — cards and input fields",
+          "values": {
+            "Default": 8
+          }
+        },
+        {
+          "id": "v_radlg001",
+          "name": "radius/lg",
+          "description": "12dp — bottom sheets and dialogs",
+          "values": {
+            "Default": 12
+          }
+        },
+        {
+          "id": "v_radfull1",
+          "name": "radius/full",
+          "description": "9999dp — fully rounded pills and FAB",
+          "values": {
+            "Default": 9999
+          }
+        }
+      ]
+    }
+  ],
+  "paint_styles": [
+    {
+      "id": "ps_primary1",
+      "name": "Primary",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.361,
+            "g": 0.42,
+            "b": 0.753
+          },
+          "bound_variable_id": "v_clrprim1"
+        }
+      ]
+    },
+    {
+      "id": "ps_primdark",
+      "name": "Primary Dark",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.247,
+            "g": 0.318,
+            "b": 0.71
+          },
+          "bound_variable_id": "v_clrprim2"
+        }
+      ]
+    },
+    {
+      "id": "ps_bgdfl001",
+      "name": "Background / Default",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.961,
+            "g": 0.961,
+            "b": 0.961
+          },
+          "bound_variable_id": "v_clrbg001"
+        }
+      ]
+    },
+    {
+      "id": "ps_bgsrfc01",
+      "name": "Background / Surface",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "bound_variable_id": "v_clrbg002"
+        }
+      ]
+    },
+    {
+      "id": "ps_errcol01",
+      "name": "Semantic / Error",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.898,
+            "g": 0.224,
+            "b": 0.208
+          },
+          "bound_variable_id": "v_clrerrr1"
+        }
+      ]
+    },
+    {
+      "id": "ps_scccol01",
+      "name": "Semantic / Success",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.263,
+            "g": 0.627,
+            "b": 0.278
+          },
+          "bound_variable_id": "v_clrsucc1"
+        }
+      ]
+    },
+    {
+      "id": "ps_txtprm01",
+      "name": "Text / Primary",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.129,
+            "g": 0.129,
+            "b": 0.129
+          },
+          "bound_variable_id": "v_clrtxt01"
+        }
+      ]
+    },
+    {
+      "id": "ps_txtsec01",
+      "name": "Text / Secondary",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.459,
+            "g": 0.459,
+            "b": 0.459
+          },
+          "bound_variable_id": "v_clrtxt02"
+        }
+      ]
+    }
+  ],
+  "text_styles": [
+    {
+      "id": "ts_display1",
+      "name": "Display",
+      "font_family": "Inter",
+      "font_weight": "700",
+      "font_size": 28,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 120
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": -0.5
+      }
+    },
+    {
+      "id": "ts_headln01",
+      "name": "Headline",
+      "font_family": "Inter",
+      "font_weight": "600",
+      "font_size": 20,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 130
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": -0.25
+      }
+    },
+    {
+      "id": "ts_body0001",
+      "name": "Body",
+      "font_family": "Inter",
+      "font_weight": "400",
+      "font_size": 16,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 150
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "ts_body0med",
+      "name": "Body Medium",
+      "font_family": "Inter",
+      "font_weight": "500",
+      "font_size": 16,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 150
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "ts_label001",
+      "name": "Label",
+      "font_family": "Inter",
+      "font_weight": "500",
+      "font_size": 14,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 143
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "ts_caption1",
+      "name": "Caption",
+      "font_family": "Inter",
+      "font_weight": "400",
+      "font_size": 12,
+      "line_height": {
+        "unit": "PERCENT",
+        "value": 133
+      },
+      "letter_spacing": {
+        "unit": "PERCENT",
+        "value": 0.4
+      }
+    }
+  ],
+  "effect_styles": [
+    {
+      "id": "es_elev1001",
+      "name": "Elevation / 1 — Card",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.08
+          },
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "radius": 3,
+          "spread": 0
+        }
+      ]
+    },
+    {
+      "id": "es_elev2001",
+      "name": "Elevation / 2 — FAB",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.14
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 8,
+          "spread": 0
+        }
+      ]
+    },
+    {
+      "id": "es_elev3001",
+      "name": "Elevation / 3 — Dialog",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.2
+          },
+          "offset": {
+            "x": 0,
+            "y": 8
+          },
+          "radius": 24,
+          "spread": 0
+        }
+      ]
+    }
+  ],
+  "grid_styles": [
+    {
+      "id": "gs_mobile01",
+      "name": "Grid / Mobile 4-col",
+      "columns": 4,
+      "gutter": 16,
+      "margin": 16
+    },
+    {
+      "id": "gs_desktp01",
+      "name": "Grid / Desktop 12-col",
+      "columns": 12,
+      "gutter": 24,
+      "margin": 48
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_btn00001",
+      "name": "Button",
+      "description": "Multi-variant button supporting primary, secondary, and text styles across sizes and states.",
+      "role": "button",
+      "variants": [
+        {
+          "id": "v_btnprim1",
+          "name": "Primary / Default",
+          "properties": {
+            "variant": "primary",
+            "size": "md",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 8,
+            "padding_top": 12,
+            "padding_right": 24,
+            "padding_bottom": 12,
+            "padding_left": 24,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_btnprhov",
+          "name": "Primary / Hover",
+          "properties": {
+            "variant": "primary",
+            "size": "md",
+            "state": "hover"
+          }
+        },
+        {
+          "id": "v_btnprdis",
+          "name": "Primary / Disabled",
+          "properties": {
+            "variant": "primary",
+            "size": "md",
+            "state": "disabled"
+          }
+        },
+        {
+          "id": "v_btnprlod",
+          "name": "Primary / Loading",
+          "properties": {
+            "variant": "primary",
+            "size": "md",
+            "state": "loading"
+          }
+        },
+        {
+          "id": "v_btnsec01",
+          "name": "Secondary / Default",
+          "properties": {
+            "variant": "secondary",
+            "size": "md",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 8,
+            "padding_top": 12,
+            "padding_right": 24,
+            "padding_bottom": 12,
+            "padding_left": 24,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_btntxt01",
+          "name": "Text / Default",
+          "properties": {
+            "variant": "text",
+            "size": "md",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 4,
+            "padding_top": 8,
+            "padding_right": 8,
+            "padding_bottom": 8,
+            "padding_left": 8,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_btndstr1",
+          "name": "Destructive / Default",
+          "properties": {
+            "variant": "destructive",
+            "size": "md",
+            "state": "default"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default_value": "Button"
+        },
+        {
+          "name": "showLeadingIcon",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "showTrailingIcon",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "showSpinner",
+          "type": "BOOLEAN",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "id": "cmp_textfld1",
+      "name": "TextField",
+      "description": "Single-line text input with label, helper text, and error state. Supports leading icon and password visibility toggle.",
+      "role": "input",
+      "variants": [
+        {
+          "id": "v_tfdeflt1",
+          "name": "Default / Empty",
+          "properties": {
+            "state": "default",
+            "type": "text"
+          },
+          "auto_layout": {
+            "direction": "VERTICAL",
+            "item_spacing": 4,
+            "padding_top": 0,
+            "padding_right": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_tffocusd",
+          "name": "Focused",
+          "properties": {
+            "state": "focused",
+            "type": "text"
+          }
+        },
+        {
+          "id": "v_tferrord",
+          "name": "Error",
+          "properties": {
+            "state": "error",
+            "type": "text"
+          }
+        },
+        {
+          "id": "v_tfdisabl",
+          "name": "Disabled",
+          "properties": {
+            "state": "disabled",
+            "type": "text"
+          }
+        },
+        {
+          "id": "v_tfpasswd",
+          "name": "Password",
+          "properties": {
+            "state": "default",
+            "type": "password"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default_value": "Label"
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default_value": ""
+        },
+        {
+          "name": "helperText",
+          "type": "TEXT",
+          "default_value": ""
+        },
+        {
+          "name": "errorText",
+          "type": "TEXT",
+          "default_value": ""
+        },
+        {
+          "name": "showLeadingIcon",
+          "type": "BOOLEAN",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "id": "cmp_card0001",
+      "name": "Card",
+      "description": "Surface container with optional title, body content, and action area. Used for category summary tiles on the Dashboard.",
+      "role": "card",
+      "variants": [
+        {
+          "id": "v_carddflt",
+          "name": "Default",
+          "properties": {
+            "state": "default",
+            "interactive": "false"
+          },
+          "auto_layout": {
+            "direction": "VERTICAL",
+            "item_spacing": 8,
+            "padding_top": 16,
+            "padding_right": 16,
+            "padding_bottom": 16,
+            "padding_left": 16,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_cardintr",
+          "name": "Interactive",
+          "properties": {
+            "state": "default",
+            "interactive": "true"
+          }
+        },
+        {
+          "id": "v_cardhvr1",
+          "name": "Hover",
+          "properties": {
+            "state": "hover",
+            "interactive": "true"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default_value": "Card Title"
+        },
+        {
+          "name": "showDivider",
+          "type": "BOOLEAN",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "id": "cmp_fab00001",
+      "name": "FAB",
+      "description": "Floating Action Button. Primary action on Dashboard and Expense screens. Always indigo with white '+' icon.",
+      "role": "icon_button",
+      "variants": [
+        {
+          "id": "v_fabdflt1",
+          "name": "Default",
+          "properties": {
+            "size": "regular",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 0,
+            "padding_top": 16,
+            "padding_right": 16,
+            "padding_bottom": 16,
+            "padding_left": 16,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_fabhover",
+          "name": "Hover",
+          "properties": {
+            "size": "regular",
+            "state": "hover"
+          }
+        },
+        {
+          "id": "v_fabpress",
+          "name": "Pressed",
+          "properties": {
+            "size": "regular",
+            "state": "pressed"
+          }
+        },
+        {
+          "id": "v_fabextnd",
+          "name": "Extended",
+          "properties": {
+            "size": "extended",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 8,
+            "padding_top": 16,
+            "padding_right": 24,
+            "padding_bottom": 16,
+            "padding_left": 24,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "ariaLabel",
+          "type": "TEXT",
+          "default_value": "Add expense"
+        },
+        {
+          "name": "showLabel",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default_value": "Add"
+        }
+      ]
+    },
+    {
+      "id": "cmp_navbar01",
+      "name": "NavigationBar",
+      "description": "Bottom navigation bar with 4 destinations: Dashboard, Expenses, Categories, Settings. Android-native and PWA mobile layout.",
+      "role": "navigation_item",
+      "variants": [
+        {
+          "id": "v_navbdflt",
+          "name": "4-Tab Default",
+          "properties": {
+            "tabs": "4",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 0,
+            "padding_top": 12,
+            "padding_right": 0,
+            "padding_bottom": 16,
+            "padding_left": 0,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_navbdash",
+          "name": "Dashboard Active",
+          "properties": {
+            "tabs": "4",
+            "active": "dashboard"
+          }
+        },
+        {
+          "id": "v_navbexpl",
+          "name": "Expenses Active",
+          "properties": {
+            "tabs": "4",
+            "active": "expenses"
+          }
+        },
+        {
+          "id": "v_navbcats",
+          "name": "Categories Active",
+          "properties": {
+            "tabs": "4",
+            "active": "categories"
+          }
+        },
+        {
+          "id": "v_navbsets",
+          "name": "Settings Active",
+          "properties": {
+            "tabs": "4",
+            "active": "settings"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "activeTab",
+          "type": "TEXT",
+          "default_value": "dashboard"
+        }
+      ]
+    },
+    {
+      "id": "cmp_topbar01",
+      "name": "TopAppBar",
+      "description": "Screen-level top bar with optional back navigation, title, and action icons.",
+      "role": "navigation_item",
+      "variants": [
+        {
+          "id": "v_topbcntr",
+          "name": "Centred Title",
+          "properties": {
+            "type": "centred",
+            "showBack": "false"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 8,
+            "padding_top": 16,
+            "padding_right": 16,
+            "padding_bottom": 16,
+            "padding_left": 16,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_topbback",
+          "name": "With Back Button",
+          "properties": {
+            "type": "centred",
+            "showBack": "true"
+          }
+        },
+        {
+          "id": "v_topbactn",
+          "name": "With Action",
+          "properties": {
+            "type": "centred",
+            "showBack": "true",
+            "showAction": "true"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default_value": "Screen Title"
+        },
+        {
+          "name": "showBackButton",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "showActionIcon",
+          "type": "BOOLEAN",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "id": "cmp_catchipl",
+      "name": "CategoryChip",
+      "description": "Compact label chip used to display expense categories in list rows and the Dashboard breakdown.",
+      "role": "badge",
+      "variants": [
+        {
+          "id": "v_chipdflt",
+          "name": "Default",
+          "properties": {
+            "state": "default",
+            "removable": "false"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 4,
+            "padding_top": 4,
+            "padding_right": 10,
+            "padding_bottom": 4,
+            "padding_left": 10,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_chipactl",
+          "name": "Active / Selected",
+          "properties": {
+            "state": "selected",
+            "removable": "false"
+          }
+        },
+        {
+          "id": "v_chiprm01",
+          "name": "Removable",
+          "properties": {
+            "state": "default",
+            "removable": "true"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default_value": "Category"
+        }
+      ]
+    },
+    {
+      "id": "cmp_amtdisp1",
+      "name": "AmountDisplay",
+      "description": "Typographically emphasised monetary amount with currency symbol prefix. Sized for Dashboard totals and list rows.",
+      "role": "custom",
+      "variants": [
+        {
+          "id": "v_amtlarge",
+          "name": "Large",
+          "properties": {
+            "size": "large",
+            "sign": "neutral"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 2,
+            "padding_top": 0,
+            "padding_right": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "primary_axis_sizing": "AUTO",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_amtmedm1",
+          "name": "Medium",
+          "properties": {
+            "size": "medium",
+            "sign": "neutral"
+          }
+        },
+        {
+          "id": "v_amtsmll1",
+          "name": "Small",
+          "properties": {
+            "size": "small",
+            "sign": "neutral"
+          }
+        },
+        {
+          "id": "v_amtneg01",
+          "name": "Medium Negative",
+          "properties": {
+            "size": "medium",
+            "sign": "negative"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "amount",
+          "type": "TEXT",
+          "default_value": "0.00"
+        },
+        {
+          "name": "currency",
+          "type": "TEXT",
+          "default_value": "USD"
+        }
+      ]
+    },
+    {
+      "id": "cmp_emptysta",
+      "name": "EmptyState",
+      "description": "Illustration, heading, body copy, and optional CTA button for screens with no data.",
+      "role": "custom",
+      "variants": [
+        {
+          "id": "v_emptynoc",
+          "name": "No CTA",
+          "properties": {
+            "showCTA": "false"
+          },
+          "auto_layout": {
+            "direction": "VERTICAL",
+            "item_spacing": 16,
+            "padding_top": 48,
+            "padding_right": 32,
+            "padding_bottom": 48,
+            "padding_left": 32,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_emptycta",
+          "name": "With CTA",
+          "properties": {
+            "showCTA": "true"
+          },
+          "auto_layout": {
+            "direction": "VERTICAL",
+            "item_spacing": 16,
+            "padding_top": 48,
+            "padding_right": 32,
+            "padding_bottom": 48,
+            "padding_left": 32,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "heading",
+          "type": "TEXT",
+          "default_value": "Nothing here yet"
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "default_value": "Add your first item to get started."
+        },
+        {
+          "name": "showCTA",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "ctaLabel",
+          "type": "TEXT",
+          "default_value": "Get started"
+        }
+      ]
+    },
+    {
+      "id": "cmp_dialog01",
+      "name": "Dialog",
+      "description": "Modal dialog for confirmation actions (delete expense, delete category). Blocks background interaction.",
+      "role": "dialog",
+      "variants": [
+        {
+          "id": "v_dlogconf",
+          "name": "Confirmation",
+          "properties": {
+            "type": "confirmation",
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "VERTICAL",
+            "item_spacing": 16,
+            "padding_top": 24,
+            "padding_right": 24,
+            "padding_bottom": 24,
+            "padding_left": 24,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_dloginfo",
+          "name": "Informational",
+          "properties": {
+            "type": "info",
+            "state": "default"
+          }
+        },
+        {
+          "id": "v_dlogload",
+          "name": "Loading",
+          "properties": {
+            "type": "confirmation",
+            "state": "loading"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default_value": "Are you sure?"
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "default_value": "This action cannot be undone."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "TEXT",
+          "default_value": "Delete"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "TEXT",
+          "default_value": "Cancel"
+        }
+      ]
+    },
+    {
+      "id": "cmp_toast001",
+      "name": "Toast",
+      "description": "Ephemeral feedback message shown at the bottom of the screen. Auto-dismisses after 3 seconds.",
+      "role": "toast",
+      "variants": [
+        {
+          "id": "v_toastinf",
+          "name": "Info",
+          "properties": {
+            "severity": "info"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 12,
+            "padding_top": 14,
+            "padding_right": 16,
+            "padding_bottom": 14,
+            "padding_left": 16,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_toastsuc",
+          "name": "Success",
+          "properties": {
+            "severity": "success"
+          }
+        },
+        {
+          "id": "v_toasterr",
+          "name": "Error",
+          "properties": {
+            "severity": "error"
+          }
+        },
+        {
+          "id": "v_toastwrn",
+          "name": "Warning",
+          "properties": {
+            "severity": "warning"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "message",
+          "type": "TEXT",
+          "default_value": "Action completed"
+        },
+        {
+          "name": "showAction",
+          "type": "BOOLEAN",
+          "default_value": false
+        },
+        {
+          "name": "actionLabel",
+          "type": "TEXT",
+          "default_value": "Undo"
+        }
+      ]
+    },
+    {
+      "id": "cmp_select01",
+      "name": "Select",
+      "description": "Dropdown / bottom-sheet selector for single-choice options. Used for currency picker and category picker.",
+      "role": "select",
+      "variants": [
+        {
+          "id": "v_seldflt1",
+          "name": "Default",
+          "properties": {
+            "state": "default"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 8,
+            "padding_top": 12,
+            "padding_right": 16,
+            "padding_bottom": 12,
+            "padding_left": 16,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_selfocsd",
+          "name": "Focused / Open",
+          "properties": {
+            "state": "focused"
+          }
+        },
+        {
+          "id": "v_selerrr1",
+          "name": "Error",
+          "properties": {
+            "state": "error"
+          }
+        },
+        {
+          "id": "v_seldisbl",
+          "name": "Disabled",
+          "properties": {
+            "state": "disabled"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default_value": "Select an option"
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default_value": "Choose..."
+        },
+        {
+          "name": "errorText",
+          "type": "TEXT",
+          "default_value": ""
+        }
+      ]
+    },
+    {
+      "id": "cmp_lstitm01",
+      "name": "ListItem",
+      "description": "Generic list row with leading icon or avatar area, primary and secondary text, and optional trailing action area.",
+      "role": "list_item",
+      "variants": [
+        {
+          "id": "v_lstidflt",
+          "name": "Default",
+          "properties": {
+            "state": "default",
+            "showTrailing": "none"
+          },
+          "auto_layout": {
+            "direction": "HORIZONTAL",
+            "item_spacing": 16,
+            "padding_top": 12,
+            "padding_right": 16,
+            "padding_bottom": 12,
+            "padding_left": 16,
+            "primary_axis_sizing": "FIXED",
+            "counter_axis_sizing": "AUTO"
+          }
+        },
+        {
+          "id": "v_lstiactv",
+          "name": "Active",
+          "properties": {
+            "state": "selected",
+            "showTrailing": "none"
+          }
+        },
+        {
+          "id": "v_lstiicon",
+          "name": "With Trailing Icons",
+          "properties": {
+            "state": "default",
+            "showTrailing": "icons"
+          }
+        },
+        {
+          "id": "v_lstiswch",
+          "name": "With Toggle",
+          "properties": {
+            "state": "default",
+            "showTrailing": "toggle"
+          }
+        }
+      ],
+      "component_property_schema": [
+        {
+          "name": "primaryText",
+          "type": "TEXT",
+          "default_value": "List item"
+        },
+        {
+          "name": "secondaryText",
+          "type": "TEXT",
+          "default_value": ""
+        },
+        {
+          "name": "showLeadingIcon",
+          "type": "BOOLEAN",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "id": "cmp_spinner1",
+      "name": "Spinner",
+      "description": "Circular indeterminate progress indicator. Used during loading states and inside buttons.",
+      "role": "spinner",
+      "variants": [
+        {
+          "id": "v_spinmd01",
+          "name": "Medium",
+          "properties": {
+            "size": "medium",
+            "color": "primary"
+          }
+        },
+        {
+          "id": "v_spinsm01",
+          "name": "Small",
+          "properties": {
+            "size": "small",
+            "color": "primary"
+          }
+        },
+        {
+          "id": "v_spinlg01",
+          "name": "Large",
+          "properties": {
+            "size": "large",
+            "color": "primary"
+          }
+        },
+        {
+          "id": "v_spinonpr",
+          "name": "On Primary",
+          "properties": {
+            "size": "medium",
+            "color": "on-primary"
+          }
+        }
+      ],
+      "component_property_schema": []
+    }
+  ],
+  "quality": {
+    "status": "ready_for_approval",
+    "evaluated_at": "2026-11-26T03:36:40.497Z",
+    "checks": [
+      {
+        "id": "tokens.variables.min",
+        "name": "≥ 1 variable collection defined",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "styles.text.min",
+        "name": "≥ 1 text style defined",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "components.min",
+        "name": "≥ 1 reusable component defined",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "components.variants",
+        "name": "Every component has at least one variant (even if \"default\")",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "id": "styles.paint_variable_links",
+        "name": "Every bound_variable_id resolves to a defined variable",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  }
+}

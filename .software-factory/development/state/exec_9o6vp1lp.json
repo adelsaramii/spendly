@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_9o6vp1lp",
+  "ticket_id": "story_khqdkjl3",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_45mmvcq2",
+      "number": 1,
+      "started_at": "2026-11-28T21:29:22.117Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_9ieeppra",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T22:06:30.105Z",
+      "commit_sha": "bf3ef4bd17f00eb45aaffb8e4979d89393c14732",
+      "notes": "PR #52 merged; reviewers + QA green; covers story_khqdkjl3 + 3 sibling category stories"
+    }
+  ],
+  "created_at": "2026-11-28T21:29:22.116Z",
+  "updated_at": "2026-11-28T22:06:32.679Z"
+}

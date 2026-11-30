@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_ox7omwge",
+  "ticket_id": "story_pvoh8sxr",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_ktsi2sky",
+      "number": 1,
+      "started_at": "2026-11-28T20:05:24.168Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_u8wjlmwm",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T20:22:43.304Z",
+      "commit_sha": "0e9c6b1e529dabb680419540a3e281fff2c1128f",
+      "notes": "PR #48 Settings screen merged."
+    }
+  ],
+  "created_at": "2026-11-28T20:05:24.167Z",
+  "updated_at": "2026-11-28T20:22:43.556Z"
+}

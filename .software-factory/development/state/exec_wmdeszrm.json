@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_wmdeszrm",
+  "ticket_id": "task_d8buhx29",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_jlwcc9of",
+      "number": 1,
+      "started_at": "2026-11-28T00:57:21.886Z",
+      "actor": "ticket-planner",
+      "evidence": [
+        {
+          "evidence_id": "ev_skx8gezv",
+          "kind": "lint",
+          "tool": "eslint",
+          "transport": "bash",
+          "outcome": "pass",
+          "captured_at": "2026-11-28T12:13:26.645Z",
+          "report_path": "C:/Users/PcVIP/.software-factory/development/reports/exec_wmdeszrm/pwa-lint.txt",
+          "summary": "ESLint 8.57.1 with @typescript-eslint + react plugins, zero warnings (max-warnings=0)."
+        },
+        {
+          "evidence_id": "ev_xcwhidqm",
+          "kind": "unit_test",
+          "tool": "vitest",
+          "transport": "bash",
+          "outcome": "pass",
+          "captured_at": "2026-11-28T12:13:26.645Z",
+          "report_path": "C:/Users/PcVIP/.software-factory/development/reports/exec_wmdeszrm/pwa-test.txt",
+          "metrics": {
+            "tests_passed": 4,
+            "tests_failed": 0,
+            "test_files": 1
+          },
+          "summary": "Vitest 2.1.9 + React Testing Library — 4/4 SplashScreen tests passing (default state, no-token redirect, token-present redirect, reduced-motion fast path)."
+        },
+        {
+          "evidence_id": "ev_nxwxdduo",
+          "kind": "e2e_test",
+          "tool": "playwright",
+          "transport": "bash",
+          "outcome": "pass",
+          "captured_at": "2026-11-28T12:13:26.645Z",
+          "report_path": "C:/Users/PcVIP/.software-factory/development/reports/exec_wmdeszrm/pwa-e2e.txt",
+          "metrics": {
+            "tests_passed": 1,
+            "tests_failed": 0
+          },
+          "summary": "Playwright chromium — Splash → /signin redirect passes against dev server at :5173."
+        }
+      ],
+      "reviews": [],
+      "gate_result_id": "gate_qimutfp2",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T12:31:41.318Z",
+      "notes": "Shipped via new PR workflow"
+    }
+  ],
+  "created_at": "2026-11-28T00:57:21.885Z",
+  "updated_at": "2026-11-28T12:31:43.869Z"
+}

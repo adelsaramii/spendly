@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "std_a0cmilep",
+  "stack_slugs": [
+    "java",
+    "kotlin",
+    "typescript",
+    "backend-java-spring-boot",
+    "frontend-react",
+    "mobile-android-compose",
+    "db-postgresql",
+    "infra-docker",
+    "infra-github-actions",
+    "testing-playwright"
+  ],
+  "general_principles": [
+    {
+      "id": "solid",
+      "name": "SOLID",
+      "enabled": true
+    },
+    {
+      "id": "dry",
+      "name": "DRY",
+      "enabled": true
+    },
+    {
+      "id": "kiss",
+      "name": "KISS",
+      "enabled": true
+    },
+    {
+      "id": "yagni",
+      "name": "YAGNI",
+      "enabled": true
+    },
+    {
+      "id": "separation_of_concerns",
+      "name": "Separation of concerns",
+      "enabled": true
+    },
+    {
+      "id": "high_cohesion",
+      "name": "High cohesion",
+      "enabled": true
+    },
+    {
+      "id": "low_coupling",
+      "name": "Low coupling",
+      "enabled": true
+    },
+    {
+      "id": "dependency_inversion",
+      "name": "Dependency inversion",
+      "enabled": true
+    },
+    {
+      "id": "explicit_contracts",
+      "name": "Explicit contracts",
+      "enabled": true
+    },
+    {
+      "id": "testability",
+      "name": "Testability",
+      "enabled": true
+    },
+    {
+      "id": "secure_defaults",
+      "name": "Secure defaults",
+      "enabled": true
+    },
+    {
+      "id": "observability",
+      "name": "Observability",
+      "enabled": true
+    }
+  ],
+  "framework_standards": [
+    {
+      "slug": "backend-java-spring-boot",
+      "standards": [
+        "Constructor injection only (no field @Autowired)",
+        "@ConfigurationProperties over scattered @Value",
+        "Testcontainers for integration tests, not H2 stand-ins"
+      ]
+    },
+    {
+      "slug": "frontend-react",
+      "standards": [
+        "Use a framework (Next.js/Remix/React Router v7) — react.dev recommends this",
+        "Server Components where supported; client components only where state/effects needed",
+        "Colocate tests + styles + component"
+      ]
+    },
+    {
+      "slug": "mobile-android-compose",
+      "standards": [
+        "Unidirectional data flow + ViewModel + state holders",
+        "Compose previews + @PreviewParameter",
+        "Coroutines + Flow for async, not RxJava in new code"
+      ]
+    },
+    {
+      "slug": "db-postgresql",
+      "standards": [
+        "Use uuid or ULID PKs for distributed systems",
+        "EXPLAIN (ANALYZE, BUFFERS) before adding indexes",
+        "Logical replication for zero-downtime major upgrades"
+      ]
+    },
+    {
+      "slug": "testing-playwright",
+      "standards": [
+        "Use web-first assertions (expect(locator).toBeVisible()); no manual waitFor",
+        "Role/label selectors over CSS/XPath (getByRole, getByLabel)",
+        "Trace viewer + retries on CI only; fail fast locally"
+      ]
+    }
+  ],
+  "enforcement": [
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "backend-java-spring-boot",
+        "command_hint": "Checkstyle ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "static_analysis",
+      "mechanism": {
+        "kind": "ci_check",
+        "tool_slug": "backend-java-spring-boot",
+        "command_hint": "SpotBugs ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "format",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "backend-java-spring-boot",
+        "command_hint": "Spotless ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "backend-java-spring-boot",
+        "command_hint": "JUnit 5"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "integration_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "backend-java-spring-boot",
+        "command_hint": "Testcontainers"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "frontend-react",
+        "command_hint": "ESLint ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "frontend-react",
+        "command_hint": "eslint-plugin-react-hooks ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "format",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "frontend-react",
+        "command_hint": "Prettier ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "format",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "frontend-react",
+        "command_hint": "Biome ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "frontend-react",
+        "command_hint": "Vitest"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "frontend-react",
+        "command_hint": "React Testing Library"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "e2e_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "frontend-react",
+        "command_hint": "Playwright"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "Android Lint ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "ktlint ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "static_analysis",
+      "mechanism": {
+        "kind": "ci_check",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "detekt ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "JUnit 4"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "e2e_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "Espresso"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "Compose UI testing"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "mobile-android-compose",
+        "command_hint": "Robolectric"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "db-postgresql",
+        "command_hint": "sqlfluff ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "format",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "db-postgresql",
+        "command_hint": "pgFormatter ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "db-postgresql",
+        "command_hint": "pgTAP"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "infra-docker",
+        "command_hint": "hadolint ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "unit_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "infra-docker",
+        "command_hint": "Trivy"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "integration_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "infra-docker",
+        "command_hint": "container-structure-test"
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "infra-github-actions",
+        "command_hint": "actionlint ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "lint",
+      "mechanism": {
+        "kind": "cli_tool",
+        "tool_slug": "testing-playwright",
+        "command_hint": "eslint-plugin-playwright ."
+      },
+      "status": "recommended"
+    },
+    {
+      "capability": "e2e_test",
+      "mechanism": {
+        "kind": "test_runner",
+        "tool_slug": "testing-playwright",
+        "command_hint": "Playwright"
+      },
+      "status": "recommended"
+    }
+  ],
+  "definition_of_done": [
+    "All acceptance criteria met and demonstrated in a staging environment.",
+    "Automated tests cover the happy path and the called-out edge cases.",
+    "CI quality gates (lint, type-check, test, security scan) pass.",
+    "Documentation updated for any user-visible behavior.",
+    "Observability signals (logs, metrics, traces) in place for new code paths."
+  ],
+  "generated_at": "2026-11-26T22:49:34.808Z"
+}

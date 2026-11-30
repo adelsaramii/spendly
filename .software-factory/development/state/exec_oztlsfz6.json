@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_oztlsfz6",
+  "ticket_id": "story_qpqqn1dd",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_qewxdn11",
+      "number": 1,
+      "started_at": "2026-11-28T22:34:15.047Z",
+      "actor": "--notes Quick-Add FAB on Dashboard",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_vub1gmln",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T22:48:05.161Z",
+      "commit_sha": "9abd379118a5e96c2789c33775c4d53f4c77aa71",
+      "notes": "PR #54 merged, Quick-Add FAB traceability + tests"
+    }
+  ],
+  "created_at": "2026-11-28T22:34:15.046Z",
+  "updated_at": "2026-11-28T22:48:05.376Z"
+}

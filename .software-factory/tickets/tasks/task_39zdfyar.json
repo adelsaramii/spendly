@@ -1,0 +1,65 @@
+{
+  "id": "task_39zdfyar",
+  "type": "task",
+  "title": "Category CRUD API",
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "description": "Implement the server-side CRUD endpoints for user-scoped expense categories backing the Dashboard breakdown, the Add/Edit Expense category picker, and the Categories settings screen. Owns the category table (Flyway), the Jpa entity + repository + service, the @RestController under /api/v1/categories, and request/response DTOs. All endpoints require a valid bearer JWT and enforce that a user only reads and mutates their own rows. Default-seed one category set on first use of a new account is out of scope for this task (handled by the registration flow).",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [],
+    "architecture_refs": [
+      "module:mod_backend0",
+      "module:mod_postgres"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T21:58:29.305Z",
+  "version": 3,
+  "acceptance_criteria": [
+    {
+      "id": "ac_85074dbe",
+      "statement": "GET /api/v1/categories with a valid JWT returns 200 and a JSON array of {id, name, color_token, created_at} limited to the caller's user_id.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_915ffc8a",
+      "statement": "POST /api/v1/categories with a valid body returns 201 and the created category, and a follow-up GET lists the new row.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_d89ca3c7",
+      "statement": "PUT /api/v1/categories/{id} on a category owned by another user returns 404 (never 200/403) so that ownership is non-enumerable.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_933b858b",
+      "statement": "DELETE /api/v1/categories/{id} returns 204 and subsequent GET /api/v1/categories does not include the removed id.",
+      "format": "plain"
+    },
+    {
+      "id": "ac_36548e74",
+      "statement": "A Flyway migration adds the `categories` table with columns (id uuid pk, user_id uuid fk users.id on delete cascade, name text not null, color_token text not null, created_at timestamptz not null default now()) and a unique index on (user_id, lower(name)).",
+      "format": "plain"
+    },
+    {
+      "id": "ac_80786ac7",
+      "statement": "An integration test against a real Postgres container (Testcontainers) exercises create → list → update → delete end-to-end and asserts user_id scoping.",
+      "format": "plain"
+    }
+  ]
+}

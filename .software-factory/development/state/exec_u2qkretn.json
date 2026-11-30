@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_u2qkretn",
+  "ticket_id": "task_gue5yghh",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_oxnyd8rs",
+      "number": 1,
+      "started_at": "2026-11-28T14:04:15.619Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_rey4jvqc",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T14:28:49.067Z"
+    }
+  ],
+  "created_at": "2026-11-28T14:04:15.618Z",
+  "updated_at": "2026-11-28T14:28:49.360Z"
+}

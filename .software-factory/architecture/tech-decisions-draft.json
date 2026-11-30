@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "proj_6ei4pqpw"
+  },
+  "source_prd": {
+    "prd_id": "prd_spendly1",
+    "prd_path": "C:\\Users\\PcVIP\\.software-factory\\product\\requirements.json"
+  },
+  "status": "draft",
+  "stack": {
+    "languages": ["java", "kotlin", "typescript"],
+    "backend": "backend-java-spring-boot",
+    "frontend": "frontend-react",
+    "mobile": ["mobile-android-compose"],
+    "database_primary": "db-postgresql",
+    "database_secondary": [],
+    "cache": null,
+    "message_bus": null,
+    "infrastructure": ["infra-docker"],
+    "ci_cd": "infra-github-actions",
+    "testing": ["testing-playwright"],
+    "observability": []
+  },
+  "tool_selections": [],
+  "primary_adrs": [
+    "adr_yhzjfoxr",
+    "adr_towguxo5",
+    "adr_yi1x7qot",
+    "adr_rnogqkgm",
+    "adr_f1mni4bk",
+    "adr_buhtuss4",
+    "adr_adzegdw4",
+    "adr_z5mp80lm"
+  ],
+  "open_questions": [],
+  "quality": {
+    "status": "in_progress",
+    "checks": []
+  },
+  "approval": {
+    "approved": false
+  },
+  "created_at": "2026-11-26T18:53:37.556Z",
+  "updated_at": "2026-11-26T19:40:00.000Z"
+}

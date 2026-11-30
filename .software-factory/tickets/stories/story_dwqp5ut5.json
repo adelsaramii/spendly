@@ -1,0 +1,47 @@
+{
+  "id": "story_dwqp5ut5",
+  "type": "story",
+  "title": "Splash Screen",
+  "description": "Branded splash screen on cold launch. Navigates to Dashboard (authenticated) or Login (unauthenticated).",
+  "acceptance_criteria": [
+    {
+      "id": "ac_a9753139",
+      "statement": "App shows branded splash on cold launch",
+      "format": "plain"
+    },
+    {
+      "id": "ac_4b416c3f",
+      "statement": "Splash auto-navigates based on auth state",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_splash01"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:58.389Z",
+  "version": 3
+}

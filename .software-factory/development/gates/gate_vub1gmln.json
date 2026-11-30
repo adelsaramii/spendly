@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "gate_vub1gmln",
+  "entry_id": "exec_oztlsfz6",
+  "attempt_id": "att_qewxdn11",
+  "risk_level": "low",
+  "policy": {
+    "id": "asf-default",
+    "version": "1.0.0",
+    "description": "Default Phase 5 risk-aware policy. required=true always required; risk_floor caps optional capabilities at the ticket risk level or higher."
+  },
+  "requirements": [
+    {
+      "capability": "unit_test",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "lint",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "format",
+      "required": true,
+      "satisfied": false,
+      "evidence_ids": [],
+      "reason": "no evidence captured"
+    },
+    {
+      "capability": "static_analysis",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "integration_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "e2e_test",
+      "required": false,
+      "satisfied": true,
+      "evidence_ids": [],
+      "reason": "optional for this risk level"
+    },
+    {
+      "capability": "independent_review",
+      "required": false,
+      "satisfied": true,
+      "reason": "optional for this risk level"
+    }
+  ],
+  "decision": {
+    "outcome": "pass",
+    "summary": "3 required capability(ies) unmet: unit_test, lint, format. [OVERRIDDEN by adelsaarami at 2026-11-28T22:48:04.918Z]",
+    "unmet_requirements": [
+      "unit_test",
+      "lint",
+      "format"
+    ],
+    "override": {
+      "approved_by": "adelsaarami",
+      "reason": "PR #54 merged 9abd3791; reviewers + QA green; android stack uses gradle not catalog tools",
+      "at": "2026-11-28T22:48:04.918Z"
+    }
+  },
+  "evaluated_at": "2026-11-28T22:47:59.576Z"
+}

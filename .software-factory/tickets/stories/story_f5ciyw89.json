@@ -1,0 +1,49 @@
+{
+  "id": "story_f5ciyw89",
+  "type": "story",
+  "title": "Currency Display Setting",
+  "description": "User changes the currency used to display amounts.",
+  "acceptance_criteria": [
+    {
+      "id": "ac_294d7995",
+      "statement": "User selects a currency from a list",
+      "format": "plain"
+    },
+    {
+      "id": "ac_df93d254",
+      "statement": "Setting persisted and amounts displayed in new currency",
+      "format": "plain"
+    }
+  ],
+  "status": "backlog",
+  "schema_version": "1.0.0",
+  "priority": "should",
+  "parent_id": null,
+  "epic_id": null,
+  "feature_id": null,
+  "labels": [],
+  "requirement_refs": [],
+  "business_rules": [],
+  "scenarios": [],
+  "dependencies": [],
+  "artifact_refs": {
+    "design_refs": [
+      "screen:scr_settng01",
+      "screen:scr_crncy001"
+    ],
+    "architecture_refs": [
+      "module:mod_androidx",
+      "module:mod_backend0",
+      "module:mod_pwaclnt1"
+    ],
+    "implementation_refs": [],
+    "verification_refs": []
+  },
+  "provider_mapping": [],
+  "provider_metadata": {},
+  "comments": [],
+  "source_turn_ids": [],
+  "created_at": "2026-11-26T23:34:33.157Z",
+  "updated_at": "2026-11-27T16:22:58.436Z",
+  "version": 3
+}

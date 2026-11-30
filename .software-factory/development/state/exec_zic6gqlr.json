@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "exec_zic6gqlr",
+  "ticket_id": "task_ctiiveqz",
+  "status": "done",
+  "attempts": [
+    {
+      "attempt_id": "att_pif9xs1n",
+      "number": 1,
+      "started_at": "2026-11-28T12:33:54.400Z",
+      "actor": "skill",
+      "evidence": [],
+      "reviews": [],
+      "gate_result_id": "gate_zrxcy9jp",
+      "outcome": "pass",
+      "finished_at": "2026-11-28T13:08:08.132Z",
+      "notes": "Shipped via new PR workflow: PR #37, reviewers+QA green iter 1, merged to main."
+    }
+  ],
+  "created_at": "2026-11-28T12:33:54.399Z",
+  "updated_at": "2026-11-28T13:08:08.396Z"
+}
