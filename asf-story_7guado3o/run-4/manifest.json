@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T22:58:25Z",
-  "manifest_sha256": "b8cb1433cdb038c7c56fa4991d1aa0b7d02c50e901129ebb49f7efad8891edb7",
+  "generated_at": "2026-11-30T22:59:03Z",
+  "manifest_sha256": "98decd2001410edcdacd8441ab1dfa5c466d25b2adb9760e5b84ea49c3abe640",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -51,6 +51,54 @@
       "captured_at": "2026-11-30T22:58:22Z",
       "scenario": "SC-002",
       "step": 18
+    },
+    {
+      "name": "SC-004-r4-flow.mp4",
+      "sha256": "aad4fdb360d00c2906d369ab8bb834c3779ade12e74a01ce973b4dcbac094090",
+      "bytes": 934559,
+      "captured_at": "2026-11-30T22:59:02Z",
+      "scenario": "SC-004",
+      "step": null
+    },
+    {
+      "name": "SC-004-r4-step06-create-account-immediate.png",
+      "sha256": "d14d7d5b65deaed4114b16548b769ed0e327d7ea3fae523ce1f452276da2d06a",
+      "bytes": 102095,
+      "captured_at": "2026-11-30T22:58:51Z",
+      "scenario": "SC-004",
+      "step": 6
+    },
+    {
+      "name": "SC-004-r4-step07-enter-a-valid-email.png",
+      "sha256": "ee729d87fdda2f36ec66511f53a1d06b39de5da3bdaff7564b04a4c2ccdaba77",
+      "bytes": 102083,
+      "captured_at": "2026-11-30T22:58:54Z",
+      "scenario": "SC-004",
+      "step": 7
+    },
+    {
+      "name": "SC-004-r4-step08-use-at-least-8-characters.png",
+      "sha256": "ee729d87fdda2f36ec66511f53a1d06b39de5da3bdaff7564b04a4c2ccdaba77",
+      "bytes": 102083,
+      "captured_at": "2026-11-30T22:58:55Z",
+      "scenario": "SC-004",
+      "step": 8
+    },
+    {
+      "name": "SC-004-r4-step09-choose-a-currency.png",
+      "sha256": "90081ffba4705d42760a1048e26c176bc10e9844ead50779ef181adf255fb918",
+      "bytes": 102113,
+      "captured_at": "2026-11-30T22:58:56Z",
+      "scenario": "SC-004",
+      "step": 9
+    },
+    {
+      "name": "SC-004-r4-step11-create-your-spendly-account.png",
+      "sha256": "e62d737dbdc8d73ec5dd8939114e3e080309d6b1b89ce0f3c7a90c3ecbb3c6e5",
+      "bytes": 101942,
+      "captured_at": "2026-11-30T22:59:00Z",
+      "scenario": "SC-004",
+      "step": 11
     },
     {
       "name": "SC-028-r4-step04-create-an-account-immediate.png",
