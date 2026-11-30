@@ -1,9 +1,33 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
-  "generated_at": "2026-11-30T21:40:09Z",
-  "manifest_sha256": "e6d2b7ae1902e0e3cbe4ec0f81e0f852093425f22065228ab16f12025c04b17b",
+  "generated_at": "2026-11-30T21:41:04Z",
+  "manifest_sha256": "83738890d4fea922160ef699cf5c6e28ff8b0b1896b5f23cb519cf4ed1d21ef8",
   "files": [
+    {
+      "name": "SC-001-step05-email-fail-attempt2.png",
+      "sha256": "65d9b47439fb08a6058f009d249d0941e4692246a96ddd5ca51c296410e3dd1d",
+      "bytes": 560177,
+      "captured_at": "2026-11-30T21:40:53Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-001-step05-email-fail-attempt3.png",
+      "sha256": "953adab66d755d587377c1e6019fd6a30915e4e65e3d205cbdf779d8756565b9",
+      "bytes": 1396268,
+      "captured_at": "2026-11-30T21:41:04Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-001-step05-email-fail.png",
+      "sha256": "d8111dc3c1c4214e9e61a727b70e1f2690955a10b579a10c8ecc83d0ddfbce74",
+      "bytes": 1396435,
+      "captured_at": "2026-11-30T21:40:43Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
     {
       "name": "SC-028-step04-create-an-account-immediate.png",
       "sha256": "8e168128f6d4467208f65dbf4692c25e8afa51e28f7be77250b902438c6ace3b",
