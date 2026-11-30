@@ -46,18 +46,25 @@ public class JwtService {
     }
 
     /**
-     * Fail fast on startup if a {@code dev-only-...} placeholder secret is loaded in any
-     * profile other than {@code dev} or {@code test}. Guards against the CWE-1188 scenario
-     * where {@code SPENDLY_JWT_SECRET} is unset in production and the application.yml
-     * default silently signs tokens with a secret anyone with git access knows.
+     * Fail fast on startup if a {@code dev-only-...} placeholder secret is loaded with
+     * anything other than a pure non-prod profile set. Guards against the CWE-1188
+     * scenario where {@code SPENDLY_JWT_SECRET} is unset in production and the
+     * application.yml default silently signs tokens with a secret anyone with git
+     * access knows.
+     *
+     * <p>Semantics: the placeholder is admitted only when every active profile is in
+     * {@link #NON_PROD_PROFILES} AND at least one profile is active. {@code dev,prod}
+     * must NOT admit the placeholder (any-match semantics would, which is why we use
+     * {@code allMatch} with a non-empty guard).
      */
     private static void assertSecretNotPlaceholder(String propertyName, String value, Environment environment) {
         if (value == null || !value.startsWith(PLACEHOLDER_PREFIX)) {
             return;
         }
-        boolean nonProdProfile = Arrays.stream(environment.getActiveProfiles())
-                .anyMatch(NON_PROD_PROFILES::contains);
-        if (!nonProdProfile) {
+        String[] activeProfiles = environment.getActiveProfiles();
+        boolean allNonProd = activeProfiles.length > 0
+                && Arrays.stream(activeProfiles).allMatch(NON_PROD_PROFILES::contains);
+        if (!allNonProd) {
             throw new IllegalStateException(
                     "Refusing to start: " + propertyName + " is set to a dev-only placeholder value. "
                             + "Set the environment variable to a 32+ byte secret, or run with spring.profiles.active=dev."
