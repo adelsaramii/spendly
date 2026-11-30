@@ -1,9 +1,17 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:25:56Z",
-  "manifest_sha256": "57020e9682c6615a520eba2cf3d8e58a7ad4c4c3a3d9c4d50d5d2e40c3d38d25",
+  "generated_at": "2026-11-30T23:26:45Z",
+  "manifest_sha256": "f7a7a1d7f695151adbe52fe6883e0184fe5db98dde5b100567f0b77278b0f396",
   "files": [
+    {
+      "name": "REG-001-r4-step03-email-focused.png",
+      "sha256": "166cf64055ea5da17617ad0b282490bf2b53934ecdc1741619f25db46b50f372",
+      "bytes": 150595,
+      "captured_at": "2026-11-30T23:26:44Z",
+      "scenario": null,
+      "step": null
+    },
     {
       "name": "SC-001-r4-flow.mp4",
       "sha256": "66b78e4551df11d2e418e8949ad104cc5d14dbcdfee0231dfedac9b47f28473c",
