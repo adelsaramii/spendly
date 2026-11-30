@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
-  "generated_at": "2026-11-30T21:42:22Z",
-  "manifest_sha256": "7f2a07d792c8576a75e301c56aeb7b7e0d49c3a9eee6f44a5dc48573c161ba8c",
+  "generated_at": "2026-11-30T21:43:17Z",
+  "manifest_sha256": "45f9da5b9eda3f379a80962d0b3712032289ce22c887b91d55172ac899fcd0a5",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -34,6 +34,38 @@
       "bytes": 1396188,
       "captured_at": "2026-11-30T21:41:51Z",
       "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-002-flow.mp4",
+      "sha256": "d8fc715e8037d1eae542cc26f72185fd58e7aed4d2b04b07d6c7295b4c6399b3",
+      "bytes": 1060589,
+      "captured_at": "2026-11-30T21:42:54Z",
+      "scenario": "SC-002",
+      "step": null
+    },
+    {
+      "name": "SC-002-step05-email-fail-attempt2.png",
+      "sha256": "a497950eb83ef80a62bd0b3c303261f0d4514836b0399a8bb7b8c43e601121bc",
+      "bytes": 555574,
+      "captured_at": "2026-11-30T21:43:06Z",
+      "scenario": "SC-002",
+      "step": 5
+    },
+    {
+      "name": "SC-002-step05-email-fail-attempt3.png",
+      "sha256": "520b5d204bd23fccbf70abcaf25784aa8c8e577ba779cde4a899b206714e3176",
+      "bytes": 1396801,
+      "captured_at": "2026-11-30T21:43:16Z",
+      "scenario": "SC-002",
+      "step": 5
+    },
+    {
+      "name": "SC-002-step05-email-fail.png",
+      "sha256": "f840956a97ce197446c7fa2fbdc3c2f4c934fe51741ef6cef3938338e9fa52eb",
+      "bytes": 1396548,
+      "captured_at": "2026-11-30T21:42:52Z",
+      "scenario": "SC-002",
       "step": 5
     },
     {
