@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T22:59:03Z",
-  "manifest_sha256": "98decd2001410edcdacd8441ab1dfa5c466d25b2adb9760e5b84ea49c3abe640",
+  "generated_at": "2026-11-30T23:00:08Z",
+  "manifest_sha256": "b1ca5ca180b5c00949197563266e4bc3509de5019ef2aac6ae0e981b5468649f",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -99,6 +99,38 @@
       "captured_at": "2026-11-30T22:59:00Z",
       "scenario": "SC-004",
       "step": 11
+    },
+    {
+      "name": "SC-005-r4-flow.mp4",
+      "sha256": "4c2a448bb7342c134f2568d7386d9a243c3bc6da5fd17663b3bfa04011f59123",
+      "bytes": 1836398,
+      "captured_at": "2026-11-30T23:00:07Z",
+      "scenario": "SC-005",
+      "step": null
+    },
+    {
+      "name": "SC-005-r4-step12-create-account-immediate.png",
+      "sha256": "703730af3bbb3a9fe9070f2652a5def7e832ea1c71fb95df229cd7c47ba7ea32",
+      "bytes": 97440,
+      "captured_at": "2026-11-30T22:59:56Z",
+      "scenario": "SC-005",
+      "step": 12
+    },
+    {
+      "name": "SC-005-r4-step13-enter-a-valid-email.png",
+      "sha256": "703730af3bbb3a9fe9070f2652a5def7e832ea1c71fb95df229cd7c47ba7ea32",
+      "bytes": 97440,
+      "captured_at": "2026-11-30T22:59:59Z",
+      "scenario": "SC-005",
+      "step": 13
+    },
+    {
+      "name": "SC-005-r4-step16-create-your-spendly-account.png",
+      "sha256": "05a1cfa62543b0b7089b14931d51fa108474add4f09bfc5ea48da4c990ba2e8f",
+      "bytes": 97688,
+      "captured_at": "2026-11-30T23:00:05Z",
+      "scenario": "SC-005",
+      "step": 16
     },
     {
       "name": "SC-028-r4-step04-create-an-account-immediate.png",
