@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:18:23Z",
-  "manifest_sha256": "588b88b21c8a93a03d8e8d14d074a2c3687c5b025e50e069b0c092beb20e54f1",
+  "generated_at": "2026-11-30T23:19:49Z",
+  "manifest_sha256": "aa268049d8c36d7563ece0b72f508c04b68ffe144d70b974bff2962b9f06795a",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -715,6 +715,30 @@
       "captured_at": "2026-11-30T23:17:23Z",
       "scenario": "SC-032",
       "step": 18
+    },
+    {
+      "name": "SC-033-r4-flow.mp4",
+      "sha256": "77da72f9978011a5384a65bacd340deb57c11b37d34890f5ce53913a6a2b2478",
+      "bytes": 2682945,
+      "captured_at": "2026-11-30T23:19:48Z",
+      "scenario": "SC-033",
+      "step": null
+    },
+    {
+      "name": "SC-033-r4-step17-add-expense.png",
+      "sha256": "4c89cedd49f5e1f256e9ba4cc85590c7273ff67b9fb778106f03565e72d09399",
+      "bytes": 149216,
+      "captured_at": "2026-11-30T23:19:41Z",
+      "scenario": "SC-033",
+      "step": 17
+    },
+    {
+      "name": "SC-033-r4-step19-create-your-spendly-account.png",
+      "sha256": "f1844e41e96338d35aa385cd17f5b34f8b2459b011756e75abcf1a6c03592024",
+      "bytes": 149201,
+      "captured_at": "2026-11-30T23:19:47Z",
+      "scenario": "SC-033",
+      "step": 19
     }
   ]
 }
