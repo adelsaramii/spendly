@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:22:10Z",
-  "manifest_sha256": "8f6484e3b33d121083c842d13c1d7b0c7ad98ac498ae762a2ea519837d7285c5",
+  "generated_at": "2026-11-30T23:25:56Z",
+  "manifest_sha256": "57020e9682c6615a520eba2cf3d8e58a7ad4c4c3a3d9c4d50d5d2e40c3d38d25",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -749,6 +749,22 @@
       "step": null
     },
     {
+      "name": "SC-037-r4-flow-attempt3.mp4",
+      "sha256": "4dd261593a151d2dcff2a12ad6134ac7871630846bf08a27619e353b22988f07",
+      "bytes": 2402988,
+      "captured_at": "2026-11-30T23:24:42Z",
+      "scenario": "SC-037",
+      "step": null
+    },
+    {
+      "name": "SC-037-r4-flow-attempt4.mp4",
+      "sha256": "fc4121035b4b35aedf5a4eaa37fb89bab96e3e383748163cea3e3a4ca3f59dfa",
+      "bytes": 2252342,
+      "captured_at": "2026-11-30T23:25:56Z",
+      "scenario": "SC-037",
+      "step": null
+    },
+    {
       "name": "SC-037-r4-flow.mp4",
       "sha256": "c07d88357e9be5fd688edee67f8515454a8995ca61d17974e8f0344ebaa3cd2a",
       "bytes": 1941548,
@@ -757,12 +773,44 @@
       "step": null
     },
     {
+      "name": "SC-037-r4-step16-settings-fail-attempt3.png",
+      "sha256": "eeb7690cb98d8cc52549f201a0fa8f3fc7933d07b5a5b1a732731f6c948a1433",
+      "bytes": 90528,
+      "captured_at": "2026-11-30T23:24:29Z",
+      "scenario": "SC-037",
+      "step": 16
+    },
+    {
+      "name": "SC-037-r4-step16-settings-fail-attempt4.png",
+      "sha256": "866a306e6b56e613f826e1c5a7e92b9286992ac8d1d783521205eb21f3f557f2",
+      "bytes": 90835,
+      "captured_at": "2026-11-30T23:25:43Z",
+      "scenario": "SC-037",
+      "step": 16
+    },
+    {
+      "name": "SC-037-r4-step16-settings-gear-no-effect-attempt3.png",
+      "sha256": "e45421c8e5c75a306af6071fc9810b681bbefa98608639d83cb9804c657e2509",
+      "bytes": 149105,
+      "captured_at": "2026-11-30T23:24:25Z",
+      "scenario": "SC-037",
+      "step": 16
+    },
+    {
+      "name": "SC-037-r4-step16-settings-gear-no-effect-attempt4.png",
+      "sha256": "f7bd42c833e5a63ccf26037373a162bd3081c32bcbf7c5f79cd41279a012cb81",
+      "bytes": 149461,
+      "captured_at": "2026-11-30T23:25:39Z",
+      "scenario": "SC-037",
+      "step": 16
+    },
+    {
       "name": "SC-037-r4-step17-sign-out-fail-attempt2.png",
       "sha256": "416e41d53c35d33a55931c13dd41fdf3506ba47a99bc7bb91f9527ab7db0cdb0",
       "bytes": 148884,
       "captured_at": "2026-11-30T23:22:07Z",
       "scenario": "SC-037",
-      "step": 17
+      "step": null
     },
     {
       "name": "SC-037-r4-step17-sign-out-fail.png",
@@ -770,7 +818,23 @@
       "bytes": 148797,
       "captured_at": "2026-11-30T23:21:06Z",
       "scenario": "SC-037",
-      "step": 17
+      "step": null
+    },
+    {
+      "name": "SC-037-r4-step18-currency-current-value-eur-fail-attempt3.png",
+      "sha256": "eeb7690cb98d8cc52549f201a0fa8f3fc7933d07b5a5b1a732731f6c948a1433",
+      "bytes": 90528,
+      "captured_at": "2026-11-30T23:24:40Z",
+      "scenario": "SC-037",
+      "step": 18
+    },
+    {
+      "name": "SC-037-r4-step18-currency-current-value-eur-fail-attempt4.png",
+      "sha256": "912317f6a5a7cd65d8ae520df618066886eb2c718ce34200cff4dae0a0df68d3",
+      "bytes": 90837,
+      "captured_at": "2026-11-30T23:25:54Z",
+      "scenario": "SC-037",
+      "step": 18
     }
   ]
 }
