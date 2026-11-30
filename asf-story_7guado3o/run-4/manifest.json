@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:19:49Z",
-  "manifest_sha256": "aa268049d8c36d7563ece0b72f508c04b68ffe144d70b974bff2962b9f06795a",
+  "generated_at": "2026-11-30T23:22:10Z",
+  "manifest_sha256": "8f6484e3b33d121083c842d13c1d7b0c7ad98ac498ae762a2ea519837d7285c5",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -739,6 +739,38 @@
       "captured_at": "2026-11-30T23:19:47Z",
       "scenario": "SC-033",
       "step": 19
+    },
+    {
+      "name": "SC-037-r4-flow-attempt2.mp4",
+      "sha256": "9494f63ac122863e4d77fb33961af0d475a46fe4800edce8869d979437c9e725",
+      "bytes": 1943928,
+      "captured_at": "2026-11-30T23:22:09Z",
+      "scenario": "SC-037",
+      "step": null
+    },
+    {
+      "name": "SC-037-r4-flow.mp4",
+      "sha256": "c07d88357e9be5fd688edee67f8515454a8995ca61d17974e8f0344ebaa3cd2a",
+      "bytes": 1941548,
+      "captured_at": "2026-11-30T23:21:08Z",
+      "scenario": "SC-037",
+      "step": null
+    },
+    {
+      "name": "SC-037-r4-step17-sign-out-fail-attempt2.png",
+      "sha256": "416e41d53c35d33a55931c13dd41fdf3506ba47a99bc7bb91f9527ab7db0cdb0",
+      "bytes": 148884,
+      "captured_at": "2026-11-30T23:22:07Z",
+      "scenario": "SC-037",
+      "step": 17
+    },
+    {
+      "name": "SC-037-r4-step17-sign-out-fail.png",
+      "sha256": "7c0a589e34bbd4d2493fb65339fdb71088109e3e3d775e381bbb53c736391213",
+      "bytes": 148797,
+      "captured_at": "2026-11-30T23:21:06Z",
+      "scenario": "SC-037",
+      "step": 17
     }
   ]
 }
