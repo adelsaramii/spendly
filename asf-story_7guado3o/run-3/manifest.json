@@ -1,0 +1,32 @@
+{
+  "task": "asf-story_7guado3o",
+  "commit": "b1314cc+fix-002-uncommitted",
+  "generated_at": "2026-11-30T22:40:36Z",
+  "manifest_sha256": "6d5858f8faaf1ae1260e7a873602e6f55dc5bbe7dda13c07ac9d6111962ab151",
+  "files": [
+    {
+      "name": "SC-028-r3-step04-create-an-account-immediate.png",
+      "sha256": "25a2bf871567ad4a9182850b1998220b104316916ede98418a5202bc3e992f49",
+      "bytes": 86313,
+      "captured_at": "2026-11-30T22:40:30Z",
+      "scenario": "SC-028",
+      "step": 4
+    },
+    {
+      "name": "SC-028-r3-step05-create-your-spendly-account.png",
+      "sha256": "25a2bf871567ad4a9182850b1998220b104316916ede98418a5202bc3e992f49",
+      "bytes": 86313,
+      "captured_at": "2026-11-30T22:40:32Z",
+      "scenario": "SC-028",
+      "step": 5
+    },
+    {
+      "name": "SC-028-r3-step07-create-account.png",
+      "sha256": "25a2bf871567ad4a9182850b1998220b104316916ede98418a5202bc3e992f49",
+      "bytes": 86313,
+      "captured_at": "2026-11-30T22:40:36Z",
+      "scenario": "SC-028",
+      "step": 7
+    }
+  ]
+}
