@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:01:14Z",
-  "manifest_sha256": "a412482c381e54c11228a225840cdacb65511db887fd6a4b0fcf0da19a4be167",
+  "generated_at": "2026-11-30T23:02:07Z",
+  "manifest_sha256": "531e8838e2ed3cfd355ce3880b9871f5d441d556c57d0d56f01f8b7e4a3e7f07",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -163,6 +163,38 @@
       "captured_at": "2026-11-30T23:01:11Z",
       "scenario": "SC-006",
       "step": 17
+    },
+    {
+      "name": "SC-007-r4-flow.mp4",
+      "sha256": "859fb06fc84af8b42bdd60222841f6804d8055c3fdbc63f5d2c3b46631c05331",
+      "bytes": 1241574,
+      "captured_at": "2026-11-30T23:02:06Z",
+      "scenario": "SC-007",
+      "step": null
+    },
+    {
+      "name": "SC-007-r4-step08-create-account-immediate.png",
+      "sha256": "55345fafe5879c973253428d4df8648b0f18ded71b2c2c25d727461165389858",
+      "bytes": 108855,
+      "captured_at": "2026-11-30T23:01:55Z",
+      "scenario": "SC-007",
+      "step": 8
+    },
+    {
+      "name": "SC-007-r4-step09-choose-a-currency.png",
+      "sha256": "cc46d615f19107d8475316c8b38491504c19493a786c045172f3f3895a0de6d5",
+      "bytes": 108836,
+      "captured_at": "2026-11-30T23:01:58Z",
+      "scenario": "SC-007",
+      "step": 9
+    },
+    {
+      "name": "SC-007-r4-step12-create-your-spendly-account.png",
+      "sha256": "4856ec7ad5797c3d71b08e0c1ffc2b2333cd00b41e92ef000cc8b07363d5fd99",
+      "bytes": 108941,
+      "captured_at": "2026-11-30T23:02:04Z",
+      "scenario": "SC-007",
+      "step": 12
     },
     {
       "name": "SC-028-r4-step04-create-an-account-immediate.png",
