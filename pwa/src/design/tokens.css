@@ -10,7 +10,9 @@
   --surface-overlay: #fdfbf6;
   --content-primary: #1e1b15;
   --content-secondary: #4d473b;
-  --content-tertiary: #8e8471;
+  /* a11y: darkened from #8e8471 (3.28:1 — AA-large only) to #756c5c (4.60:1 — AA body)
+     against --surface-canvas, per task_whkrcpuz a11y audit. */
+  --content-tertiary: #756c5c;
   --content-on-accent: #fdfbf6;
   --content-disabled: #b8ac91;
   --border-subtle: #b8ac91;

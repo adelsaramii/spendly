@@ -44,6 +44,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Icon-only a11y check (task_whkrcpuz ac_dd8fb76f)
+        run: npm run check:a11y-icons
+
       - name: Typecheck
         run: npm run typecheck
 
