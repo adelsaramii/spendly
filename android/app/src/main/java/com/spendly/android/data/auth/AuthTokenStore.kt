@@ -1,35 +1,39 @@
 package com.spendly.android.data.auth
 
 import android.content.Context
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import android.content.SharedPreferences
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
-
-private val Context.authDataStore: androidx.datastore.core.DataStore<Preferences>
-    by preferencesDataStore(name = "spendly_auth")
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 
 /**
  * Persists the refresh token used by [com.spendly.android.network.NetworkAuthRepository]
  * to survive cold starts and to drive the splash's "which destination" probe
  * (scr_splash01).
  *
- * ## Threat model (task_kkibvrbo)
+ * ## Threat model (task_kkibvrbo, hardened post-review)
  *
- * The refresh token is a long-lived (30-day) bearer secondary secret. We
- * persist it in the preferences DataStore under `/data/data/com.spendly.*`
- * which is sandboxed to the app on all non-rooted devices. We deliberately
- * do NOT wrap it in `androidx.security.crypto` right now — bringing in Tink
- * for a single short string would add ~3MB of native code and the server
- * already revokes a refresh token on every use (rotation). A follow-up
- * ticket can swap this for an `EncryptedSharedPreferences`-backed store
- * without touching the interface.
+ * The refresh token is a long-lived (30-day) bearer secondary secret. It is
+ * persisted via [EncryptedSharedPreferences] with an AES-GCM scheme, keyed
+ * by a [MasterKey] rooted in the Android Keystore. On a device with a secure
+ * element, the master key never leaves the TEE; on devices without one, it is
+ * still protected from arbitrary app-local file reads by the keystore's
+ * access controls.
  *
- * The access token is held in memory only (never persisted) and expires
- * after 15 minutes — same posture as the PWA.
+ * Combined with `android:allowBackup="false"` and the `datastore/` /
+ * `shared_prefs/` exclusions in `backup_rules.xml` / `data_extraction_rules.xml`,
+ * this covers:
+ *   - rooted-device / `adb backup` file exfil (encrypted at rest)
+ *   - path-traversal / exported-provider leaks (encrypted at rest)
+ *   - Android auto-backup to Google Drive (excluded by rules + allowBackup=false)
+ *
+ * The access token is held in memory only (never persisted) and expires after
+ * 15 minutes — same posture as the PWA.
  */
 interface AuthTokenStore {
     /** Emits whether a refresh token is currently stored. */
@@ -54,35 +58,58 @@ interface AuthTokenStore {
 }
 
 /**
- * DataStore-backed implementation of [AuthTokenStore]. See [AuthTokenStore]
- * for the interface contract + threat-model note.
+ * [EncryptedSharedPreferences]-backed implementation of [AuthTokenStore].
+ * See [AuthTokenStore] for the interface contract + threat-model note.
+ *
+ * SharedPreferences I/O is blocking, so every suspend method hops onto
+ * [Dispatchers.IO]. A [MutableStateFlow] mirrors the "has a token" bit so
+ * UI consumers (SplashViewModel) can observe presence reactively without
+ * reading the file on each tick.
  */
-internal class DataStoreAuthTokenStore(
-    private val context: Context,
+internal class EncryptedSharedPreferencesAuthTokenStore(
+    context: Context,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AuthTokenStore {
 
-    override fun hasRefreshToken(): Flow<Boolean> =
-        context.authDataStore.data.map { prefs ->
-            !prefs[REFRESH_TOKEN_KEY].isNullOrBlank()
-        }
-
-    override suspend fun readRefreshToken(): String? =
-        context.authDataStore.data.first()[REFRESH_TOKEN_KEY]?.takeIf { it.isNotBlank() }
-
-    override suspend fun writeRefreshToken(token: String) {
-        context.authDataStore.edit { prefs ->
-            prefs[REFRESH_TOKEN_KEY] = token
-        }
+    private val preferences: SharedPreferences = run {
+        val masterKey = MasterKey.Builder(context.applicationContext, MasterKey.DEFAULT_MASTER_KEY_ALIAS)
+            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+            .build()
+        EncryptedSharedPreferences.create(
+            context.applicationContext,
+            PREFS_FILE,
+            masterKey,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+        )
     }
 
-    override suspend fun clearRefreshToken() {
-        context.authDataStore.edit { prefs ->
-            prefs.remove(REFRESH_TOKEN_KEY)
-        }
+    private val hasToken = MutableStateFlow(readRefreshTokenBlocking() != null)
+
+    override fun hasRefreshToken(): Flow<Boolean> = hasToken.asStateFlow()
+
+    override suspend fun readRefreshToken(): String? = withContext(ioDispatcher) {
+        readRefreshTokenBlocking()
     }
+
+    override suspend fun writeRefreshToken(token: String) = withContext(ioDispatcher) {
+        preferences.edit().putString(REFRESH_TOKEN_KEY, token).apply()
+        hasToken.value = token.isNotBlank()
+    }
+
+    override suspend fun clearRefreshToken() = withContext(ioDispatcher) {
+        preferences.edit().remove(REFRESH_TOKEN_KEY).apply()
+        hasToken.value = false
+    }
+
+    private fun readRefreshTokenBlocking(): String? =
+        preferences.getString(REFRESH_TOKEN_KEY, null)?.takeIf { it.isNotBlank() }
 
     companion object {
+        /** File name under `/data/data/<pkg>/shared_prefs/`. */
+        const val PREFS_FILE = "spendly_auth_secure"
+
         /** Key the sign-in flow writes into; splash + Authenticator read it. */
-        val REFRESH_TOKEN_KEY = stringPreferencesKey("refresh_token")
+        const val REFRESH_TOKEN_KEY = "refresh_token"
     }
 }

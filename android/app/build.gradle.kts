@@ -292,8 +292,9 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
 
-    // DataStore
-    implementation(libs.androidx.datastore.preferences)
+    // Jetpack Security — EncryptedSharedPreferences backs the refresh-token-at-rest
+    // store (CWE-522 defence — Android Keystore-backed AES-GCM).
+    implementation(libs.androidx.security.crypto)
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)

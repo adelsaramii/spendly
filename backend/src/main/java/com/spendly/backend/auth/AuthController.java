@@ -7,6 +7,7 @@ import com.spendly.backend.auth.dto.LogoutRequest;
 import com.spendly.backend.auth.dto.RefreshRequest;
 import com.spendly.backend.auth.dto.RefreshResponse;
 import com.spendly.backend.auth.dto.RegisterRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,15 +26,37 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>Error-shape contract: on any failure these endpoints return a body of
  * {@code {error: string, message: string, timestamp: string}} — handled
  * by {@link com.spendly.backend.common.GlobalExceptionHandler}.
+ *
+ * <p>Rate limiting (CWE-307): each endpoint checks {@link AuthRateLimiter}
+ * with a sensible per-IP (and per-email where relevant) quota before doing
+ * any work. On exhaustion the handler throws {@link RateLimitExceededException}
+ * which GlobalExceptionHandler translates to {@code 429 + Retry-After}.
  */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
-    private final AuthService service;
+    private static final long WINDOW_SECONDS = 60L;
 
-    public AuthController(AuthService service) {
+    // Per-email: login. Attacker who rotates IPs still can't brute one account.
+    private static final int LOGIN_PER_EMAIL_LIMIT = 10;
+    // Per-IP: login. Attacker brute-forcing many accounts from one IP is also capped.
+    private static final int LOGIN_PER_IP_LIMIT = 30;
+    // Per-email: forgot-password. Email provider isn't amplified.
+    private static final int FORGOT_PASSWORD_PER_EMAIL_LIMIT = 5;
+    private static final int FORGOT_PASSWORD_PER_IP_LIMIT = 10;
+    // Per-IP: refresh. Legitimate clients only refresh ~every 15 min; 30/min leaves
+    // headroom for N tabs/devices behind a shared NAT while still bounding guessing.
+    private static final int REFRESH_PER_IP_LIMIT = 30;
+    // Per-IP: register. Signup-abuse cap.
+    private static final int REGISTER_PER_IP_LIMIT = 10;
+
+    private final AuthService service;
+    private final AuthRateLimiter rateLimiter;
+
+    public AuthController(AuthService service, AuthRateLimiter rateLimiter) {
         this.service = service;
+        this.rateLimiter = rateLimiter;
     }
 
     /**
@@ -44,7 +67,9 @@ public class AuthController {
      * seed defaults in the same transaction (satisfies {@code ac_2dfebab5}).
      */
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest req) {
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest req,
+                                                 HttpServletRequest httpRequest) {
+        enforce("register:ip:" + remoteAddr(httpRequest), REGISTER_PER_IP_LIMIT);
         AuthResponse body = service.register(req);
         return ResponseEntity.status(HttpStatus.CREATED).body(body);
     }
@@ -55,7 +80,10 @@ public class AuthController {
      * also run on the unknown-email path so wall-clock timing is roughly constant.
      */
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest req) {
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest req,
+                                              HttpServletRequest httpRequest) {
+        enforce("login:ip:" + remoteAddr(httpRequest), LOGIN_PER_IP_LIMIT);
+        enforce("login:email:" + req.email().toLowerCase(), LOGIN_PER_EMAIL_LIMIT);
         return ResponseEntity.ok(service.login(req));
     }
 
@@ -67,7 +95,9 @@ public class AuthController {
      * stolen-and-replayed refresh token is single-use.
      */
     @PostMapping("/refresh")
-    public ResponseEntity<RefreshResponse> refresh(@Valid @RequestBody RefreshRequest req) {
+    public ResponseEntity<RefreshResponse> refresh(@Valid @RequestBody RefreshRequest req,
+                                                   HttpServletRequest httpRequest) {
+        enforce("refresh:ip:" + remoteAddr(httpRequest), REFRESH_PER_IP_LIMIT);
         return ResponseEntity.ok(service.refresh(req));
     }
 
@@ -89,8 +119,24 @@ public class AuthController {
      * provider. The HTTP contract is already final — clients can ship against it now.
      */
     @PostMapping("/forgot-password")
-    public ResponseEntity<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest req) {
+    public ResponseEntity<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest req,
+                                               HttpServletRequest httpRequest) {
+        enforce("forgot:ip:" + remoteAddr(httpRequest), FORGOT_PASSWORD_PER_IP_LIMIT);
+        enforce("forgot:email:" + req.email().toLowerCase(), FORGOT_PASSWORD_PER_EMAIL_LIMIT);
         service.forgotPassword(req);
         return ResponseEntity.accepted().build();
+    }
+
+    private void enforce(String key, int limit) {
+        if (!rateLimiter.tryAcquire(key, limit, WINDOW_SECONDS)) {
+            throw new RateLimitExceededException(rateLimiter.retryAfterSeconds(key, WINDOW_SECONDS));
+        }
+    }
+
+    private static String remoteAddr(HttpServletRequest request) {
+        // Prefer X-Forwarded-For when behind a trusted proxy. getRemoteAddr() otherwise.
+        // No trust boundary configured yet, so we read the raw remote addr.
+        String addr = request.getRemoteAddr();
+        return addr != null ? addr : "unknown";
     }
 }

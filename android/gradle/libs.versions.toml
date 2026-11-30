@@ -111,6 +111,9 @@ androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espres
 # OkHttp MockWebServer — unit tests for TokenAuthenticator (401 -> refresh -> retry).
 okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockwebserver" }
 
+# Jetpack Security — EncryptedSharedPreferences backs the at-rest refresh token.
+androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

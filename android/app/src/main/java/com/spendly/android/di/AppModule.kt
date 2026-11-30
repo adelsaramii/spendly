@@ -3,7 +3,7 @@ package com.spendly.android.di
 import android.content.Context
 import com.spendly.android.data.auth.AuthRepository
 import com.spendly.android.data.auth.AuthTokenStore
-import com.spendly.android.data.auth.DataStoreAuthTokenStore
+import com.spendly.android.data.auth.EncryptedSharedPreferencesAuthTokenStore
 import com.spendly.android.network.NetworkAuthRepository
 import dagger.Binds
 import dagger.Module
@@ -21,7 +21,7 @@ object AppModule {
     @Singleton
     fun provideAuthTokenStore(
         @ApplicationContext context: Context,
-    ): AuthTokenStore = DataStoreAuthTokenStore(context)
+    ): AuthTokenStore = EncryptedSharedPreferencesAuthTokenStore(context)
 }
 
 /**

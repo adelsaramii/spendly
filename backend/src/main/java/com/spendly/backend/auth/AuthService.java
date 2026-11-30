@@ -170,12 +170,11 @@ public class AuthService {
      * presence or absence of accounts.
      */
     public void forgotPassword(ForgotPasswordRequest req) {
-        String email = normalizeEmail(req.email());
-        boolean exists = userRepository.existsByEmail(email);
-        // Do NOT log the plaintext email at INFO — logs are often less protected than the DB.
-        // Log only an opaque "known" / "unknown" classification plus a hash-prefix for ops.
-        log.info("forgot-password requested for emailExists={} (email-prefix={}...)",
-                exists, email.substring(0, Math.min(3, email.length())));
+        // Deliberately do NOT log emailExists or any portion of the email. Both would
+        // recreate the user-enumeration channel the 202-always HTTP contract exists to
+        // close (CWE-532): anyone with log-read access could watch the stream and
+        // discriminate real accounts from scraped guesses.
+        log.info("forgot-password received");
     }
 
     private AuthResponse mintAuthResponseFor(UserEntity user) {

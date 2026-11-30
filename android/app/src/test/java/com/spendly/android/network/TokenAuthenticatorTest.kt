@@ -1,8 +1,8 @@
 package com.spendly.android.network
 
+import app.cash.turbine.test
 import com.spendly.android.data.auth.AuthTokenStore
 import com.spendly.android.network.auth.AuthApi
-import com.spendly.android.network.generated.model.RefreshResponse
 import java.util.concurrent.TimeUnit
 import javax.inject.Provider
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,7 +18,6 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
@@ -127,22 +126,24 @@ class TokenAuthenticatorTest {
         server.enqueue(MockResponse().setResponseCode(401))
         server.enqueue(MockResponse().setResponseCode(401)) // refresh fails too
 
-        val request = Request.Builder()
-            .url(server.url("/api/v1/categories"))
-            .build()
-        val response = authenticatedClient.newCall(request).execute()
+        sessionEvents.invalidations.test {
+            val request = Request.Builder()
+                .url(server.url("/api/v1/categories"))
+                .build()
+            val response = authenticatedClient.newCall(request).execute()
 
-        // The caller observes the original 401 — no retry succeeded.
-        assertEquals(401, response.code)
-        // The session was cleared.
-        assertNull(accessTokenHolder.value)
-        assertNull(tokenStore.readRefreshToken())
-        // The session-invalidated event fired once.
-        assertNotNull(
-            "TokenAuthenticator must emit a session-invalidated event on refresh-401",
-            sessionEvents.invalidations,
-        )
-        response.close()
+            // The caller observes the original 401 — no retry succeeded.
+            assertEquals(401, response.code)
+            // The session was cleared.
+            assertNull(accessTokenHolder.value)
+            assertNull(tokenStore.readRefreshToken())
+            // The session-invalidated event fired exactly once — this is the
+            // signal `AuthGuard` (ac_e1918733) and `NetworkAuthRepository`
+            // observe to flip the guard to Unauthenticated.
+            awaitItem()
+            cancelAndIgnoreRemainingEvents()
+            response.close()
+        }
     }
 
     @Test
@@ -181,7 +182,3 @@ class TokenAuthenticatorTest {
         }
     }
 }
-
-// Convenience unused import eater — kept so linters flagging unused Response import stay quiet.
-@Suppress("unused")
-private val KEEP_REFRESH_RESPONSE: Class<RefreshResponse> = RefreshResponse::class.java

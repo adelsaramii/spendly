@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { readAuthToken } from '../auth/storage';
+import { REFRESH_TOKEN_STORAGE_KEY } from '../auth/AuthContext';
 import styles from './SplashScreen.module.css';
+
+// Splash hydrates on refresh-token presence only. Access tokens are never
+// persisted to localStorage (CWE-79 defence); AuthProvider exchanges the
+// refresh token for a fresh pair at mount time. Presence here is a routing
+// hint — "route into the authenticated area, let AuthProvider do the work".
+function hasStoredRefreshToken(): boolean {
+  try {
+    return window.localStorage.getItem(REFRESH_TOKEN_STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
 
 type SplashState = 'default' | 'loading' | 'error';
 
@@ -32,8 +44,7 @@ export function SplashScreen(): JSX.Element {
 
     // Probe auth. localStorage is synchronous, but we keep a minimum
     // 400ms display so the splash doesn't flash. Reduced-motion skips the wait.
-    const token = readAuthToken();
-    const destination = token ? '/dashboard' : '/signin';
+    const destination = hasStoredRefreshToken() ? '/dashboard' : '/signin';
     const elapsed = Date.now() - started;
     const wait = reducedMotion ? 0 : Math.max(0, SPINNER_DELAY_MS - elapsed);
 

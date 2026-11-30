@@ -34,7 +34,7 @@ import {
   installAuthBridge,
   type AuthStateSnapshot,
 } from '../api/httpClient';
-import { clearAuthCaches, writeAuthToken, clearAuthToken } from './storage';
+import { clearAuthCaches, clearAuthToken } from './storage';
 import {
   AuthContext,
   REFRESH_TOKEN_STORAGE_KEY,
@@ -94,10 +94,6 @@ export function AuthProvider({ children }: AuthProviderProps): JSX.Element {
       tokens: { access_token: string; refresh_token: string }
     ) => {
       writeRefreshToken(tokens.refresh_token);
-      // Keep the legacy `spendly:auth` key populated so the existing
-      // SplashScreen / offline test fixtures that probe it continue to work
-      // (CWE-525 cache-eviction still fires via clearAuthToken on logout).
-      writeAuthToken(tokens.access_token);
       setState((prev) => ({
         user: nextUser ?? prev.user,
         accessToken: tokens.access_token,

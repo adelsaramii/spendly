@@ -5,7 +5,11 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.Set;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -23,6 +27,8 @@ public class JwtService {
     public static final long REFRESH_TOKEN_TTL_SECONDS = 30L * 24L * 60L * 60L;
 
     private static final String REFRESH_TYP = "refresh";
+    private static final String PLACEHOLDER_PREFIX = "dev-only-";
+    private static final Set<String> NON_PROD_PROFILES = Set.of("dev", "test");
 
     private final SecretKey accessKey;
     private final SecretKey refreshKey;
@@ -30,10 +36,33 @@ public class JwtService {
 
     public JwtService(@Value("${spendly.jwt.secret}") String secret,
                       @Value("${spendly.jwt.refresh-secret}") String refreshSecret,
-                      @Value("${spendly.jwt.issuer}") String issuer) {
+                      @Value("${spendly.jwt.issuer}") String issuer,
+                      Environment environment) {
+        assertSecretNotPlaceholder("spendly.jwt.secret", secret, environment);
+        assertSecretNotPlaceholder("spendly.jwt.refresh-secret", refreshSecret, environment);
         this.accessKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.refreshKey = Keys.hmacShaKeyFor(refreshSecret.getBytes(StandardCharsets.UTF_8));
         this.issuer = issuer;
+    }
+
+    /**
+     * Fail fast on startup if a {@code dev-only-...} placeholder secret is loaded in any
+     * profile other than {@code dev} or {@code test}. Guards against the CWE-1188 scenario
+     * where {@code SPENDLY_JWT_SECRET} is unset in production and the application.yml
+     * default silently signs tokens with a secret anyone with git access knows.
+     */
+    private static void assertSecretNotPlaceholder(String propertyName, String value, Environment environment) {
+        if (value == null || !value.startsWith(PLACEHOLDER_PREFIX)) {
+            return;
+        }
+        boolean nonProdProfile = Arrays.stream(environment.getActiveProfiles())
+                .anyMatch(NON_PROD_PROFILES::contains);
+        if (!nonProdProfile) {
+            throw new IllegalStateException(
+                    "Refusing to start: " + propertyName + " is set to a dev-only placeholder value. "
+                            + "Set the environment variable to a 32+ byte secret, or run with spring.profiles.active=dev."
+            );
+        }
     }
 
     /**

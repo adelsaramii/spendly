@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!-- Exclude the auth DataStore from auto-backup (contains the refresh token). -->
-    <exclude domain="file" path="datastore/spendly_auth.preferences_pb" />
+    <!--
+        Exclude the EncryptedSharedPreferences auth file (contains the refresh
+        token, AES-GCM encrypted under a Keystore-rooted master key). Even
+        though the blob is encrypted at rest, we exclude it from backup
+        because the encryption key is Keystore-local and will not be present
+        on a restore target, so a backed-up blob is both useless and
+        a potential ciphertext-leak channel if the device is cloned.
+    -->
+    <exclude domain="sharedpref" path="spendly_auth_secure.xml" />
 </full-backup-content>
