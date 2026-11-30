@@ -1,0 +1,48 @@
+{
+  "task": "asf-story_7guado3o",
+  "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
+  "generated_at": "2026-11-30T21:40:09Z",
+  "manifest_sha256": "e6d2b7ae1902e0e3cbe4ec0f81e0f852093425f22065228ab16f12025c04b17b",
+  "files": [
+    {
+      "name": "SC-028-step04-create-an-account-immediate.png",
+      "sha256": "8e168128f6d4467208f65dbf4692c25e8afa51e28f7be77250b902438c6ace3b",
+      "bytes": 93677,
+      "captured_at": "2026-11-30T21:40:04Z",
+      "scenario": "SC-028",
+      "step": 4
+    },
+    {
+      "name": "SC-028-step05-create-your-spendly-account.png",
+      "sha256": "8e168128f6d4467208f65dbf4692c25e8afa51e28f7be77250b902438c6ace3b",
+      "bytes": 93677,
+      "captured_at": "2026-11-30T21:40:06Z",
+      "scenario": "SC-028",
+      "step": 5
+    },
+    {
+      "name": "SC-028-step07-create-account.png",
+      "sha256": "8e168128f6d4467208f65dbf4692c25e8afa51e28f7be77250b902438c6ace3b",
+      "bytes": 93677,
+      "captured_at": "2026-11-30T21:40:09Z",
+      "scenario": "SC-028",
+      "step": 7
+    },
+    {
+      "name": "SETUP-crash-email-tap-adb-input.png",
+      "sha256": "0d6865925a548d685a0c4c0f88e108408a9f9ebc849529d4a566d4531c433683",
+      "bytes": 1396999,
+      "captured_at": "2026-11-30T21:38:17Z",
+      "scenario": null,
+      "step": null
+    },
+    {
+      "name": "SETUP-crash-email-tap-driver.png",
+      "sha256": "8fa41b7db47de7fef8426862fb3a300fe0701ba492c56bcfc2684e35eb95e776",
+      "bytes": 1396588,
+      "captured_at": "2026-11-30T21:37:47Z",
+      "scenario": null,
+      "step": null
+    }
+  ]
+}
