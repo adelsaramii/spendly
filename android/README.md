@@ -71,7 +71,7 @@ Common values:
 | Target                       | `spendly.backend.baseUrl`                          |
 | ---------------------------- | -------------------------------------------------- |
 | Backend on host (emulator)   | `http://10.0.2.2:8080/`                            |
-| Backend on host (USB device) | `http://<your-lan-ip>:8080/`                       |
+| Backend on host (USB device) | `http://localhost:8080/` after `adb reverse tcp:8080 tcp:8080` |
 | Staging                      | `https://api.staging.spendly.example.com/`         |
 | Production                   | `https://api.spendly.example.com/`                 |
 
@@ -79,6 +79,29 @@ Rebuild after changing: `./gradlew :app:assembleDebug`.
 
 If the key is absent, the build defaults to `http://10.0.2.2:8080/` so the
 Android emulator can reach a locally-running Spring backend without any config.
+
+### Cleartext HTTP (debug builds only)
+
+Android blocks cleartext HTTP by default. The **debug** build ships a network
+security config (`app/src/debug/res/xml/network_security_config.xml`, wired in
+by `app/src/debug/AndroidManifest.xml`) that permits cleartext to these local
+development hosts only:
+
+| Host        | Used for                                             |
+| ----------- | ---------------------------------------------------- |
+| `10.0.2.2`  | Android emulator alias for the host machine          |
+| `10.0.3.2`  | Genymotion alias for the host machine                |
+| `localhost` | Physical device with `adb reverse tcp:8080 tcp:8080` |
+| `127.0.0.1` | Same as `localhost`                                  |
+
+Any other `http://` URL is still blocked in debug, including a LAN IP. For a
+USB device, prefer `adb reverse tcp:8080 tcp:8080` with
+`spendly.backend.baseUrl=http://localhost:8080/`, or serve the backend over
+HTTPS. Do not widen the allow-list to a whole subnet.
+
+**Release** builds have no network security config and no
+`usesCleartextTraffic`, so they are HTTPS-only: a release build pointed at an
+`http://` base URL fails every request by design.
 
 ## Quality gates
 
