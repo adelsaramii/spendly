@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:09:52Z",
-  "manifest_sha256": "d077dc5d3b92f2b36b1d3bf32397fc9bc0dd4ce6ab14d518b08c3f72957c295f",
+  "generated_at": "2026-11-30T23:13:07Z",
+  "manifest_sha256": "93d1b63308c1d16a02e103af7b7262640c14f937cbe507096ce5c8968e9e5512",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -387,6 +387,134 @@
       "captured_at": "2026-11-30T23:09:28Z",
       "scenario": "SC-022",
       "step": 20
+    },
+    {
+      "name": "SC-026-r4-flow-attempt2.mp4",
+      "sha256": "0f5bc83e9f1cd05683bc6afec915ea362e049ab7f0b7eec9c49612ffdeaff68c",
+      "bytes": 1735065,
+      "captured_at": "2026-11-30T23:12:38Z",
+      "scenario": "SC-026",
+      "step": null
+    },
+    {
+      "name": "SC-026-r4-flow.mp4",
+      "sha256": "7ea1926a8cd2f88316583462a5048fdb0ab323565ab65540f710fbd6c93187dc",
+      "bytes": 1757436,
+      "captured_at": "2026-11-30T23:10:57Z",
+      "scenario": "SC-026",
+      "step": null
+    },
+    {
+      "name": "SC-026-r4-moment-01-loading-attempt2.mp4",
+      "sha256": "95bc8693828b94f260476947d805dc26bd7c43b47b6c2438fe81e62b8e7e6181",
+      "bytes": 397146,
+      "captured_at": "2026-11-30T23:12:29Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-moment-01-loading.mp4",
+      "sha256": "66f7bc8c33349278572116e2fbdaca834e40bffc4109e4ed54cc33f2ab6b7e8e",
+      "bytes": 379287,
+      "captured_at": "2026-11-30T23:10:49Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step12-create-account-immediate-attempt2.png",
+      "sha256": "06b091d5fa0331324887485dbc85297303eeb355a3d0fd002421633d71316228",
+      "bytes": 102682,
+      "captured_at": "2026-11-30T23:12:25Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step12-create-account-immediate.png",
+      "sha256": "6c256cb27bc24466ea37d3dec2baea52bc9847df5a9b511f15b74ce4b41530a6",
+      "bytes": 89472,
+      "captured_at": "2026-11-30T23:10:45Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step12-create-account-pending-attempt2.png",
+      "sha256": "36b44f1ce7497bc882e96ff911bdaf115480cb31cf57801208d410b5260903ee",
+      "bytes": 148533,
+      "captured_at": "2026-11-30T23:12:30Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step12-create-account-pending.png",
+      "sha256": "ad68ecab721c2a21bdbd8110ed2cd46276161e497ac9c0bd55042dad1b3756b7",
+      "bytes": 149092,
+      "captured_at": "2026-11-30T23:10:50Z",
+      "scenario": "SC-026",
+      "step": null
+    },
+    {
+      "name": "SC-026-r4-step12-loading-frame-attempt2.png",
+      "sha256": "a14445f22b152ede826c24ce5d4ef72eb6677e8fd46afab862ee630c7e848276",
+      "bytes": 87388,
+      "captured_at": "2026-11-30T23:13:06Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step12-loading-frame.png",
+      "sha256": "214ac14b7055965571637ecdd76f80a2e22ca68a0dc61500cf765c36250ec505",
+      "bytes": 85388,
+      "captured_at": "2026-11-30T23:11:12Z",
+      "scenario": "SC-026",
+      "step": 12
+    },
+    {
+      "name": "SC-026-r4-step13-creating-your-account-pending-attempt2.png",
+      "sha256": "36b44f1ce7497bc882e96ff911bdaf115480cb31cf57801208d410b5260903ee",
+      "bytes": 148533,
+      "captured_at": "2026-11-30T23:12:31Z",
+      "scenario": "SC-026",
+      "step": 13
+    },
+    {
+      "name": "SC-026-r4-step13-creating-your-account-pending.png",
+      "sha256": "ad68ecab721c2a21bdbd8110ed2cd46276161e497ac9c0bd55042dad1b3756b7",
+      "bytes": 149092,
+      "captured_at": "2026-11-30T23:10:50Z",
+      "scenario": "SC-026",
+      "step": null
+    },
+    {
+      "name": "SC-026-r4-step15-add-expense-attempt2.png",
+      "sha256": "36b44f1ce7497bc882e96ff911bdaf115480cb31cf57801208d410b5260903ee",
+      "bytes": 148533,
+      "captured_at": "2026-11-30T23:12:34Z",
+      "scenario": "SC-026",
+      "step": 15
+    },
+    {
+      "name": "SC-026-r4-step15-add-expense.png",
+      "sha256": "ad68ecab721c2a21bdbd8110ed2cd46276161e497ac9c0bd55042dad1b3756b7",
+      "bytes": 149092,
+      "captured_at": "2026-11-30T23:10:53Z",
+      "scenario": "SC-026",
+      "step": null
+    },
+    {
+      "name": "SC-026-r4-step16-sign-in-to-spendly-attempt2.png",
+      "sha256": "36b44f1ce7497bc882e96ff911bdaf115480cb31cf57801208d410b5260903ee",
+      "bytes": 148533,
+      "captured_at": "2026-11-30T23:12:36Z",
+      "scenario": "SC-026",
+      "step": 16
+    },
+    {
+      "name": "SC-026-r4-step16-sign-in-to-spendly.png",
+      "sha256": "ad68ecab721c2a21bdbd8110ed2cd46276161e497ac9c0bd55042dad1b3756b7",
+      "bytes": 149092,
+      "captured_at": "2026-11-30T23:10:56Z",
+      "scenario": "SC-026",
+      "step": null
     },
     {
       "name": "SC-028-r4-step04-create-an-account-immediate.png",
