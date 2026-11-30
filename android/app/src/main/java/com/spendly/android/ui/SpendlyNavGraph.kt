@@ -10,6 +10,7 @@ import com.spendly.android.ui.categories.CategoriesScreen
 import com.spendly.android.ui.expenses.add.AddExpenseScreen
 import com.spendly.android.ui.expenses.edit.EditExpenseScreen
 import com.spendly.android.ui.forgotpw.ForgotPasswordScreen
+import com.spendly.android.ui.navigation.AuthGuard
 import com.spendly.android.ui.register.RegisterScreen
 import com.spendly.android.ui.settings.SettingsScreen
 import com.spendly.android.ui.settings.currency.CurrencyPickerScreen
@@ -90,6 +91,20 @@ object SpendlyRoutes {
 fun SpendlyNavGraph() {
     val navController = rememberNavController()
 
+    /**
+     * Shared bounce used by every protected destination when [AuthGuard]
+     * sees [com.spendly.android.data.auth.AuthState.Unauthenticated]
+     * (ac_e1918733). Wipes the back stack so a system Back press from
+     * Sign-in cannot re-enter an authenticated route — same semantics as
+     * the explicit logout path below.
+     */
+    val onUnauthenticatedRedirect: () -> Unit = {
+        navController.navigate(SpendlyRoutes.SIGN_IN) {
+            popUpTo(0) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = SpendlyRoutes.SPLASH,
@@ -165,7 +180,8 @@ fun SpendlyNavGraph() {
             )
         }
         composable(SpendlyRoutes.APP_SHELL) { shellEntry ->
-            AppShellScreen(
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
+                AppShellScreen(
                 onNavigateToAddExpense = {
                     navController.navigate(SpendlyRoutes.ADD_EXPENSE) {
                         launchSingleTop = true
@@ -212,13 +228,16 @@ fun SpendlyNavGraph() {
                         SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY,
                     ] = false
                 },
-            )
+                )
+            }
         }
         composable(SpendlyRoutes.ADD_EXPENSE) {
-            AddExpenseScreen(
-                onDismiss = { navController.popBackStack() },
-                onSaved = { navController.popBackStack() },
-            )
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
+                AddExpenseScreen(
+                    onDismiss = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() },
+                )
+            }
         }
         composable(
             route = SpendlyRoutes.EDIT_EXPENSE,
@@ -228,11 +247,13 @@ fun SpendlyNavGraph() {
                 },
             ),
         ) {
-            EditExpenseScreen(
-                onDismiss = { navController.popBackStack() },
-                onSaved = { navController.popBackStack() },
-                onDeleted = { navController.popBackStack() },
-            )
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
+                EditExpenseScreen(
+                    onDismiss = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() },
+                    onDeleted = { navController.popBackStack() },
+                )
+            }
         }
         composable(SpendlyRoutes.SETTINGS) { entry ->
             // About destination still ships in a follow-up ticket. The
@@ -241,6 +262,7 @@ fun SpendlyNavGraph() {
             // (story_xeb1e5fg) is live: NavigateToSignIn clears the
             // entire back stack and lands on the Sign-in route so the
             // user can't press Back to re-enter the authenticated shell.
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
             SettingsScreen(
                 onNavigateToCurrencyPicker = {
                     navController.navigate(SpendlyRoutes.CURRENCY_PICKER) {
@@ -276,24 +298,29 @@ fun SpendlyNavGraph() {
                     ] = false
                 },
             )
+            }
         }
         composable(SpendlyRoutes.CURRENCY_PICKER) {
-            CurrencyPickerScreen(
-                onNavigateBack = {
-                    // Post the result flag on the *previous* entry
-                    // (Settings) so its LaunchedEffect picks it up and
-                    // shows the "Currency updated." toast, then pop.
-                    navController.previousBackStackEntry
-                        ?.savedStateHandle
-                        ?.set(SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY, true)
-                    navController.popBackStack()
-                },
-            )
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
+                CurrencyPickerScreen(
+                    onNavigateBack = {
+                        // Post the result flag on the *previous* entry
+                        // (Settings) so its LaunchedEffect picks it up and
+                        // shows the "Currency updated." toast, then pop.
+                        navController.previousBackStackEntry
+                            ?.savedStateHandle
+                            ?.set(SpendlyRoutes.CURRENCY_UPDATED_RESULT_KEY, true)
+                        navController.popBackStack()
+                    },
+                )
+            }
         }
         composable(SpendlyRoutes.CATEGORIES) {
-            CategoriesScreen(
-                onNavigateBack = { navController.popBackStack() },
-            )
+            AuthGuard(onUnauthenticated = onUnauthenticatedRedirect) {
+                CategoriesScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                )
+            }
         }
     }
 }

@@ -1,0 +1,157 @@
+
+> Task :app:openApiGenerate
+invokerPackage with kotlin generator is ignored. Use packageName.
+################################################################################
+# Thanks for using OpenAPI Generator.                                          #
+# Please consider donation to help us maintain this project 🙏                 #
+# https://opencollective.com/openapi_generator/donate                          #
+#                                                                              #
+# This generator's contributed by Jim Schubert (https://github.com/jimschubert)#
+# Please support his work directly via https://patreon.com/jimschubert 🙏      #
+################################################################################
+Successfully generated code to C:\Users\PcVIP\spendly\android\app\build\generated\openapi
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugStartupProfile
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:writeDebugAppMetadata
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeLibDexDebug
+> Task :app:processDebugManifestForPackage
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:mergeDebugResources
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+
+> Task :app:kspDebugKotlin
+e: [ksp] InjectProcessingStep was unable to process 'TokenAuthenticator(javax.inject.Provider<error.NonExistentClass>,com.spendly.android.data.auth.AuthTokenStore,com.spendly.android.network.AccessTokenHolder,com.spendly.android.network.SessionEvents)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (CLASS): com.spendly.android.network.TokenAuthenticator
+    => element (CONSTRUCTOR): TokenAuthenticator(javax.inject.Provider<error.NonExistentClass>,com.spendly.android.data.auth.AuthTokenStore,com.spendly.android.network.AccessTokenHolder,com.spendly.android.network.SessionEvents)
+    => type (EXECUTABLE constructor): (javax.inject.Provider<error.NonExistentClass>,com.spendly.android.data.auth.AuthTokenStore,com.spendly.android.network.AccessTokenHolder,com.spendly.android.network.SessionEvents)void
+    => type (DECLARED parameter type): javax.inject.Provider<error.NonExistentClass>
+    => type (ERROR type argument): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] ModuleProcessingStep was unable to process 'com.spendly.android.network.NetworkModule' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideJson()' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideLoggingInterceptor()' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideRefreshOkHttpClient(okhttp3.logging.HttpLoggingInterceptor)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideAuthenticatedOkHttpClient(okhttp3.logging.HttpLoggingInterceptor,com.spendly.android.network.AuthHeaderInterceptor,com.spendly.android.network.TokenAuthenticator)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideTokenAuthenticator(javax.inject.Provider<error.NonExistentClass>,com.spendly.android.data.auth.AuthTokenStore,com.spendly.android.network.AccessTokenHolder,com.spendly.android.network.SessionEvents)' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: [ksp] BindingMethodProcessingStep was unable to process 'provideApplicationScope()' because 'error.NonExistentClass' could not be resolved.
+
+Dependency trace:
+    => element (OBJECT): com.spendly.android.network.NetworkModule
+    => element (METHOD): provideRefreshAuthApi(okhttp3.OkHttpClient,kotlinx.serialization.json.Json)
+    => type (ERROR return type): error.NonExistentClass
+
+If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+e: Error occurred in KSP, check log for detail
+e: file:///C:/Users/PcVIP/spendly/android/app/src/main/java/com/spendly/android/di/AppModule.kt:48:1 Unclosed comment
+e: file:///C:/Users/PcVIP/spendly/android/app/src/main/java/com/spendly/android/network/NetworkAuthRepository.kt:243:1 Unclosed comment
+e: file:///C:/Users/PcVIP/spendly/android/app/src/main/java/com/spendly/android/network/auth/AuthApi.kt:47:1 Unclosed comment
+
+> Task :app:kspDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:kspDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 14s
+31 actionable tasks: 31 executed

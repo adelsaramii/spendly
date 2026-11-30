@@ -5,6 +5,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
@@ -43,6 +44,11 @@ class InMemoryAuthRepository @Inject constructor(
         MutableStateFlow<SessionState>(SessionState.Authenticated)
 
     override val sessionState: Flow<SessionState> = _sessionState.asStateFlow()
+
+    private val _authState =
+        MutableStateFlow<AuthState>(AuthState.Authenticated(DEMO_USER))
+
+    override val authState: StateFlow<AuthState> = _authState.asStateFlow()
 
     override suspend fun register(
         email: String,
@@ -110,6 +116,7 @@ class InMemoryAuthRepository @Inject constructor(
         return try {
             authTokenStore.clearRefreshToken()
             _sessionState.value = SessionState.SignedOut
+            _authState.value = AuthState.Unauthenticated
             LogoutResult.Success
         } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
             // DataStore wraps IO errors in its own IOException subclass; a
@@ -129,5 +136,10 @@ class InMemoryAuthRepository @Inject constructor(
         internal const val LOGIN_VALID_FIXTURE_EMAIL: String = "valid@spendly.test"
         internal const val LOGIN_VALID_FIXTURE_PASSWORD: String = "password123"
         internal const val LOGIN_NETWORK_FIXTURE: String = "network@fail.test"
+
+        private val DEMO_USER: AuthUser = AuthUser(
+            id = "00000000-0000-0000-0000-000000000001",
+            email = "demo@spendly.app",
+        )
     }
 }

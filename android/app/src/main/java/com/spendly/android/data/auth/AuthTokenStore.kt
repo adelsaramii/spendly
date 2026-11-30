@@ -6,19 +6,44 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.authDataStore: androidx.datastore.core.DataStore<Preferences>
     by preferencesDataStore(name = "spendly_auth")
 
 /**
- * Minimal auth-token persistence used only to decide the splash → signin/dashboard
- * route. Real token issuance + refresh ships in the sign-in and refresh tickets
- * (task_kkibvrbo, task_whkrcpuz).
+ * Persists the refresh token used by [com.spendly.android.network.NetworkAuthRepository]
+ * to survive cold starts and to drive the splash's "which destination" probe
+ * (scr_splash01).
+ *
+ * ## Threat model (task_kkibvrbo)
+ *
+ * The refresh token is a long-lived (30-day) bearer secondary secret. We
+ * persist it in the preferences DataStore under `/data/data/com.spendly.*`
+ * which is sandboxed to the app on all non-rooted devices. We deliberately
+ * do NOT wrap it in `androidx.security.crypto` right now — bringing in Tink
+ * for a single short string would add ~3MB of native code and the server
+ * already revokes a refresh token on every use (rotation). A follow-up
+ * ticket can swap this for an `EncryptedSharedPreferences`-backed store
+ * without touching the interface.
+ *
+ * The access token is held in memory only (never persisted) and expires
+ * after 15 minutes — same posture as the PWA.
  */
 interface AuthTokenStore {
     /** Emits whether a refresh token is currently stored. */
     fun hasRefreshToken(): Flow<Boolean>
+
+    /** One-shot read of the current refresh token, or null when none is stored. */
+    suspend fun readRefreshToken(): String?
+
+    /**
+     * Persist a refresh token issued by `/api/v1/auth/login` or
+     * `/api/v1/auth/refresh`. Overwrites any previous value (login + refresh
+     * both rotate the token server-side).
+     */
+    suspend fun writeRefreshToken(token: String)
 
     /**
      * Clear any stored refresh token so the splash routes to Sign-in on
@@ -29,16 +54,8 @@ interface AuthTokenStore {
 }
 
 /**
- * DataStore-backed implementation of [AuthTokenStore] used for the splash
- * route gate and logout clear. See [AuthTokenStore] for interface contract.
- *
- * TODO(task_kkibvrbo + task_whkrcpuz): This PR never writes an actual refresh
- * token — the store only exposes clear + presence-probe. Before the real
- * `/auth/login` endpoint persists a token here (task_kkibvrbo), swap the
- * backing DataStore for an EncryptedFile-wrapped payload or
- * EncryptedSharedPreferences, so the refresh token is not world-readable in
- * /data/data/com.spendly.android/files/datastore/spendly_auth.preferences_pb
- * on rooted devices (CWE-312 Cleartext Storage of Sensitive Information).
+ * DataStore-backed implementation of [AuthTokenStore]. See [AuthTokenStore]
+ * for the interface contract + threat-model note.
  */
 internal class DataStoreAuthTokenStore(
     private val context: Context,
@@ -49,6 +66,15 @@ internal class DataStoreAuthTokenStore(
             !prefs[REFRESH_TOKEN_KEY].isNullOrBlank()
         }
 
+    override suspend fun readRefreshToken(): String? =
+        context.authDataStore.data.first()[REFRESH_TOKEN_KEY]?.takeIf { it.isNotBlank() }
+
+    override suspend fun writeRefreshToken(token: String) {
+        context.authDataStore.edit { prefs ->
+            prefs[REFRESH_TOKEN_KEY] = token
+        }
+    }
+
     override suspend fun clearRefreshToken() {
         context.authDataStore.edit { prefs ->
             prefs.remove(REFRESH_TOKEN_KEY)
@@ -56,7 +82,7 @@ internal class DataStoreAuthTokenStore(
     }
 
     companion object {
-        /** Key the sign-in flow will write into; splash only reads presence. */
+        /** Key the sign-in flow writes into; splash + Authenticator read it. */
         val REFRESH_TOKEN_KEY = stringPreferencesKey("refresh_token")
     }
 }

@@ -1,6 +1,21 @@
 package com.spendly.android.data.auth
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * Backing field for the default `authState` on [AuthRepository]. Kept
+ * top-level so a single immutable [StateFlow] instance is shared across
+ * every test stub that falls through to the default implementation —
+ * nobody can mutate it (the backing MutableStateFlow is private to this
+ * file) and no allocation happens per-stub.
+ */
+private val AUTH_STATE_UNAUTHENTICATED_BACKING: MutableStateFlow<AuthState> =
+    MutableStateFlow(AuthState.Unauthenticated)
+private val AUTH_STATE_UNAUTHENTICATED: StateFlow<AuthState> =
+    AUTH_STATE_UNAUTHENTICATED_BACKING.asStateFlow()
 
 /**
  * Thin auth-boundary the Register / Sign-in flows call into.
@@ -24,6 +39,24 @@ interface AuthRepository {
      * (story_xeb1e5fg / ac_d9dc2503) tests.
      */
     val sessionState: Flow<SessionState>
+
+    /**
+     * Three-state auth lifecycle the navigation guard + splash consume
+     * (task_kkibvrbo / ac_e1918733). Separate from [sessionState] because
+     * guards also need the explicit `Loading` branch — a cold start may
+     * read the DataStore + call `/refresh` before it knows which
+     * destination to land on. The in-memory stub exposes only
+     * `Authenticated` + `Unauthenticated`; the real Retrofit-backed
+     * implementation flips through `Loading` while the refresh probe
+     * resolves.
+     *
+     * Default is `Unauthenticated` so existing ViewModel-level test stubs
+     * that only set up `sessionState` keep compiling without boilerplate.
+     * Real implementations and the stubs that cover the guard tests
+     * override this with their own [StateFlow].
+     */
+    val authState: StateFlow<AuthState>
+        get() = AUTH_STATE_UNAUTHENTICATED
     /**
      * Attempt to register a new account.
      *

@@ -41,6 +41,7 @@ class InMemoryAuthRepositoryTest {
      */
     private class FakeAuthTokenStore(initialHasToken: Boolean = true) : AuthTokenStore {
         private val _hasToken = MutableStateFlow(initialHasToken)
+        private var tokenValue: String? = if (initialHasToken) "initial-refresh" else null
         val hasToken: Boolean get() = _hasToken.value
         var clearCalls: Int = 0
             private set
@@ -48,12 +49,20 @@ class InMemoryAuthRepositoryTest {
 
         override fun hasRefreshToken(): Flow<Boolean> = _hasToken.asStateFlow()
 
+        override suspend fun readRefreshToken(): String? = tokenValue
+
+        override suspend fun writeRefreshToken(token: String) {
+            tokenValue = token
+            _hasToken.value = token.isNotBlank()
+        }
+
         override suspend fun clearRefreshToken() {
             clearCalls++
             if (failNextClear) {
                 failNextClear = false
                 error("simulated DataStore IO error")
             }
+            tokenValue = null
             _hasToken.value = false
         }
     }

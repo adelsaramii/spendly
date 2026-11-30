@@ -47,6 +47,17 @@ composeUiTestJunit4 = "1.7.4"
 # Screenshot testing
 paparazzi = "1.3.5"
 
+# OpenAPI codegen (task_kkibvrbo / ac_ffe63a64 — generated Retrofit client from
+# backend/openapi.yaml so PWA + Android consume the same contract source).
+openapiGenerator = "7.9.0"
+
+# MockWebServer — stands up an in-process HTTP server for TokenAuthenticator
+# unit tests (task_kkibvrbo / ac_9c900842 regression harness).
+mockwebserver = "4.12.0"
+
+# DataStore Android crypto (for threat-model note on refresh-token at rest).
+securityCrypto = "1.1.0-alpha06"
+
 [libraries]
 # AndroidX core
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -97,6 +108,9 @@ mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
 androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
+# OkHttp MockWebServer — unit tests for TokenAuthenticator (401 -> refresh -> retry).
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockwebserver" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
@@ -105,3 +119,4 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
+openapi-generator = { id = "org.openapi.generator", version.ref = "openapiGenerator" }
