@@ -1,9 +1,57 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002-uncommitted",
-  "generated_at": "2026-11-30T22:40:36Z",
-  "manifest_sha256": "6d5858f8faaf1ae1260e7a873602e6f55dc5bbe7dda13c07ac9d6111962ab151",
+  "generated_at": "2026-11-30T22:42:19Z",
+  "manifest_sha256": "110fdf8e8f2a1b16972ce3964bef01c50d6a931c8a60043122a500e1dae240b0",
   "files": [
+    {
+      "name": "SC-001-r3-flow-attempt2.mp4",
+      "sha256": "b011610f237dfdf023ccbbaa67f9fc981eeb1d8e85a6d3e2d3ce9cbc6f55cea6",
+      "bytes": 1940764,
+      "captured_at": "2026-11-30T22:42:19Z",
+      "scenario": "SC-001",
+      "step": null
+    },
+    {
+      "name": "SC-001-r3-flow.mp4",
+      "sha256": "9bedf18be3fa76ceeba81672c0f473d96bec6321e769123f3fd37aaee7fa8e78",
+      "bytes": 1848316,
+      "captured_at": "2026-11-30T22:41:31Z",
+      "scenario": "SC-001",
+      "step": null
+    },
+    {
+      "name": "SC-001-r3-step12-sc-001-form-filled-attempt2.png",
+      "sha256": "a1352d0e13624e4f114eb7a661a453aad82e30fcca103e4e3f2d72e23a7a5e86",
+      "bytes": 102193,
+      "captured_at": "2026-11-30T22:42:10Z",
+      "scenario": "SC-001",
+      "step": 12
+    },
+    {
+      "name": "SC-001-r3-step12-sc-001-form-filled.png",
+      "sha256": "a49592f31223be87212462cb225b7c6c8a7442e1826b37a92e18bff9beb430b6",
+      "bytes": 101742,
+      "captured_at": "2026-11-30T22:41:23Z",
+      "scenario": "SC-001",
+      "step": null
+    },
+    {
+      "name": "SC-001-r3-step14-create-account-fail-attempt2.png",
+      "sha256": "dd52e65e01685705c6ecf07a11295dec01feb2d9fc82a4297d5fbf867432ea78",
+      "bytes": 107738,
+      "captured_at": "2026-11-30T22:42:17Z",
+      "scenario": "SC-001",
+      "step": 14
+    },
+    {
+      "name": "SC-001-r3-step14-create-account-fail.png",
+      "sha256": "db4638c59728abbb40be041e58b8e9777ef8326ca213777d6a41751bdbb6dd91",
+      "bytes": 107194,
+      "captured_at": "2026-11-30T22:41:29Z",
+      "scenario": "SC-001",
+      "step": 14
+    },
     {
       "name": "SC-028-r3-step04-create-an-account-immediate.png",
       "sha256": "25a2bf871567ad4a9182850b1998220b104316916ede98418a5202bc3e992f49",
