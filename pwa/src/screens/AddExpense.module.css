@@ -1,0 +1,124 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--surface-canvas);
+  color: var(--content-primary);
+  padding: var(--space-7);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--layout-max-sm);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.heading {
+  font-family: var(--family-display);
+  font-size: var(--size-24);
+  font-weight: 600;
+  margin: 0;
+  color: var(--content-primary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--size-14);
+  color: var(--content-primary);
+  font-weight: 500;
+}
+
+.input,
+.select {
+  appearance: none;
+  background-color: var(--surface-canvas);
+  color: var(--content-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--size-16);
+  font-family: inherit;
+  width: 100%;
+}
+
+.input:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+  border-color: var(--border-focus);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.primary,
+.secondary {
+  appearance: none;
+  font-family: inherit;
+  font-size: var(--size-16);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-7);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--easing-out-standard);
+}
+
+.primary {
+  background-color: var(--accent-default);
+  color: var(--content-on-accent);
+  border: 1px solid var(--accent-default);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--content-primary);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondary:hover {
+  background-color: var(--surface-sunken);
+}
+
+.success {
+  background-color: var(--feedback-success-bg);
+  color: var(--feedback-success-fg);
+  border: 1px solid var(--feedback-success-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--size-14);
+  margin: 0;
+}
