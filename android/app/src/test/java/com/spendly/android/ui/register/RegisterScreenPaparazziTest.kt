@@ -30,7 +30,7 @@ class RegisterScreenPaparazziTest {
                 RegisterScreenContent(
                     state = RegisterUiState(),
                     onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
                     onSubmit = {}, onSignInLinkTapped = {},
                 )
             }
@@ -49,7 +49,7 @@ class RegisterScreenPaparazziTest {
                         isLoading = true,
                     ),
                     onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
                     onSubmit = {}, onSignInLinkTapped = {},
                 )
             }
@@ -70,7 +70,7 @@ class RegisterScreenPaparazziTest {
                         currencyError = CurrencyError.Missing,
                     ),
                     onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
                     onSubmit = {}, onSignInLinkTapped = {},
                 )
             }
@@ -89,7 +89,7 @@ class RegisterScreenPaparazziTest {
                         globalError = RegisterGlobalError.EmailAlreadyRegistered,
                     ),
                     onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+                    onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
                     onSubmit = {}, onSignInLinkTapped = {},
                 )
             }

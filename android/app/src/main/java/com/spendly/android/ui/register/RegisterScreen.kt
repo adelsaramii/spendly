@@ -57,6 +57,8 @@ import androidx.compose.ui.autofill.AutofillNode
 import androidx.compose.ui.autofill.AutofillType
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalAutofill
 import androidx.compose.ui.platform.LocalAutofillTree
 import androidx.compose.ui.platform.testTag
@@ -139,6 +141,7 @@ fun RegisterScreen(
             onCurrencyChanged = viewModel::onCurrencyChanged,
             onEmailBlur = viewModel::onEmailBlur,
             onPasswordBlur = viewModel::onPasswordBlur,
+            onCurrencyFocus = viewModel::onCurrencyFocus,
             onCurrencyBlur = viewModel::onCurrencyBlur,
             onSubmit = viewModel::onSubmit,
             onSignInLinkTapped = viewModel::onSignInLinkTapped,
@@ -160,6 +163,7 @@ fun RegisterScreenContent(
     onCurrencyChanged: (String) -> Unit,
     onEmailBlur: () -> Unit,
     onPasswordBlur: () -> Unit,
+    onCurrencyFocus: () -> Unit,
     onCurrencyBlur: () -> Unit,
     onSubmit: () -> Unit,
     onSignInLinkTapped: () -> Unit,
@@ -241,6 +245,7 @@ fun RegisterScreenContent(
                         currencyExpanded = false
                         onCurrencyChanged(it)
                     },
+                    onFocus = onCurrencyFocus,
                     onBlur = onCurrencyBlur,
                 )
 
@@ -392,6 +397,7 @@ private fun CurrencyField(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     onChange: (String) -> Unit,
+    onFocus: () -> Unit,
     onBlur: () -> Unit,
 ) {
     val label = stringResource(R.string.register_currency_label)
@@ -438,7 +444,9 @@ private fun CurrencyField(
                 .fillMaxWidth()
                 .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = enabled)
                 .onFocusChanged { focusState ->
-                    if (!focusState.isFocused) {
+                    if (focusState.isFocused) {
+                        onFocus()
+                    } else {
                         // If the user typed a valid code without tapping an item,
                         // commit it; otherwise snap back to the last committed
                         // value so the anchor never shows a half-typed string.
@@ -626,10 +634,19 @@ private fun Modifier.autofill(
     val autofill = LocalAutofill.current
     LocalAutofillTree.current += autofillNode
     return this
+        .onGloballyPositioned { coordinates ->
+            // AndroidAutofill.requestAutofillForNode asserts a non-null bounding
+            // box and nothing else populates it, so without this a focus event
+            // crashes with "requestAutofill called before onChildPositioned()".
+            // Same guard as the helper in SignInScreen.
+            autofillNode.boundingBox = coordinates.boundsInWindow()
+        }
         .onFocusChanged { focusState ->
             autofill?.apply {
                 if (focusState.isFocused) {
-                    requestAutofillForNode(autofillNode)
+                    if (autofillNode.boundingBox != null) {
+                        requestAutofillForNode(autofillNode)
+                    }
                 } else {
                     cancelAutofillForNode(autofillNode)
                 }
@@ -650,7 +667,7 @@ private fun RegisterDefaultPreview() {
         RegisterScreenContent(
             state = RegisterUiState(),
             onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-            onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+            onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
             onSubmit = {}, onSignInLinkTapped = {},
         )
     }
@@ -668,7 +685,7 @@ private fun RegisterLoadingPreview() {
                 isLoading = true,
             ),
             onEmailChanged = {}, onPasswordChanged = {}, onCurrencyChanged = {},
-            onEmailBlur = {}, onPasswordBlur = {}, onCurrencyBlur = {},
+            onEmailBlur = {}, onPasswordBlur = {}, onCurrencyFocus = {}, onCurrencyBlur = {},
             onSubmit = {}, onSignInLinkTapped = {},
         )
     }

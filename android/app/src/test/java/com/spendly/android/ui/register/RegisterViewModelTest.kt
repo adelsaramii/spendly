@@ -94,6 +94,54 @@ class RegisterViewModelTest {
     }
 
     @Test
+    fun `currency blur before the field was ever focused sets no error`() = runTest {
+        val vm = RegisterViewModel(stubRepo(RegisterResult.Success))
+
+        // Compose delivers an initial unfocused event on first composition.
+        vm.onCurrencyBlur()
+
+        assertNull(vm.state.value.currencyError)
+        assertFalse(vm.state.value.hasAnyFieldError)
+    }
+
+    @Test
+    fun `currency blur after focus with no selection sets inline error`() = runTest {
+        val vm = RegisterViewModel(stubRepo(RegisterResult.Success))
+
+        vm.onCurrencyFocus()
+        assertNull(vm.state.value.currencyError)
+
+        vm.onCurrencyBlur()
+
+        assertEquals(CurrencyError.Missing, vm.state.value.currencyError)
+    }
+
+    @Test
+    fun `currency blur after focus with a selection sets no error`() = runTest {
+        val vm = RegisterViewModel(stubRepo(RegisterResult.Success))
+        vm.onCurrencyFocus()
+        vm.onCurrencyChanged("USD")
+
+        vm.onCurrencyBlur()
+
+        assertNull(vm.state.value.currencyError)
+    }
+
+    @Test
+    fun `submit without touching currency still sets currency error`() = runTest {
+        val vm = RegisterViewModel(stubRepo(RegisterResult.Success))
+        vm.onCurrencyBlur()
+        vm.onEmailChanged("sam@example.com")
+        vm.onPasswordChanged("longenough")
+
+        vm.onSubmit()
+        advanceUntilIdle()
+
+        assertEquals(CurrencyError.Missing, vm.state.value.currencyError)
+        assertFalse(vm.state.value.isLoading)
+    }
+
+    @Test
     fun `email change clears inline + global errors`() = runTest {
         val vm = RegisterViewModel(stubRepo(RegisterResult.EmailTaken))
         vm.onEmailChanged("taken@spendly.test")
