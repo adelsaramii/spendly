@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
-  "generated_at": "2026-11-30T22:01:31Z",
-  "manifest_sha256": "37a0167eacd91824e0709c548a5e37139fbbcbdc39f2e36ce90abad343f17017",
+  "generated_at": "2026-11-30T22:03:00Z",
+  "manifest_sha256": "b22f9ed7ad1a88ac760515d825df3a47b988c244b3dd294a48c438fee72c4bbd",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -11,6 +11,22 @@
       "captured_at": "2026-11-30T21:41:53Z",
       "scenario": "SC-001",
       "step": null
+    },
+    {
+      "name": "SC-001-step05-email-crash-moment-a.png",
+      "sha256": "5a2e17b1d4bdc5ed243a598f59b433f5c877353f1353bc8c1275542f36a8a419",
+      "bytes": 93792,
+      "captured_at": "2026-11-30T22:02:19Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-001-step05-email-crash-moment-b.png",
+      "sha256": "e12bf699c57451b86dc503f0b9b391260c529c2d3c5c74bb9554551eed76f037",
+      "bytes": 1396406,
+      "captured_at": "2026-11-30T22:02:21Z",
+      "scenario": "SC-001",
+      "step": 5
     },
     {
       "name": "SC-001-step05-email-fail-attempt2.png",
@@ -33,6 +49,22 @@
       "sha256": "9519eaf49c4816ba9d83f9c393259f25dcde13b516b1d2d798cc8f373abfbdb6",
       "bytes": 1396188,
       "captured_at": "2026-11-30T21:41:51Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-001-supplementary-after-crash-adb-input-tap.png",
+      "sha256": "0d6865925a548d685a0c4c0f88e108408a9f9ebc849529d4a566d4531c433683",
+      "bytes": 1396999,
+      "captured_at": "2026-11-30T21:38:17Z",
+      "scenario": "SC-001",
+      "step": 5
+    },
+    {
+      "name": "SC-001-supplementary-after-crash-driver-tap.png",
+      "sha256": "8fa41b7db47de7fef8426862fb3a300fe0701ba492c56bcfc2684e35eb95e776",
+      "bytes": 1396588,
+      "captured_at": "2026-11-30T21:37:47Z",
       "scenario": "SC-001",
       "step": 5
     },
@@ -570,7 +602,7 @@
       "bytes": 1397085,
       "captured_at": "2026-11-30T21:58:36Z",
       "scenario": "SC-029",
-      "step": null
+      "step": 12
     },
     {
       "name": "SC-029-step12-create-your-spendly-account.png",
@@ -699,22 +731,6 @@
       "captured_at": "2026-11-30T22:01:00Z",
       "scenario": "SC-037",
       "step": 5
-    },
-    {
-      "name": "SETUP-crash-email-tap-adb-input.png",
-      "sha256": "0d6865925a548d685a0c4c0f88e108408a9f9ebc849529d4a566d4531c433683",
-      "bytes": 1396999,
-      "captured_at": "2026-11-30T21:38:17Z",
-      "scenario": null,
-      "step": null
-    },
-    {
-      "name": "SETUP-crash-email-tap-driver.png",
-      "sha256": "8fa41b7db47de7fef8426862fb3a300fe0701ba492c56bcfc2684e35eb95e776",
-      "bytes": 1396588,
-      "captured_at": "2026-11-30T21:37:47Z",
-      "scenario": null,
-      "step": null
     }
   ]
 }
