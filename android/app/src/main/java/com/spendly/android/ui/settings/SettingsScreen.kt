@@ -496,6 +496,7 @@ private fun SettingsRowTrailing(data: SettingsRowData, mode: SettingsMode) {
         SettingsRowKind.Categories -> {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                // decorative — the parent settings row carries the "opens next" semantics via settings_row_trailing_navigates_cd_format.
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

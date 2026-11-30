@@ -244,9 +244,9 @@ fun AppShellContent(
                         icon = {
                             Icon(
                                 imageVector = if (isSelected) tab.filledIcon else tab.outlinedIcon,
-                                // contentDescription is already carried by the
-                                // item-level semantics above; null here keeps
-                                // TalkBack from double-announcing.
+                                // decorative — item-level semantics above already
+                                // provides contentDescription; null here prevents
+                                // TalkBack from double-announcing the label.
                                 contentDescription = null,
                             )
                         },

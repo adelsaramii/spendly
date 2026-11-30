@@ -399,6 +399,7 @@ private fun PasswordField(
                         contentDescription = toggleDescription
                     },
             ) {
+                // decorative — parent IconButton carries the semantics.contentDescription for TalkBack.
                 Icon(imageVector = toggleIcon, contentDescription = null)
             }
         },

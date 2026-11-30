@@ -204,6 +204,7 @@ fun CategoriesContent(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                // decorative — parent IconButton carries semantics.contentDescription.
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onBackground,
                             )
@@ -403,6 +404,7 @@ private fun ErrorBlock(onRetry: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
+            // decorative — adjacent heading Text already announces the error state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),
@@ -505,6 +507,7 @@ private fun CategoryRow(
             ) {
                 Icon(
                     imageVector = Icons.Filled.MoreVert,
+                    // decorative — parent IconButton carries semantics.contentDescription.
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
