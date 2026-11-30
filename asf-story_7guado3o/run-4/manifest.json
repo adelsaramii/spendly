@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "b1314cc+fix-002+fix-003-uncommitted",
-  "generated_at": "2026-11-30T23:03:12Z",
-  "manifest_sha256": "884637a66f20550467fa93f48bb05f816f0a4d4a682d2c60bc5f54e8a469a709",
+  "generated_at": "2026-11-30T23:04:23Z",
+  "manifest_sha256": "b72d7e967e30dd5064db1615de12d996fe546d6fd575beb69cc2be1646fdcc89",
   "files": [
     {
       "name": "SC-001-r4-flow.mp4",
@@ -219,6 +219,46 @@
       "captured_at": "2026-11-30T23:03:10Z",
       "scenario": "SC-008",
       "step": 16
+    },
+    {
+      "name": "SC-011-r4-flow.mp4",
+      "sha256": "f591f7117d358c3f9928bf3d6bec06e7b8791d02d79d940b550b1c8276331019",
+      "bytes": 1938047,
+      "captured_at": "2026-11-30T23:04:22Z",
+      "scenario": "SC-011",
+      "step": null
+    },
+    {
+      "name": "SC-011-r4-step11-enter-a-valid-email.png",
+      "sha256": "7c9f36c152215294cc02bc355a69635da5920403aca6ecff6c42738a63bedad4",
+      "bytes": 176924,
+      "captured_at": "2026-11-30T23:03:54Z",
+      "scenario": "SC-011",
+      "step": 11
+    },
+    {
+      "name": "SC-011-r4-step14-use-at-least-8-characters.png",
+      "sha256": "1c1222705ef48c4c8b6d763b96c6410ca4e282d8689ad1b088a74b61ab92c03f",
+      "bytes": 171268,
+      "captured_at": "2026-11-30T23:04:04Z",
+      "scenario": "SC-011",
+      "step": 14
+    },
+    {
+      "name": "SC-011-r4-step20-choose-a-currency.png",
+      "sha256": "16df40baba13e6aea44cd16b3216d966d5453f050b6ab2abbcc6a3af557852eb",
+      "bytes": 103201,
+      "captured_at": "2026-11-30T23:04:19Z",
+      "scenario": "SC-011",
+      "step": 20
+    },
+    {
+      "name": "SC-011-r4-step21-at-least-8-characters.png",
+      "sha256": "16df40baba13e6aea44cd16b3216d966d5453f050b6ab2abbcc6a3af557852eb",
+      "bytes": 103201,
+      "captured_at": "2026-11-30T23:04:20Z",
+      "scenario": "SC-011",
+      "step": 21
     },
     {
       "name": "SC-028-r4-step04-create-an-account-immediate.png",
