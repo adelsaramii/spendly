@@ -34,6 +34,22 @@ button {
   font-family: inherit;
 }
 
+/*
+ * a11y baseline: every interactive element gets a 2px focus ring using the
+ * design-system focus color (#b8793a on light = 3.20:1 against canvas, which
+ * meets WCAG 1.4.11 non-text contrast for focus indicators). Any component
+ * is free to override via a more specific :focus-visible rule — but no
+ * component may REMOVE focus (no `outline: none` without a replacement).
+ *
+ * `:focus-visible` is used (not `:focus`) so that mouse clicks don't leave
+ * a persistent ring on buttons after activation, while keyboard focus still
+ * shows a ring on every tab stop.
+ */
+:where(a, button, input, select, textarea, summary, [role='button'], [tabindex]):focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

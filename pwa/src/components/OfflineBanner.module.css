@@ -37,8 +37,9 @@
 }
 
 .timestamp {
+  /* a11y: removed opacity: 0.75 — blended color was 3.03:1 (AA fail @ 12px).
+     Full-strength warning-fg on warning-bg is 4.79:1 (AA body). */
   color: var(--feedback-warning-fg);
-  opacity: 0.75;
   font-size: var(--size-12);
   margin-left: var(--space-3);
   white-space: nowrap;

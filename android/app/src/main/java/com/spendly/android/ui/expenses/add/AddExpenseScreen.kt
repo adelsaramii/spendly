@@ -191,6 +191,7 @@ fun AddExpenseScreenContent(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Close,
+                            // decorative — parent IconButton carries semantics.contentDescription.
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                         )

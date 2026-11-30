@@ -163,6 +163,7 @@ fun CurrencyPickerContent(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            // decorative — parent IconButton carries semantics.contentDescription.
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                         )
@@ -241,6 +242,7 @@ private fun SearchField(
         leadingIcon = {
             Icon(
                 imageVector = Icons.Outlined.Search,
+                // decorative — the OutlinedTextField's own semantics.contentDescription is set via the `.semantics { contentDescription = cd }` on the field below.
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -5,12 +5,14 @@ on:
     paths:
       - 'android/**'
       - '.github/workflows/android-ci.yml'
+      - 'scripts/check-android-content-descriptions.mjs'
   push:
     branches:
       - main
     paths:
       - 'android/**'
       - '.github/workflows/android-ci.yml'
+      - 'scripts/check-android-content-descriptions.mjs'
 
 concurrency:
   group: android-ci-${{ github.ref }}
@@ -31,6 +33,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # ac_dd8fb76f — Accessibility content-description lint. Runs before the
+      # JVM/Android toolchain comes up because it's a fast Node script with
+      # zero external deps; failing early keeps the feedback loop short when a
+      # new Icon(...) call lands without a contentDescription.
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Accessibility — content-description lint (ac_dd8fb76f)
+        working-directory: ${{ github.workspace }}
+        run: node scripts/check-android-content-descriptions.mjs
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4

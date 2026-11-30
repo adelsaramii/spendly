@@ -160,6 +160,7 @@ fun DashboardScreenContent(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Settings,
+                            // decorative — parent IconButton carries semantics.contentDescription.
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                         )
@@ -188,6 +189,7 @@ fun DashboardScreenContent(
                 icon = {
                     Icon(
                         imageVector = Icons.Filled.Add,
+                        // decorative — parent ExtendedFloatingActionButton carries semantics.contentDescription.
                         contentDescription = null,
                     )
                 },
@@ -305,6 +307,7 @@ private fun OfflineBanner() {
         ) {
             Icon(
                 imageVector = Icons.Outlined.Info,
+                // decorative — adjacent Text in the offline banner already conveys the status.
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -408,6 +411,7 @@ private fun EmptyState() {
     ) {
         Icon(
             imageVector = Icons.Outlined.Info,
+            // decorative — adjacent heading Text already announces the empty state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),
@@ -443,6 +447,7 @@ private fun ErrorState(onRetry: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
+            // decorative — adjacent heading Text already announces the error state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),

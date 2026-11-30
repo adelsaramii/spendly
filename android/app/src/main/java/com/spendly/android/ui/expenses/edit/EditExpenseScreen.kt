@@ -219,6 +219,7 @@ fun EditExpenseScreenContent(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Close,
+                            // decorative — parent IconButton carries semantics.contentDescription.
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
                         )
@@ -345,6 +346,7 @@ private fun FetchErrorBlock(padding: PaddingValues, onRetry: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
+            // decorative — adjacent heading Text already announces the error state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),

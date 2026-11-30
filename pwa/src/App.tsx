@@ -2,7 +2,9 @@ import { Route, Routes } from 'react-router-dom';
 import OfflineBanner from './components/OfflineBanner';
 import SplashScreen from './screens/SplashScreen';
 import SignIn from './screens/SignIn';
-import DashboardStub from './screens/DashboardStub';
+import Dashboard from './screens/Dashboard';
+import AddExpense from './screens/AddExpense';
+import Settings from './screens/Settings';
 import { AuthProvider } from './auth/AuthProvider';
 import RequireAuth from './auth/RequireAuth';
 
@@ -17,7 +19,23 @@ export function App(): JSX.Element {
           path="/dashboard"
           element={
             <RequireAuth>
-              <DashboardStub />
+              <Dashboard />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/expenses/new"
+          element={
+            <RequireAuth>
+              <AddExpense />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <RequireAuth>
+              <Settings />
             </RequireAuth>
           }
         />

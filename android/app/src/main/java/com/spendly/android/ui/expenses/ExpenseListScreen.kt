@@ -178,6 +178,7 @@ fun ExpenseListScreenContent(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
+                    // decorative — parent FloatingActionButton carries semantics.contentDescription.
                     contentDescription = null,
                 )
             }
@@ -445,6 +446,7 @@ private fun EmptyState() {
     ) {
         Icon(
             imageVector = Icons.Outlined.Info,
+            // decorative — adjacent heading Text already announces the empty state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),
@@ -481,6 +483,7 @@ private fun ErrorState(onRetry: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
+            // decorative — adjacent heading Text already announces the error state.
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(SpendlyTokens.spacing.space10),

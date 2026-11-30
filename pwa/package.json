@@ -12,6 +12,8 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest",
     "test:e2e": "playwright test",
+    "test:a11y": "playwright test e2e/a11y-axe.spec.ts e2e/a11y-keyboard.spec.ts e2e/a11y-focus.spec.ts",
+    "check:a11y-icons": "node scripts/check-icon-only-a11y.mjs",
     "api:gen": "node --experimental-strip-types --no-warnings scripts/generate-api.ts"
   },
   "dependencies": {
@@ -24,6 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.48.2",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
