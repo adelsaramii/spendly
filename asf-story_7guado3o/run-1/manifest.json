@@ -1,8 +1,8 @@
 {
   "task": "asf-story_7guado3o",
   "commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
-  "generated_at": "2026-11-30T21:56:58Z",
-  "manifest_sha256": "4d38f152b35fa2e0eb2b42667d5c7d6ff090efc0fe233e1610292c2410e145f4",
+  "generated_at": "2026-11-30T21:57:34Z",
+  "manifest_sha256": "df609e0607027d8b3e59462e641dac284350e495951099512d3d583171b370e7",
   "files": [
     {
       "name": "SC-001-flow.mp4",
@@ -547,6 +547,30 @@
       "captured_at": "2026-11-30T21:40:09Z",
       "scenario": "SC-028",
       "step": 7
+    },
+    {
+      "name": "SC-029-step07-sign-in-immediate.png",
+      "sha256": "1900d8b1495a7a917f6451634c0ef91e706d691c3a7cc119eb6d9f4f44418436",
+      "bytes": 157156,
+      "captured_at": "2026-11-30T21:57:23Z",
+      "scenario": "SC-029",
+      "step": 7
+    },
+    {
+      "name": "SC-029-step08-sign-in-to-spendly.png",
+      "sha256": "86ddfa4de317b658c40d8a2a9787f654fb26781078dd836d8579e629a51abfd5",
+      "bytes": 157245,
+      "captured_at": "2026-11-30T21:57:25Z",
+      "scenario": "SC-029",
+      "step": 8
+    },
+    {
+      "name": "SC-029-step12-create-your-spendly-account.png",
+      "sha256": "92a04645ab767a61b525bdfefc82d782b75927ad10c04f95c6a23c1a17c7761d",
+      "bytes": 88344,
+      "captured_at": "2026-11-30T21:57:33Z",
+      "scenario": "SC-029",
+      "step": 12
     },
     {
       "name": "SETUP-crash-email-tap-adb-input.png",
