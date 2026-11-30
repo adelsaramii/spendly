@@ -78,6 +78,7 @@ class TokenAuthenticator @Inject constructor(
                     refreshApi.get().refresh(RefreshRequest(refreshToken = refreshToken))
                 }
             } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+                logNetworkFailure("auth/refresh (authenticator)", throwable)
                 // Network dropped during refresh — leave the local session
                 // untouched (the user might come back online). Returning
                 // null bubbles the original 401 to the caller.

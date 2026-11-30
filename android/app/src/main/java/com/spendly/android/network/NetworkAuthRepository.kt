@@ -96,7 +96,7 @@ class NetworkAuthRepository @Inject constructor(
         }
         val response = runCatching {
             authApi.refresh(RefreshRequest(refreshToken = stored))
-        }.getOrNull()
+        }.onFailure { logNetworkFailure("auth/refresh (hydrate)", it) }.getOrNull()
 
         when {
             response == null -> {
@@ -146,6 +146,7 @@ class NetworkAuthRepository @Inject constructor(
         val response = try {
             authApi.register(RegisterRequest(email = email, password = password))
         } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+            logNetworkFailure("auth/register", throwable)
             return RegisterResult.NetworkError
         }
         return when {
@@ -163,6 +164,7 @@ class NetworkAuthRepository @Inject constructor(
         val response = try {
             authApi.login(LoginRequest(email = email, password = password))
         } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+            logNetworkFailure("auth/login", throwable)
             return LoginResult.NetworkError
         }
         return when {
@@ -180,6 +182,7 @@ class NetworkAuthRepository @Inject constructor(
         val response = try {
             authApi.forgotPassword(ForgotPasswordRequest(email = email))
         } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+            logNetworkFailure("auth/forgot-password", throwable)
             return PasswordResetResult.NetworkError
         }
         // Server always returns 202 regardless of whether the email exists —
@@ -197,6 +200,7 @@ class NetworkAuthRepository @Inject constructor(
             try {
                 authApi.logout(LogoutRequest(refreshToken = stored))
             } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+                logNetworkFailure("auth/logout", throwable)
                 null
             }
         }
@@ -212,6 +216,7 @@ class NetworkAuthRepository @Inject constructor(
                 LogoutResult.Success
             }
         } catch (@Suppress("TooGenericExceptionCaught") throwable: Throwable) {
+            logNetworkFailure("auth/logout (clear local session)", throwable)
             LogoutResult.NetworkError
         }
     }

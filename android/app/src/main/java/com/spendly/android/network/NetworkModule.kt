@@ -6,6 +6,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Qualifier
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.modules.SerializersModule
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -50,6 +52,12 @@ object NetworkModule {
      * generated DTOs (`@SerialName` snake_case on the wire, camelCase in
      * Kotlin). `ignoreUnknownKeys` keeps us resilient to server-side
      * additive changes before the next `openApiGenerate`.
+     *
+     * The generated DTOs mark non-primitive types as `@Contextual`, so every
+     * such type needs a serializer registered here or decoding throws at
+     * runtime. Today the only one is `java.util.UUID`; a new `format:` in
+     * the spec that maps to another contextual type must be added below
+     * (NetworkJsonContractTest guards the known ones).
      */
     @Provides
     @Singleton
@@ -57,6 +65,9 @@ object NetworkModule {
         ignoreUnknownKeys = true
         explicitNulls = false
         encodeDefaults = true
+        serializersModule = SerializersModule {
+            contextual(UUID::class, UuidSerializer)
+        }
     }
 
     @Provides
