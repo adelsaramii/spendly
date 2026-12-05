@@ -1,0 +1,552 @@
+{
+ "ok": true,
+ "elements": [
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/content",
+   "clickable": false,
+   "x": 0,
+   "y": 121,
+   "w": 1080,
+   "h": 2216,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "Create your Spendly account",
+   "desc": "Create your Spendly account",
+   "id": "",
+   "clickable": false,
+   "x": 82,
+   "y": 205,
+   "w": 917,
+   "h": 73,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Fix the following before continuing: Enter a valid email. Use at least 8 characters. Choose a currency.",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 404,
+   "w": 870,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Email",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 528,
+   "w": 104,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Enter a valid email.",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 641,
+   "w": 304,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "Password",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 792,
+   "w": 188,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Show password",
+   "id": "",
+   "clickable": true,
+   "x": 849,
+   "y": 758,
+   "w": 126,
+   "h": 126,
+   "class": "Button"
+  },
+  {
+   "text": "Use at least 8 characters.",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 905,
+   "w": 410,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Expand currency menu",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 990,
+   "w": 870,
+   "h": 168,
+   "class": "View"
+  },
+  {
+   "text": "Currency",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 1056,
+   "w": 165,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Choose a currency.",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 1169,
+   "w": 307,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Create account",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 1275,
+   "w": 870,
+   "h": 126,
+   "class": "View"
+  },
+  {
+   "text": "Create account",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 397,
+   "y": 1309,
+   "w": 286,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Have an account?",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 301,
+   "y": 1548,
+   "w": 288,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "Sign in",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 621,
+   "y": 1540,
+   "w": 127,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/navigationBarBackground",
+   "clickable": false,
+   "x": 0,
+   "y": 2337,
+   "w": 1080,
+   "h": 63,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_launch_animation_container",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_container",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_contents",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1027,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_container",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 447,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_content",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 75,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_except_heads_up",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 75,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "9:00",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 11,
+   "y": 39,
+   "w": 70,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/cutout_space_view",
+   "clickable": false,
+   "x": 458,
+   "y": 0,
+   "w": 110,
+   "h": 121,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_end_side_container",
+   "clickable": false,
+   "x": 568,
+   "y": 0,
+   "w": 448,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_end_side_content",
+   "clickable": false,
+   "x": 797,
+   "y": 0,
+   "w": 219,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/system_icons",
+   "clickable": false,
+   "x": 797,
+   "y": 31,
+   "w": 219,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/statusIcons",
+   "clickable": false,
+   "x": 805,
+   "y": 31,
+   "w": 128,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "Cellular, two bars",
+   "id": "com.android.systemui:id/mobile_combo",
+   "clickable": false,
+   "x": 805,
+   "y": 31,
+   "w": 61,
+   "h": 58,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/mobile_group",
+   "clickable": false,
+   "x": 813,
+   "y": 31,
+   "w": 45,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/mobile_signal",
+   "clickable": false,
+   "x": 813,
+   "y": 44,
+   "w": 45,
+   "h": 32,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_combo",
+   "clickable": false,
+   "x": 866,
+   "y": 31,
+   "w": 59,
+   "h": 58,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_group",
+   "clickable": false,
+   "x": 874,
+   "y": 31,
+   "w": 43,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_combo",
+   "clickable": false,
+   "x": 874,
+   "y": 44,
+   "w": 43,
+   "h": 32,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "Wifi signal full.",
+   "id": "com.android.systemui:id/wifi_signal",
+   "clickable": false,
+   "x": 874,
+   "y": 44,
+   "w": 43,
+   "h": 32,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/battery",
+   "clickable": false,
+   "x": 933,
+   "y": 40,
+   "w": 72,
+   "h": 39,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "Battery 100 percent.",
+   "id": "",
+   "clickable": false,
+   "x": 933,
+   "y": 40,
+   "w": 68,
+   "h": 39,
+   "class": "View"
+  }
+ ],
+ "state": {
+  "package": "com.spendly.android.debug",
+  "activity": null,
+  "visible_interactives": [
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     462,
+     975,
+     630
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Show password",
+    "text": null,
+    "bounds": [
+     849,
+     758,
+     975,
+     884
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     726,
+     975,
+     894
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     990,
+     975,
+     1158
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "row",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     1275,
+     975,
+     1401
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     589,
+     1506,
+     780,
+     1632
+    ],
+    "clickable": true,
+    "selected": false
+   }
+  ],
+  "visible_text": [
+   "Create your Spendly account",
+   "Email",
+   "Enter a valid email.",
+   "Password",
+   "Use at least 8 characters.",
+   "Currency",
+   "Choose a currency.",
+   "Create account",
+   "Have an account?",
+   "Sign in",
+   "9:01"
+  ],
+  "screen_fingerprint": "1014f95c2068",
+  "top_bar": {
+   "title": null,
+   "has_back": false,
+   "actions": []
+  },
+  "modal": null,
+  "keyboard": false,
+  "scroll": {
+   "can_scroll_vertical": false,
+   "at_top": true,
+   "at_bottom": true
+  },
+  "selected_tab": null
+ },
+ "delta": {
+  "screen_changed": false,
+  "screen_fingerprint_before": "1014f95c2068",
+  "screen_fingerprint_after": "1014f95c2068",
+  "added_interactives": [],
+  "removed_interactives": [],
+  "modal_opened": null,
+  "modal_closed": null,
+  "keyboard_opened": false,
+  "keyboard_closed": false,
+  "scroll_position_changed": false
+ }
+}

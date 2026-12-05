@@ -1,0 +1,2429 @@
+{
+ "ok": true,
+ "elements": [
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/content",
+   "clickable": false,
+   "x": 0,
+   "y": 121,
+   "w": 1080,
+   "h": 2216,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "Create your Spendly account",
+   "desc": "Create your Spendly account",
+   "id": "",
+   "clickable": false,
+   "x": 82,
+   "y": 205,
+   "w": 917,
+   "h": 73,
+   "class": "TextView"
+  },
+  {
+   "text": "Email",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 470,
+   "w": 104,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Password",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 680,
+   "w": 188,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Show password",
+   "id": "",
+   "clickable": true,
+   "x": 849,
+   "y": 646,
+   "w": 126,
+   "h": 126,
+   "class": "Button"
+  },
+  {
+   "text": "At least 8 characters.",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 793,
+   "w": 315,
+   "h": 42,
+   "class": "TextView"
+  },
+  {
+   "text": "XZ",
+   "desc": "",
+   "id": "",
+   "clickable": true,
+   "x": 105,
+   "y": 877,
+   "w": 870,
+   "h": 168,
+   "class": "EditText"
+  },
+  {
+   "text": "",
+   "desc": "Expand currency menu",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 877,
+   "w": 870,
+   "h": 168,
+   "class": "View"
+  },
+  {
+   "text": "Currency",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 147,
+   "y": 877,
+   "w": 131,
+   "h": 42,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Create account",
+   "id": "",
+   "clickable": false,
+   "x": 105,
+   "y": 1108,
+   "w": 870,
+   "h": 126,
+   "class": "View"
+  },
+  {
+   "text": "Create account",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 397,
+   "y": 1142,
+   "w": 286,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "Have an account?",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 301,
+   "y": 1381,
+   "w": 288,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "Sign in",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 621,
+   "y": 1373,
+   "w": 127,
+   "h": 58,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_launch_animation_container",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_container",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_contents",
+   "clickable": false,
+   "x": 0,
+   "y": 0,
+   "w": 1027,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_container",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 447,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_content",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 75,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_start_side_except_heads_up",
+   "clickable": false,
+   "x": 11,
+   "y": 0,
+   "w": 75,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "8:57",
+   "desc": "",
+   "id": "",
+   "clickable": false,
+   "x": 11,
+   "y": 39,
+   "w": 70,
+   "h": 43,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/cutout_space_view",
+   "clickable": false,
+   "x": 458,
+   "y": 0,
+   "w": 110,
+   "h": 121,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_end_side_container",
+   "clickable": false,
+   "x": 568,
+   "y": 0,
+   "w": 448,
+   "h": 121,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/status_bar_end_side_content",
+   "clickable": false,
+   "x": 797,
+   "y": 0,
+   "w": 219,
+   "h": 121,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/system_icons",
+   "clickable": false,
+   "x": 797,
+   "y": 31,
+   "w": 219,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/statusIcons",
+   "clickable": false,
+   "x": 805,
+   "y": 31,
+   "w": 128,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "Cellular, one bar",
+   "id": "com.android.systemui:id/mobile_combo",
+   "clickable": false,
+   "x": 805,
+   "y": 31,
+   "w": 61,
+   "h": 58,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/mobile_group",
+   "clickable": false,
+   "x": 813,
+   "y": 31,
+   "w": 45,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/mobile_signal",
+   "clickable": false,
+   "x": 813,
+   "y": 44,
+   "w": 45,
+   "h": 32,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_combo",
+   "clickable": false,
+   "x": 866,
+   "y": 31,
+   "w": 59,
+   "h": 58,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_group",
+   "clickable": false,
+   "x": 874,
+   "y": 31,
+   "w": 43,
+   "h": 58,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/wifi_combo",
+   "clickable": false,
+   "x": 874,
+   "y": 44,
+   "w": 43,
+   "h": 32,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "Wifi signal full.",
+   "id": "com.android.systemui:id/wifi_signal",
+   "clickable": false,
+   "x": 874,
+   "y": 44,
+   "w": 43,
+   "h": 32,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.android.systemui:id/battery",
+   "clickable": false,
+   "x": 933,
+   "y": 40,
+   "w": 72,
+   "h": 39,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "Battery 100 percent.",
+   "id": "",
+   "clickable": false,
+   "x": 933,
+   "y": 40,
+   "w": 68,
+   "h": 39,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/content",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 883,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/parentPanel",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 883,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/inputArea",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 883,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 883,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 757,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 757,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/keyboard_holder",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 757,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/keyboard_header_view_holder",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 0,
+   "y": 1517,
+   "w": 1080,
+   "h": 116,
+   "class": "ViewGroup"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 5,
+   "y": 1517,
+   "w": 1070,
+   "h": 116,
+   "class": "View"
+  },
+  {
+   "text": "",
+   "desc": "Open features menu",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_header_access_points_menu",
+   "clickable": true,
+   "x": 5,
+   "y": 1517,
+   "w": 110,
+   "h": 116,
+   "class": "Button"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 22,
+   "y": 1537,
+   "w": 74,
+   "h": 74,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 115,
+   "y": 1517,
+   "w": 850,
+   "h": 116,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 115,
+   "y": 1517,
+   "w": 850,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/softkey_holder_fixed_candidates",
+   "clickable": false,
+   "x": 115,
+   "y": 1517,
+   "w": 850,
+   "h": 116,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "XZ",
+   "id": "",
+   "clickable": true,
+   "x": 115,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 115,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "XZ",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 115,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 384,
+   "y": 1543,
+   "w": 3,
+   "h": 63,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "XQZ",
+   "id": "",
+   "clickable": true,
+   "x": 387,
+   "y": 1517,
+   "w": 306,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 387,
+   "y": 1517,
+   "w": 306,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "XQZ",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 387,
+   "y": 1517,
+   "w": 306,
+   "h": 116,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 690,
+   "y": 1543,
+   "w": 3,
+   "h": 63,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 693,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "ZZ",
+   "id": "",
+   "clickable": true,
+   "x": 693,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 693,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "ZZ",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 693,
+   "y": 1517,
+   "w": 272,
+   "h": 116,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Use voice typing",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_header_power_key",
+   "clickable": true,
+   "x": 965,
+   "y": 1517,
+   "w": 110,
+   "h": 116,
+   "class": "VoiceDictationButton"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/host",
+   "clickable": false,
+   "x": 965,
+   "y": 1517,
+   "w": 110,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 965,
+   "y": 1517,
+   "w": 110,
+   "h": 116,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 975,
+   "y": 1530,
+   "w": 89,
+   "h": 89,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 975,
+   "y": 1530,
+   "w": 89,
+   "h": 89,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 0,
+   "y": 1633,
+   "w": 1080,
+   "h": 641,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/input_area",
+   "clickable": false,
+   "x": 5,
+   "y": 1654,
+   "w": 1070,
+   "h": 464,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "q",
+   "id": "com.google.android.inputmethod.latin:id/D01",
+   "clickable": true,
+   "x": 5,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "q",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 12,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "1",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 88,
+   "y": 1654,
+   "w": 17,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "w",
+   "id": "com.google.android.inputmethod.latin:id/D02",
+   "clickable": true,
+   "x": 112,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "w",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 119,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "2",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 192,
+   "y": 1654,
+   "w": 20,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "e",
+   "id": "com.google.android.inputmethod.latin:id/D03",
+   "clickable": true,
+   "x": 219,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "e",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 226,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "3",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 298,
+   "y": 1654,
+   "w": 21,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "r",
+   "id": "com.google.android.inputmethod.latin:id/D04",
+   "clickable": true,
+   "x": 326,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "r",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 333,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "4",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 404,
+   "y": 1654,
+   "w": 22,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "t",
+   "id": "com.google.android.inputmethod.latin:id/D05",
+   "clickable": true,
+   "x": 433,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "t",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 440,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "5",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 512,
+   "y": 1654,
+   "w": 21,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "y",
+   "id": "com.google.android.inputmethod.latin:id/D06",
+   "clickable": true,
+   "x": 540,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "y",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 547,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "6",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 619,
+   "y": 1654,
+   "w": 21,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "u",
+   "id": "com.google.android.inputmethod.latin:id/D07",
+   "clickable": true,
+   "x": 647,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "u",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 654,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "7",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 727,
+   "y": 1654,
+   "w": 20,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "i",
+   "id": "com.google.android.inputmethod.latin:id/D08",
+   "clickable": true,
+   "x": 754,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "i",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 761,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "8",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 833,
+   "y": 1654,
+   "w": 21,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "o",
+   "id": "com.google.android.inputmethod.latin:id/D09",
+   "clickable": true,
+   "x": 861,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "o",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 868,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "9",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 940,
+   "y": 1654,
+   "w": 21,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "p",
+   "id": "com.google.android.inputmethod.latin:id/D10",
+   "clickable": true,
+   "x": 968,
+   "y": 1654,
+   "w": 107,
+   "h": 154,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "p",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 975,
+   "y": 1654,
+   "w": 93,
+   "h": 123,
+   "class": "TextView"
+  },
+  {
+   "text": "0",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 1044,
+   "y": 1654,
+   "w": 24,
+   "h": 45,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "a",
+   "id": "com.google.android.inputmethod.latin:id/C01",
+   "clickable": true,
+   "x": 5,
+   "y": 1808,
+   "w": 160,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/host",
+   "clickable": false,
+   "x": 59,
+   "y": 1808,
+   "w": 106,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "a",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 66,
+   "y": 1808,
+   "w": 92,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "s",
+   "id": "com.google.android.inputmethod.latin:id/C02",
+   "clickable": true,
+   "x": 165,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "s",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 172,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "d",
+   "id": "com.google.android.inputmethod.latin:id/C03",
+   "clickable": true,
+   "x": 272,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "d",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 279,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "f",
+   "id": "com.google.android.inputmethod.latin:id/C04",
+   "clickable": true,
+   "x": 379,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "f",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 386,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "g",
+   "id": "com.google.android.inputmethod.latin:id/C05",
+   "clickable": true,
+   "x": 486,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "g",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 493,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "h",
+   "id": "com.google.android.inputmethod.latin:id/C06",
+   "clickable": true,
+   "x": 593,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "h",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 600,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "j",
+   "id": "com.google.android.inputmethod.latin:id/C07",
+   "clickable": true,
+   "x": 700,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "j",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 707,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "k",
+   "id": "com.google.android.inputmethod.latin:id/C08",
+   "clickable": true,
+   "x": 807,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "k",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 814,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "l",
+   "id": "com.google.android.inputmethod.latin:id/C09",
+   "clickable": true,
+   "x": 914,
+   "y": 1808,
+   "w": 161,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/host",
+   "clickable": false,
+   "x": 914,
+   "y": 1808,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "l",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 921,
+   "y": 1808,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Shift",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_shift",
+   "clickable": true,
+   "x": 5,
+   "y": 1963,
+   "w": 160,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 48,
+   "y": 1988,
+   "w": 74,
+   "h": 74,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "z",
+   "id": "com.google.android.inputmethod.latin:id/B01",
+   "clickable": true,
+   "x": 165,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "z",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 172,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "x",
+   "id": "com.google.android.inputmethod.latin:id/B02",
+   "clickable": true,
+   "x": 272,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "x",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 279,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "c",
+   "id": "com.google.android.inputmethod.latin:id/B03",
+   "clickable": true,
+   "x": 379,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "c",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 386,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "v",
+   "id": "com.google.android.inputmethod.latin:id/B04",
+   "clickable": true,
+   "x": 486,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "v",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 493,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "b",
+   "id": "com.google.android.inputmethod.latin:id/B05",
+   "clickable": true,
+   "x": 593,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "b",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 600,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "n",
+   "id": "com.google.android.inputmethod.latin:id/B06",
+   "clickable": true,
+   "x": 700,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "n",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 707,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "m",
+   "id": "com.google.android.inputmethod.latin:id/B07",
+   "clickable": true,
+   "x": 807,
+   "y": 1963,
+   "w": 107,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "m",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 814,
+   "y": 1963,
+   "w": 93,
+   "h": 124,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Delete",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_del",
+   "clickable": true,
+   "x": 914,
+   "y": 1963,
+   "w": 161,
+   "h": 155,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 950,
+   "y": 1983,
+   "w": 89,
+   "h": 84,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 5,
+   "y": 2118,
+   "w": 1070,
+   "h": 156,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "Symbol keyboard",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_switch_to_symbol",
+   "clickable": true,
+   "x": 5,
+   "y": 2118,
+   "w": 160,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "?123",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 36,
+   "y": 2144,
+   "w": 97,
+   "h": 73,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": ",",
+   "id": "com.google.android.inputmethod.latin:id/A02",
+   "clickable": true,
+   "x": 165,
+   "y": 2118,
+   "w": 107,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": ",",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 213,
+   "y": 2140,
+   "w": 11,
+   "h": 87,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Emoji button",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_switch_to_next_language",
+   "clickable": true,
+   "x": 272,
+   "y": 2118,
+   "w": 107,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 294,
+   "y": 2149,
+   "w": 63,
+   "h": 63,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "Space",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_space",
+   "clickable": true,
+   "x": 379,
+   "y": 2118,
+   "w": 428,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 386,
+   "y": 2118,
+   "w": 414,
+   "h": 125,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Period",
+   "id": "com.google.android.inputmethod.latin:id/A08",
+   "clickable": true,
+   "x": 807,
+   "y": 2118,
+   "w": 107,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": ".",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 856,
+   "y": 2140,
+   "w": 9,
+   "h": 87,
+   "class": "TextView"
+  },
+  {
+   "text": "",
+   "desc": "Done",
+   "id": "com.google.android.inputmethod.latin:id/key_pos_ime_action",
+   "clickable": true,
+   "x": 914,
+   "y": 2118,
+   "w": 161,
+   "h": 156,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "com.google.android.inputmethod.latin:id/0_resource_name_obfuscated",
+   "clickable": false,
+   "x": 956,
+   "y": 2141,
+   "w": 79,
+   "h": 79,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_navigation_bar_view",
+   "clickable": false,
+   "x": 0,
+   "y": 2274,
+   "w": 1080,
+   "h": 126,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_nav_inflater",
+   "clickable": false,
+   "x": 0,
+   "y": 2274,
+   "w": 1080,
+   "h": 126,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_nav_horizontal",
+   "clickable": false,
+   "x": 0,
+   "y": 2274,
+   "w": 1080,
+   "h": 126,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_nav_buttons",
+   "clickable": false,
+   "x": 21,
+   "y": 2274,
+   "w": 1038,
+   "h": 126,
+   "class": "FrameLayout"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_nav_ends_group",
+   "clickable": false,
+   "x": 21,
+   "y": 2274,
+   "w": 1038,
+   "h": 126,
+   "class": "LinearLayout"
+  },
+  {
+   "text": "",
+   "desc": "Back",
+   "id": "android:id/input_method_nav_back",
+   "clickable": true,
+   "x": 21,
+   "y": 2274,
+   "w": 183,
+   "h": 126,
+   "class": "ImageView"
+  },
+  {
+   "text": "",
+   "desc": "",
+   "id": "android:id/input_method_nav_center_group",
+   "clickable": false,
+   "x": 445,
+   "y": 2274,
+   "w": 189,
+   "h": 126,
+   "class": "LinearLayout"
+  }
+ ],
+ "state": {
+  "package": "com.spendly.android.debug",
+  "activity": null,
+  "visible_interactives": [
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     404,
+     975,
+     572
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Show password",
+    "text": null,
+    "bounds": [
+     849,
+     646,
+     975,
+     772
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     614,
+     975,
+     835
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": "XZ",
+    "bounds": [
+     105,
+     877,
+     975,
+     1045
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "row",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     1108,
+     975,
+     1234
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     589,
+     1339,
+     780,
+     1465
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": "key_pos_header_access_points_menu",
+    "label": "Open features menu",
+    "text": null,
+    "bounds": [
+     5,
+     1517,
+     115,
+     1633
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": "XZ",
+    "text": null,
+    "bounds": [
+     115,
+     1517,
+     387,
+     1633
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": "XQZ",
+    "text": null,
+    "bounds": [
+     387,
+     1517,
+     693,
+     1633
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": "ZZ",
+    "text": null,
+    "bounds": [
+     693,
+     1517,
+     965,
+     1633
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": "key_pos_header_power_key",
+    "label": "Use voice typing",
+    "text": null,
+    "bounds": [
+     965,
+     1517,
+     1075,
+     1633
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D01",
+    "label": "q",
+    "text": null,
+    "bounds": [
+     5,
+     1654,
+     112,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D02",
+    "label": "w",
+    "text": null,
+    "bounds": [
+     112,
+     1654,
+     219,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D03",
+    "label": "e",
+    "text": null,
+    "bounds": [
+     219,
+     1654,
+     326,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D04",
+    "label": "r",
+    "text": null,
+    "bounds": [
+     326,
+     1654,
+     433,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D05",
+    "label": "t",
+    "text": null,
+    "bounds": [
+     433,
+     1654,
+     540,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D06",
+    "label": "y",
+    "text": null,
+    "bounds": [
+     540,
+     1654,
+     647,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D07",
+    "label": "u",
+    "text": null,
+    "bounds": [
+     647,
+     1654,
+     754,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D08",
+    "label": "i",
+    "text": null,
+    "bounds": [
+     754,
+     1654,
+     861,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D09",
+    "label": "o",
+    "text": null,
+    "bounds": [
+     861,
+     1654,
+     968,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D10",
+    "label": "p",
+    "text": null,
+    "bounds": [
+     968,
+     1654,
+     1075,
+     1808
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C01",
+    "label": "a",
+    "text": null,
+    "bounds": [
+     5,
+     1808,
+     165,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C02",
+    "label": "s",
+    "text": null,
+    "bounds": [
+     165,
+     1808,
+     272,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C03",
+    "label": "d",
+    "text": null,
+    "bounds": [
+     272,
+     1808,
+     379,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C04",
+    "label": "f",
+    "text": null,
+    "bounds": [
+     379,
+     1808,
+     486,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C05",
+    "label": "g",
+    "text": null,
+    "bounds": [
+     486,
+     1808,
+     593,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C06",
+    "label": "h",
+    "text": null,
+    "bounds": [
+     593,
+     1808,
+     700,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C07",
+    "label": "j",
+    "text": null,
+    "bounds": [
+     700,
+     1808,
+     807,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C08",
+    "label": "k",
+    "text": null,
+    "bounds": [
+     807,
+     1808,
+     914,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C09",
+    "label": "l",
+    "text": null,
+    "bounds": [
+     914,
+     1808,
+     1075,
+     1963
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_shift",
+    "label": "Shift",
+    "text": null,
+    "bounds": [
+     5,
+     1963,
+     165,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B01",
+    "label": "z",
+    "text": null,
+    "bounds": [
+     165,
+     1963,
+     272,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B02",
+    "label": "x",
+    "text": null,
+    "bounds": [
+     272,
+     1963,
+     379,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B03",
+    "label": "c",
+    "text": null,
+    "bounds": [
+     379,
+     1963,
+     486,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B04",
+    "label": "v",
+    "text": null,
+    "bounds": [
+     486,
+     1963,
+     593,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B05",
+    "label": "b",
+    "text": null,
+    "bounds": [
+     593,
+     1963,
+     700,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B06",
+    "label": "n",
+    "text": null,
+    "bounds": [
+     700,
+     1963,
+     807,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B07",
+    "label": "m",
+    "text": null,
+    "bounds": [
+     807,
+     1963,
+     914,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_del",
+    "label": "Delete",
+    "text": null,
+    "bounds": [
+     914,
+     1963,
+     1075,
+     2118
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_switch_to_symbol",
+    "label": "Symbol keyboard",
+    "text": null,
+    "bounds": [
+     5,
+     2118,
+     165,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "A02",
+    "label": ",",
+    "text": null,
+    "bounds": [
+     165,
+     2118,
+     272,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_switch_to_next_language",
+    "label": "Emoji button",
+    "text": null,
+    "bounds": [
+     272,
+     2118,
+     379,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_space",
+    "label": "Space",
+    "text": null,
+    "bounds": [
+     379,
+     2118,
+     807,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "A08",
+    "label": "Period",
+    "text": null,
+    "bounds": [
+     807,
+     2118,
+     914,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_ime_action",
+    "label": "Done",
+    "text": null,
+    "bounds": [
+     914,
+     2118,
+     1075,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "image",
+    "id": "input_method_nav_back",
+    "label": "Back",
+    "text": null,
+    "bounds": [
+     21,
+     2274,
+     204,
+     2400
+    ],
+    "clickable": true,
+    "selected": false
+   }
+  ],
+  "visible_text": [
+   "Create your Spendly account",
+   "Email",
+   "Password",
+   "At least 8 characters.",
+   "Currency",
+   "Create account",
+   "Have an account?",
+   "Sign in",
+   "8:57",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "0"
+  ],
+  "screen_fingerprint": "26c4f467a1c3",
+  "top_bar": {
+   "title": null,
+   "has_back": true,
+   "actions": []
+  },
+  "modal": null,
+  "keyboard": true,
+  "scroll": {
+   "can_scroll_vertical": false,
+   "at_top": true,
+   "at_bottom": true
+  },
+  "selected_tab": null
+ },
+ "delta": {
+  "screen_changed": false,
+  "screen_fingerprint_before": "26c4f467a1c3",
+  "screen_fingerprint_after": "26c4f467a1c3",
+  "added_interactives": [],
+  "removed_interactives": [],
+  "modal_opened": null,
+  "modal_closed": null,
+  "keyboard_opened": false,
+  "keyboard_closed": false,
+  "scroll_position_changed": false
+ }
+}
