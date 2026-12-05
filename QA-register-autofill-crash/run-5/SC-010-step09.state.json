@@ -1,0 +1,808 @@
+{
+ "platform": "android",
+ "scenario": "SC-010",
+ "step": 9,
+ "fingerprint": "56023ee266dd",
+ "captured_at": 1796478901.9084191,
+ "state": {
+  "package": "com.spendly.android.debug",
+  "activity": null,
+  "visible_interactives": [
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     404,
+     975,
+     572
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Hide password",
+    "text": null,
+    "bounds": [
+     849,
+     646,
+     975,
+     772
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": "abc123",
+    "bounds": [
+     105,
+     614,
+     975,
+     835
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     877,
+     975,
+     1045
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "row",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     1108,
+     975,
+     1234
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     589,
+     1339,
+     780,
+     1465
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": "key_pos_header_access_points_menu",
+    "label": "Open features menu",
+    "text": null,
+    "bounds": [
+     5,
+     1428,
+     115,
+     1544
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Clipboard",
+    "text": null,
+    "bounds": [
+     216,
+     1428,
+     384,
+     1544
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Translate, This text field does not support translate",
+    "text": null,
+    "bounds": [
+     456,
+     1428,
+     624,
+     1544
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Settings",
+    "text": null,
+    "bounds": [
+     696,
+     1428,
+     864,
+     1544
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": "key_pos_header_power_key",
+    "label": "Use voice typing, Voice input not supported here",
+    "text": null,
+    "bounds": [
+     965,
+     1428,
+     1075,
+     1544
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E01",
+    "label": "1",
+    "text": null,
+    "bounds": [
+     5,
+     1565,
+     112,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E02",
+    "label": "2",
+    "text": null,
+    "bounds": [
+     112,
+     1565,
+     219,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E03",
+    "label": "3",
+    "text": null,
+    "bounds": [
+     219,
+     1565,
+     326,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E04",
+    "label": "4",
+    "text": null,
+    "bounds": [
+     326,
+     1565,
+     433,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E05",
+    "label": "5",
+    "text": null,
+    "bounds": [
+     433,
+     1565,
+     540,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E06",
+    "label": "6",
+    "text": null,
+    "bounds": [
+     540,
+     1565,
+     647,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E07",
+    "label": "7",
+    "text": null,
+    "bounds": [
+     647,
+     1565,
+     754,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E08",
+    "label": "8",
+    "text": null,
+    "bounds": [
+     754,
+     1565,
+     861,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E09",
+    "label": "9",
+    "text": null,
+    "bounds": [
+     861,
+     1565,
+     968,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "E10",
+    "label": "0",
+    "text": null,
+    "bounds": [
+     968,
+     1565,
+     1075,
+     1696
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D01",
+    "label": "q",
+    "text": null,
+    "bounds": [
+     5,
+     1696,
+     112,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D02",
+    "label": "w",
+    "text": null,
+    "bounds": [
+     112,
+     1696,
+     219,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D03",
+    "label": "e",
+    "text": null,
+    "bounds": [
+     219,
+     1696,
+     326,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D04",
+    "label": "r",
+    "text": null,
+    "bounds": [
+     326,
+     1696,
+     433,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D05",
+    "label": "t",
+    "text": null,
+    "bounds": [
+     433,
+     1696,
+     540,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D06",
+    "label": "y",
+    "text": null,
+    "bounds": [
+     540,
+     1696,
+     647,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D07",
+    "label": "u",
+    "text": null,
+    "bounds": [
+     647,
+     1696,
+     754,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D08",
+    "label": "i",
+    "text": null,
+    "bounds": [
+     754,
+     1696,
+     861,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D09",
+    "label": "o",
+    "text": null,
+    "bounds": [
+     861,
+     1696,
+     968,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "D10",
+    "label": "p",
+    "text": null,
+    "bounds": [
+     968,
+     1696,
+     1075,
+     1837
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C01",
+    "label": "a",
+    "text": null,
+    "bounds": [
+     5,
+     1837,
+     165,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C02",
+    "label": "s",
+    "text": null,
+    "bounds": [
+     165,
+     1837,
+     272,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C03",
+    "label": "d",
+    "text": null,
+    "bounds": [
+     272,
+     1837,
+     379,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C04",
+    "label": "f",
+    "text": null,
+    "bounds": [
+     379,
+     1837,
+     486,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C05",
+    "label": "g",
+    "text": null,
+    "bounds": [
+     486,
+     1837,
+     593,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C06",
+    "label": "h",
+    "text": null,
+    "bounds": [
+     593,
+     1837,
+     700,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C07",
+    "label": "j",
+    "text": null,
+    "bounds": [
+     700,
+     1837,
+     807,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C08",
+    "label": "k",
+    "text": null,
+    "bounds": [
+     807,
+     1837,
+     914,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "C09",
+    "label": "l",
+    "text": null,
+    "bounds": [
+     914,
+     1837,
+     1075,
+     1978
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_shift",
+    "label": "Shift",
+    "text": null,
+    "bounds": [
+     5,
+     1978,
+     165,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B01",
+    "label": "z",
+    "text": null,
+    "bounds": [
+     165,
+     1978,
+     272,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B02",
+    "label": "x",
+    "text": null,
+    "bounds": [
+     272,
+     1978,
+     379,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B03",
+    "label": "c",
+    "text": null,
+    "bounds": [
+     379,
+     1978,
+     486,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B04",
+    "label": "v",
+    "text": null,
+    "bounds": [
+     486,
+     1978,
+     593,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B05",
+    "label": "b",
+    "text": null,
+    "bounds": [
+     593,
+     1978,
+     700,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B06",
+    "label": "n",
+    "text": null,
+    "bounds": [
+     700,
+     1978,
+     807,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "B07",
+    "label": "m",
+    "text": null,
+    "bounds": [
+     807,
+     1978,
+     914,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_del",
+    "label": "Delete",
+    "text": null,
+    "bounds": [
+     914,
+     1978,
+     1075,
+     2119
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_switch_to_symbol",
+    "label": "Symbol keyboard",
+    "text": null,
+    "bounds": [
+     5,
+     2119,
+     165,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "A02",
+    "label": ",",
+    "text": null,
+    "bounds": [
+     165,
+     2119,
+     272,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_space",
+    "label": "Space",
+    "text": null,
+    "bounds": [
+     272,
+     2119,
+     807,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "A08",
+    "label": "Period",
+    "text": null,
+    "bounds": [
+     807,
+     2119,
+     914,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": "key_pos_ime_action",
+    "label": "Next",
+    "text": null,
+    "bounds": [
+     914,
+     2119,
+     1075,
+     2274
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "image",
+    "id": "input_method_nav_back",
+    "label": "Back",
+    "text": null,
+    "bounds": [
+     21,
+     2274,
+     204,
+     2400
+    ],
+    "clickable": true,
+    "selected": false
+   }
+  ],
+  "visible_text": [
+   "2:55",
+   "Create your Spendly account",
+   "Email",
+   "Password",
+   "At least 8 characters.",
+   "Currency",
+   "Create account",
+   "Have an account?",
+   "Sign in"
+  ],
+  "screen_fingerprint": "56023ee266dd",
+  "top_bar": {
+   "title": null,
+   "has_back": true,
+   "actions": []
+  },
+  "modal": null,
+  "keyboard": true,
+  "scroll": {
+   "can_scroll_vertical": false,
+   "at_top": true,
+   "at_bottom": true
+  },
+  "selected_tab": null
+ }
+}

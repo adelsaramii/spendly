@@ -1,0 +1,231 @@
+{
+ "platform": "android",
+ "scenario": "SC-016",
+ "step": 5,
+ "fingerprint": "49d8f84ec15b",
+ "captured_at": 1796478571.91344,
+ "state": {
+  "package": "com.spendly.android.debug",
+  "activity": null,
+  "visible_interactives": [
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     404,
+     975,
+     572
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Show password",
+    "text": null,
+    "bounds": [
+     849,
+     646,
+     975,
+     772
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     614,
+     975,
+     835
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     877,
+     975,
+     1045
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "row",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     1108,
+     975,
+     1234
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     589,
+     1339,
+     780,
+     1465
+    ],
+    "clickable": true,
+    "selected": false
+   }
+  ],
+  "visible_text": [
+   "2:49",
+   "Create your Spendly account",
+   "Email",
+   "Password",
+   "At least 8 characters.",
+   "Currency",
+   "Create account",
+   "Have an account?",
+   "Sign in"
+  ],
+  "screen_fingerprint": "49d8f84ec15b",
+  "top_bar": {
+   "title": null,
+   "has_back": false,
+   "actions": []
+  },
+  "modal": null,
+  "keyboard": false,
+  "scroll": {
+   "can_scroll_vertical": false,
+   "at_top": true,
+   "at_bottom": true
+  },
+  "selected_tab": null,
+  "elements": [
+   {
+    "text": "2:49",
+    "class": "TextView",
+    "x": 11,
+    "y": 39,
+    "w": 70,
+    "h": 43
+   },
+   {
+    "desc": "Battery 100 percent.",
+    "class": "View",
+    "x": 933,
+    "y": 40,
+    "w": 68,
+    "h": 39
+   },
+   {
+    "text": "Create your Spendly account",
+    "desc": "Create your Spendly account",
+    "class": "TextView",
+    "x": 82,
+    "y": 205,
+    "w": 917,
+    "h": 73
+   },
+   {
+    "text": "Email",
+    "class": "TextView",
+    "x": 147,
+    "y": 470,
+    "w": 104,
+    "h": 58
+   },
+   {
+    "text": "Password",
+    "class": "TextView",
+    "x": 147,
+    "y": 680,
+    "w": 188,
+    "h": 58
+   },
+   {
+    "desc": "Show password",
+    "class": "Button",
+    "clickable": true,
+    "x": 849,
+    "y": 646,
+    "w": 126,
+    "h": 126
+   },
+   {
+    "text": "At least 8 characters.",
+    "class": "TextView",
+    "x": 147,
+    "y": 793,
+    "w": 315,
+    "h": 42
+   },
+   {
+    "desc": "Expand currency menu",
+    "class": "View",
+    "x": 105,
+    "y": 877,
+    "w": 870,
+    "h": 168
+   },
+   {
+    "text": "Currency",
+    "class": "TextView",
+    "x": 147,
+    "y": 943,
+    "w": 165,
+    "h": 58
+   },
+   {
+    "desc": "Create account",
+    "class": "View",
+    "x": 105,
+    "y": 1108,
+    "w": 870,
+    "h": 126
+   },
+   {
+    "text": "Create account",
+    "class": "TextView",
+    "x": 397,
+    "y": 1142,
+    "w": 286,
+    "h": 58
+   },
+   {
+    "text": "Have an account?",
+    "class": "TextView",
+    "x": 301,
+    "y": 1381,
+    "w": 288,
+    "h": 43
+   },
+   {
+    "text": "Sign in",
+    "class": "TextView",
+    "x": 621,
+    "y": 1373,
+    "w": 127,
+    "h": 58
+   }
+  ],
+  "elements_reason": "claim 'Expand currency menu' not in state"
+ }
+}

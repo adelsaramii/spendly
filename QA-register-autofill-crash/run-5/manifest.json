@@ -1,8 +1,8 @@
 {
   "task": "QA-register-autofill-crash",
   "commit": "b1314cc6a4d84b0adf7a61ed02a062022a9be52e",
-  "generated_at": "2026-12-05T11:36:20Z",
-  "manifest_sha256": "142f0ac3ac9ec07cb7dc8bf29f92a612f9a40641583c1643a72dcb67346a5966",
+  "generated_at": "2026-12-05T13:55:44Z",
+  "manifest_sha256": "d4aedf27021eae32454d33c143298b121165c96454c061f429abda7d5f6f2162",
   "base_commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
   "files": [
     {
@@ -313,20 +313,56 @@
     },
     {
       "name": "SC-010-flow.mp4",
-      "sha256": "4f60292b4128f792053fc68a66b24d70db1a0b67d848899ead72b7589c5b7001",
-      "bytes": 1183020,
-      "captured_at": "2026-12-05T07:25:22Z",
+      "sha256": "f0650f759072ffe166a4b5ccf2cd78a7e5783838b249df2474d054f171fcafee",
+      "bytes": 1120915,
+      "captured_at": "2026-12-05T13:55:29Z",
       "scenario": "SC-010",
       "step": null,
       "target": "pr"
     },
     {
+      "name": "SC-010-step02.state.json",
+      "sha256": "17083b54a0a65a4b32690977d702b0f572cb9a1630cd5d1887ab800eb6a9465b",
+      "bytes": 10035,
+      "captured_at": "2026-12-05T13:54:24Z",
+      "scenario": "SC-010",
+      "step": 2,
+      "target": "pr"
+    },
+    {
+      "name": "SC-010-step04.state.json",
+      "sha256": "8bc7b92ad6ea0907ee16ad5417a720093fc4817df7e35550a0eb2c9ab2005100",
+      "bytes": 1875,
+      "captured_at": "2026-12-05T13:54:40Z",
+      "scenario": "SC-010",
+      "step": 4,
+      "target": "pr"
+    },
+    {
+      "name": "SC-010-step09.state.json",
+      "sha256": "c779cf2e6e79d317e1d58ae799f8119d30f2100657bbe088f2c77d7c9255a126",
+      "bytes": 11767,
+      "captured_at": "2026-12-05T13:55:01Z",
+      "scenario": "SC-010",
+      "step": 9,
+      "target": "pr"
+    },
+    {
       "name": "SC-010-step10-SC-010-register-password-visible.png",
-      "sha256": "1dec5996f208c9b9e7d1a00c9effe588972089c8d1880275a07a5f0d4d41b34a",
-      "bytes": 145335,
-      "captured_at": "2026-12-05T07:24:48Z",
+      "sha256": "5cda9dc1b091acf1d0d8e0ff0a1adeaaab7cbfcf165450650fdf75f9f2c66ce2",
+      "bytes": 145163,
+      "captured_at": "2026-12-05T13:55:03Z",
       "scenario": "SC-010",
       "step": 10,
+      "target": "pr"
+    },
+    {
+      "name": "SC-010-step15.state.json",
+      "sha256": "b8d3c69c138acc1b49aa54a898af90cd221b16664ae75bcd1de4a4666d97c352",
+      "bytes": 10036,
+      "captured_at": "2026-12-05T13:55:28Z",
+      "scenario": "SC-010",
+      "step": 15,
       "target": "pr"
     },
     {
@@ -484,20 +520,56 @@
     },
     {
       "name": "SC-016-flow.mp4",
-      "sha256": "4f13b3af795447a259114c2fa76d860668150da8df801abc39f859c2fe8a672b",
-      "bytes": 827228,
-      "captured_at": "2026-12-05T07:34:20Z",
+      "sha256": "e7ba9b534082850957518902c71f43db10510361aaf697a419113572b4a2ef88",
+      "bytes": 979945,
+      "captured_at": "2026-12-05T13:49:49Z",
       "scenario": "SC-016",
       "step": null,
       "target": "pr"
     },
     {
+      "name": "SC-016-step02.state.json",
+      "sha256": "2497706d888e8a43b421634c6af12b0d38651f3b1803284296f03b59b4925c42",
+      "bytes": 10035,
+      "captured_at": "2026-12-05T13:49:21Z",
+      "scenario": "SC-016",
+      "step": 2,
+      "target": "pr"
+    },
+    {
+      "name": "SC-016-step04.state.json",
+      "sha256": "429c8be50ea9215b46723abcf4cfec824b6a006d6c9cf185715a85e2954d62cc",
+      "bytes": 1875,
+      "captured_at": "2026-12-05T13:49:30Z",
+      "scenario": "SC-016",
+      "step": 4,
+      "target": "pr"
+    },
+    {
+      "name": "SC-016-step05.state.json",
+      "sha256": "cfa9e1968ced37809f0abc49faff0b1a86184058cd653e02218804bfb94a2227",
+      "bytes": 3569,
+      "captured_at": "2026-12-05T13:49:31Z",
+      "scenario": "SC-016",
+      "step": 5,
+      "target": "pr"
+    },
+    {
       "name": "SC-016-step09-SC-016-register-a11y-labels.png",
-      "sha256": "8d9de22b4b923d2a668d50949adc34df449022766c299dc74e48ca5e4e9bd5bc",
-      "bytes": 77073,
-      "captured_at": "2026-12-05T07:34:09Z",
+      "sha256": "69dd94bf5e2f8797bc997b6d67c5e77f8c4f93a560ab6590210182e0edffb69e",
+      "bytes": 76786,
+      "captured_at": "2026-12-05T13:49:37Z",
       "scenario": "SC-016",
       "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-016-step11.state.json",
+      "sha256": "fe28768445198ad6ab3063f3e1ccfb30a5f37a6d907f2fdb37de52be7d361b03",
+      "bytes": 10037,
+      "captured_at": "2026-12-05T13:49:47Z",
+      "scenario": "SC-016",
+      "step": 11,
       "target": "pr"
     },
     {

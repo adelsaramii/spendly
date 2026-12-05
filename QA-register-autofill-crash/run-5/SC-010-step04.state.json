@@ -1,0 +1,122 @@
+{
+ "platform": "android",
+ "scenario": "SC-010",
+ "step": 4,
+ "fingerprint": "c8064a6ad6b2",
+ "captured_at": 1796478880.007689,
+ "state": {
+  "package": "com.spendly.android.debug",
+  "activity": null,
+  "visible_interactives": [
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     404,
+     975,
+     572
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "button",
+    "id": null,
+    "label": "Show password",
+    "text": null,
+    "bounds": [
+     849,
+     646,
+     975,
+     772
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     614,
+     975,
+     835
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "input",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     877,
+     975,
+     1045
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "row",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     105,
+     1108,
+     975,
+     1234
+    ],
+    "clickable": true,
+    "selected": false
+   },
+   {
+    "type": "unknown",
+    "id": null,
+    "label": null,
+    "text": null,
+    "bounds": [
+     589,
+     1339,
+     780,
+     1465
+    ],
+    "clickable": true,
+    "selected": false
+   }
+  ],
+  "visible_text": [
+   "2:54",
+   "Create your Spendly account",
+   "Email",
+   "Password",
+   "At least 8 characters.",
+   "Currency",
+   "Create account",
+   "Have an account?",
+   "Sign in"
+  ],
+  "screen_fingerprint": "c8064a6ad6b2",
+  "top_bar": {
+   "title": null,
+   "has_back": false,
+   "actions": []
+  },
+  "modal": null,
+  "keyboard": false,
+  "scroll": {
+   "can_scroll_vertical": false,
+   "at_top": true,
+   "at_bottom": true
+  },
+  "selected_tab": null
+ }
+}
