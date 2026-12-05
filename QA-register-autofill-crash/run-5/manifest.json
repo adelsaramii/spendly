@@ -1,0 +1,540 @@
+{
+  "task": "QA-register-autofill-crash",
+  "commit": "b1314cc6a4d84b0adf7a61ed02a062022a9be52e",
+  "generated_at": "2026-12-05T07:34:38Z",
+  "manifest_sha256": "8bef00895eba25403eb61d68764f2355cadec34bc2eb3d1e9615682a6100b1f3",
+  "base_commit": "4c8b9e5ee42c523841931a2aebc6fa67b63d0f56",
+  "files": [
+    {
+      "name": "SC-001-flow.mp4",
+      "sha256": "2b13b0333886d4b2757be0e1fc55afc0df4628caff0d3956d85a628c72344713",
+      "bytes": 993085,
+      "captured_at": "2026-12-05T07:06:39Z",
+      "scenario": "SC-001",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-001-step05-evidence.png",
+      "sha256": "9c3bab02385cd6bf160154320b098f780b5f7a5f53397ad8013383441f5a5fe8",
+      "bytes": 139852,
+      "captured_at": "2026-12-05T07:05:53Z",
+      "scenario": "SC-001",
+      "step": 5,
+      "target": "pr"
+    },
+    {
+      "name": "SC-001-step06-evidence.png",
+      "sha256": "efc08aeebfe5265707b8f1dc8045aa10b68f98bc64652f4dabdd418dbedcb7d5",
+      "bytes": 139988,
+      "captured_at": "2026-12-05T07:06:05Z",
+      "scenario": "SC-001",
+      "step": 6,
+      "target": "pr"
+    },
+    {
+      "name": "SC-001-step07-SC-001-register-email-focused-alive.png",
+      "sha256": "5dc092f1aa4fb74e7ea7b7e5402f6155e29b5a929eb39dfcef0a86eda26f5ac0",
+      "bytes": 139917,
+      "captured_at": "2026-12-05T07:06:07Z",
+      "scenario": "SC-001",
+      "step": 7,
+      "target": "pr"
+    },
+    {
+      "name": "SC-002-flow.mp4",
+      "sha256": "512f5f9075b8b820ffcfc77808f794f593a66987c45cca30adccd7bcf2740505",
+      "bytes": 1114092,
+      "captured_at": "2026-12-05T07:08:31Z",
+      "scenario": "SC-002",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-002-step05-evidence.png",
+      "sha256": "d967750fcdd75f8b9a03aa640d7b6dd70202513645b0370b85bd52fc4b916064",
+      "bytes": 141630,
+      "captured_at": "2026-12-05T07:07:49Z",
+      "scenario": "SC-002",
+      "step": 5,
+      "target": "pr"
+    },
+    {
+      "name": "SC-002-step06-evidence.png",
+      "sha256": "a8766fdb68d331e7b31298b58b6ce7772af4ef9ccb44e57528e1d3927308cd01",
+      "bytes": 141597,
+      "captured_at": "2026-12-05T07:07:59Z",
+      "scenario": "SC-002",
+      "step": 6,
+      "target": "pr"
+    },
+    {
+      "name": "SC-002-step07-SC-002-register-password-focused-alive.png",
+      "sha256": "bedd0428683d8dcb5f45428fb68c2f83a233c8cad701ee42dbfcc186e8195011",
+      "bytes": 141358,
+      "captured_at": "2026-12-05T07:08:02Z",
+      "scenario": "SC-002",
+      "step": 7,
+      "target": "pr"
+    },
+    {
+      "name": "SC-003-flow.mp4",
+      "sha256": "f87eb49afc5459f1a34f335b9073e847315c0cb2e2c20dcef97d8c196007890c",
+      "bytes": 902996,
+      "captured_at": "2026-12-05T07:09:48Z",
+      "scenario": "SC-003",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-003-step05-evidence.png",
+      "sha256": "8bc6d1461e5fdb67358f8a41924c7c708fc129eb2500f4e3b8a2c51c70583fce",
+      "bytes": 77321,
+      "captured_at": "2026-12-05T07:09:31Z",
+      "scenario": "SC-003",
+      "step": 5,
+      "target": "pr"
+    },
+    {
+      "name": "SC-003-step06-SC-003-register-untouched-no-currency-er.png",
+      "sha256": "8bc6d1461e5fdb67358f8a41924c7c708fc129eb2500f4e3b8a2c51c70583fce",
+      "bytes": 77321,
+      "captured_at": "2026-12-05T07:09:33Z",
+      "scenario": "SC-003",
+      "step": 6,
+      "target": "pr"
+    },
+    {
+      "name": "SC-004-flow.mp4",
+      "sha256": "7411ceb26b7aadf37dfe21866f6c479a5af3f858bc4310e60cb97aea2955f749",
+      "bytes": 1063760,
+      "captured_at": "2026-12-05T07:12:00Z",
+      "scenario": "SC-004",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-004-step05-evidence.png",
+      "sha256": "0586e7a9117c32cee54796b417454bc84bd9fd5454aea62c83f1df7bf0a40208",
+      "bytes": 123999,
+      "captured_at": "2026-12-05T07:11:00Z",
+      "scenario": "SC-004",
+      "step": 5,
+      "target": "pr"
+    },
+    {
+      "name": "SC-004-step06-evidence.png",
+      "sha256": "a71ed8652e7f5ccffd5f18a6ceca1f340cc69f904982f78818d3b315dd973de0",
+      "bytes": 123312,
+      "captured_at": "2026-12-05T07:11:10Z",
+      "scenario": "SC-004",
+      "step": 6,
+      "target": "pr"
+    },
+    {
+      "name": "SC-004-step07-SC-004-forgotpw-email-focused-alive.png",
+      "sha256": "a4bca8bf461f26444765888b68f221c8f0ee475d650535c428bcb5b835b3c653",
+      "bytes": 123278,
+      "captured_at": "2026-12-05T07:11:12Z",
+      "scenario": "SC-004",
+      "step": 7,
+      "target": "pr"
+    },
+    {
+      "name": "SC-005-flow.mp4",
+      "sha256": "2cf2d2bd250473f8ebfd4d15df0a6ede22a1bfaeb08ad5b2db62b2297a626006",
+      "bytes": 1280197,
+      "captured_at": "2026-12-05T07:14:13Z",
+      "scenario": "SC-005",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-005-step12-SC-005-currency-blur-error-shown.png",
+      "sha256": "c57b57fd2cd86c41a6c3e6a715b0448a9e5f960562146af422810676fab899f6",
+      "bytes": 146538,
+      "captured_at": "2026-12-05T07:13:42Z",
+      "scenario": "SC-005",
+      "step": 12,
+      "target": "pr"
+    },
+    {
+      "name": "SC-005-step13-evidence.png",
+      "sha256": "c57b57fd2cd86c41a6c3e6a715b0448a9e5f960562146af422810676fab899f6",
+      "bytes": 146538,
+      "captured_at": "2026-12-05T07:13:46Z",
+      "scenario": "SC-005",
+      "step": 13,
+      "target": "pr"
+    },
+    {
+      "name": "SC-006-flow.mp4",
+      "sha256": "d8b1623c23651f82d0bcff7f356483af71f92c18292aa05f2e572fff327a7943",
+      "bytes": 1211539,
+      "captured_at": "2026-12-05T07:16:22Z",
+      "scenario": "SC-006",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-006-step08-evidence.png",
+      "sha256": "ec4441443c950fcb601ed3c29d4e4a3e6a3f22d6085b12638c4aeebf267771b9",
+      "bytes": 140739,
+      "captured_at": "2026-12-05T07:15:51Z",
+      "scenario": "SC-006",
+      "step": 8,
+      "target": "pr"
+    },
+    {
+      "name": "SC-006-step10-SC-006-currency-usd-selected-no-error.png",
+      "sha256": "ec4441443c950fcb601ed3c29d4e4a3e6a3f22d6085b12638c4aeebf267771b9",
+      "bytes": 140739,
+      "captured_at": "2026-12-05T07:15:56Z",
+      "scenario": "SC-006",
+      "step": 10,
+      "target": "pr"
+    },
+    {
+      "name": "SC-007-flow.mp4",
+      "sha256": "7d3fb51377e1c4e0bb11bd79df79172ed58147974c2b64cc376c3c94f55d7ceb",
+      "bytes": 1322219,
+      "captured_at": "2026-12-05T07:18:40Z",
+      "scenario": "SC-007",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-007-step09-SC-007-currency-invalid-code-snapback.png",
+      "sha256": "8a175c0bcb6286d7f0b37a46b266d41e32b7f518523c6be153f476b56bf84b79",
+      "bytes": 136091,
+      "captured_at": "2026-12-05T07:18:08Z",
+      "scenario": "SC-007",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-007-step11-evidence.png",
+      "sha256": "33881c456da457cbbbd43fdcf2d0eb3b62ea9056536ca17303f2e56f32610c59",
+      "bytes": 136112,
+      "captured_at": "2026-12-05T07:18:18Z",
+      "scenario": "SC-007",
+      "step": 11,
+      "target": "pr"
+    },
+    {
+      "name": "SC-007-step14-fail.png",
+      "sha256": "16984a6d520db9cc3ab4cbd2311750390eb7a79ea7f3def60b515da0e4e02b0d",
+      "bytes": 77540,
+      "captured_at": "2026-12-05T07:18:39Z",
+      "scenario": "SC-007",
+      "step": 14,
+      "target": "pr"
+    },
+    {
+      "name": "SC-008-flow.mp4",
+      "sha256": "b2f260b8092d46d727e673da4b52c1826800723bad4ab0fe39a6437fe4f05ea5",
+      "bytes": 1109869,
+      "captured_at": "2026-12-05T07:21:03Z",
+      "scenario": "SC-008",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-008-step09-SC-008-register-email-invalid-error.png",
+      "sha256": "be270be975ef8e8fbf41e502ecd599a6c89d00831ba03fc0f660b39b9755a33a",
+      "bytes": 142641,
+      "captured_at": "2026-12-05T07:20:23Z",
+      "scenario": "SC-008",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-008-step10-evidence.png",
+      "sha256": "4d58d26fc2a07f832e3b3d545bf24280179fff8b8f49a68c7e756c2a1457c5e0",
+      "bytes": 142599,
+      "captured_at": "2026-12-05T07:20:29Z",
+      "scenario": "SC-008",
+      "step": 10,
+      "target": "pr"
+    },
+    {
+      "name": "SC-008-step14-fail.png",
+      "sha256": "3d1f9b78c9362e7eefefe069b45c61a37203b832a38dc895370d2b8e32d2dabb",
+      "bytes": 142052,
+      "captured_at": "2026-12-05T07:21:01Z",
+      "scenario": "SC-008",
+      "step": 14,
+      "target": "pr"
+    },
+    {
+      "name": "SC-009-flow.mp4",
+      "sha256": "26d0fc4abd3a8677d41985c021a7fe20b61771e16b515571daf9ce9e97a501f8",
+      "bytes": 1234136,
+      "captured_at": "2026-12-05T07:23:11Z",
+      "scenario": "SC-009",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-009-step08-SC-009-register-password-too-short-error.png",
+      "sha256": "6a80b11d8344bc8493d0818929d1922f9b0e091ada65e070c162a8d9c8f78697",
+      "bytes": 140897,
+      "captured_at": "2026-12-05T07:22:41Z",
+      "scenario": "SC-009",
+      "step": 8,
+      "target": "pr"
+    },
+    {
+      "name": "SC-009-step09-evidence.png",
+      "sha256": "5345b4d91c17827d1dfe58211cbe98f14c062315b09f3d8003a9cada0465006c",
+      "bytes": 140949,
+      "captured_at": "2026-12-05T07:22:46Z",
+      "scenario": "SC-009",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-010-flow.mp4",
+      "sha256": "4f60292b4128f792053fc68a66b24d70db1a0b67d848899ead72b7589c5b7001",
+      "bytes": 1183020,
+      "captured_at": "2026-12-05T07:25:22Z",
+      "scenario": "SC-010",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-010-step10-SC-010-register-password-visible.png",
+      "sha256": "1dec5996f208c9b9e7d1a00c9effe588972089c8d1880275a07a5f0d4d41b34a",
+      "bytes": 145335,
+      "captured_at": "2026-12-05T07:24:48Z",
+      "scenario": "SC-010",
+      "step": 10,
+      "target": "pr"
+    },
+    {
+      "name": "SC-011-flow.mp4",
+      "sha256": "b0f59b76824851a16e7b3a05a83dee302647253f62fc577405de6f94cccd54a1",
+      "bytes": 1051324,
+      "captured_at": "2026-12-05T07:26:33Z",
+      "scenario": "SC-011",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-011-step07-SC-011-register-empty-submit-errors.png",
+      "sha256": "169e46096f529cfb886774786846eda16df6ae99f19d438d6782f77ff6758999",
+      "bytes": 91278,
+      "captured_at": "2026-12-05T07:26:23Z",
+      "scenario": "SC-011",
+      "step": 7,
+      "target": "pr"
+    },
+    {
+      "name": "SC-011-step08-evidence.png",
+      "sha256": "2f0828a4557b1c21b70db10e40789041343ceed44ea90a5ac784e00453d7d2e3",
+      "bytes": 91275,
+      "captured_at": "2026-12-05T07:26:24Z",
+      "scenario": "SC-011",
+      "step": 8,
+      "target": "pr"
+    },
+    {
+      "name": "SC-011-step11-fail.png",
+      "sha256": "2f0828a4557b1c21b70db10e40789041343ceed44ea90a5ac784e00453d7d2e3",
+      "bytes": 91275,
+      "captured_at": "2026-12-05T07:26:32Z",
+      "scenario": "SC-011",
+      "step": 11,
+      "target": "pr"
+    },
+    {
+      "name": "SC-012-flow.mp4",
+      "sha256": "d517bfda70d78c0b6534ed652ec7518d29ed9743820305c2bec9401477b2d2ac",
+      "bytes": 1133792,
+      "captured_at": "2026-12-05T07:27:48Z",
+      "scenario": "SC-012",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-012-step09-SC-012-back-on-signin-via-link.png",
+      "sha256": "419cb79a92652f54c25f6263b30f1bd522e029fa2ac7f8d8b4fba3fc8409c972",
+      "bytes": 141189,
+      "captured_at": "2026-12-05T07:27:47Z",
+      "scenario": "SC-012",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-013-flow.mp4",
+      "sha256": "1d4bbb99d319826f8c635a16035a6bf846e0742b5b6e734bd3fb6837bf54aa28",
+      "bytes": 903477,
+      "captured_at": "2026-12-05T07:29:10Z",
+      "scenario": "SC-013",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-013-step08-SC-013-back-on-signin-via-system-back.png",
+      "sha256": "e52a4d8a263a59d927cb401959d2769a67bb54b30b43042845e2148ad759eb03",
+      "bytes": 141656,
+      "captured_at": "2026-12-05T07:29:09Z",
+      "scenario": "SC-013",
+      "step": 8,
+      "target": "pr"
+    },
+    {
+      "name": "SC-014-flow.mp4",
+      "sha256": "3b205215e6923d370a4b8988e6a765e97acbddcdb69adac29880557918b5bc66",
+      "bytes": 970420,
+      "captured_at": "2026-12-05T07:31:30Z",
+      "scenario": "SC-014",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-014-step09-SC-014-forgotpw-invalid-email-error.png",
+      "sha256": "6600d2a9dce2be93978bfd80afffdea6825ced3f228755c0b446e98820f30159",
+      "bytes": 129058,
+      "captured_at": "2026-12-05T07:30:48Z",
+      "scenario": "SC-014",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "SC-014-step10-evidence.png",
+      "sha256": "789856949f64e9bf5d2d18d24d55f660b2738d035c7a836dca1ba72281afc5ca",
+      "bytes": 129075,
+      "captured_at": "2026-12-05T07:30:57Z",
+      "scenario": "SC-014",
+      "step": 10,
+      "target": "pr"
+    },
+    {
+      "name": "SC-015-flow.mp4",
+      "sha256": "33735064843513cc30d30c050635b5392bc66f883f1a898cdd75276683fa05f2",
+      "bytes": 906367,
+      "captured_at": "2026-12-05T07:33:14Z",
+      "scenario": "SC-015",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-015-step03-evidence.png",
+      "sha256": "e6d0012cf91ad4a8d37935c315b9469cd59414d07f2e9abf6fa793fb91bff49c",
+      "bytes": 141673,
+      "captured_at": "2026-12-05T07:32:20Z",
+      "scenario": "SC-015",
+      "step": 3,
+      "target": "pr"
+    },
+    {
+      "name": "SC-015-step04-evidence.png",
+      "sha256": "e6d0012cf91ad4a8d37935c315b9469cd59414d07f2e9abf6fa793fb91bff49c",
+      "bytes": 141673,
+      "captured_at": "2026-12-05T07:32:29Z",
+      "scenario": "SC-015",
+      "step": 4,
+      "target": "pr"
+    },
+    {
+      "name": "SC-015-step05-SC-015-signin-email-focused-alive.png",
+      "sha256": "0d8661ee3b587c1ac17392dfa20ebf85a69a9ad7693577f5daba2492f4b09c3e",
+      "bytes": 141731,
+      "captured_at": "2026-12-05T07:32:32Z",
+      "scenario": "SC-015",
+      "step": 5,
+      "target": "pr"
+    },
+    {
+      "name": "SC-016-flow.mp4",
+      "sha256": "4f13b3af795447a259114c2fa76d860668150da8df801abc39f859c2fe8a672b",
+      "bytes": 827228,
+      "captured_at": "2026-12-05T07:34:20Z",
+      "scenario": "SC-016",
+      "step": null,
+      "target": "pr"
+    },
+    {
+      "name": "SC-016-step09-SC-016-register-a11y-labels.png",
+      "sha256": "8d9de22b4b923d2a668d50949adc34df449022766c299dc74e48ca5e4e9bd5bc",
+      "bytes": 77073,
+      "captured_at": "2026-12-05T07:34:09Z",
+      "scenario": "SC-016",
+      "step": 9,
+      "target": "pr"
+    },
+    {
+      "name": "base/SC-001-flow.mp4",
+      "sha256": "ac698df83df17e2db19e148734d52a4c62daed59e4752bf4198d1c2f06298dcf",
+      "bytes": 943219,
+      "captured_at": "2026-12-05T06:23:23Z",
+      "scenario": "SC-001",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-001-step05-fail.png",
+      "sha256": "509f45229cce20d37a7cd58854e49557e7c29f63cfb97c0f3f6a47950e379c4e",
+      "bytes": 1248608,
+      "captured_at": "2026-12-05T06:23:22Z",
+      "scenario": "SC-001",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-002-flow.mp4",
+      "sha256": "2ea5d596a371e3a64cc3e19a1aa4726e6385ef3e87f7b6582b0f7942a83d529c",
+      "bytes": 1144660,
+      "captured_at": "2026-12-05T06:24:50Z",
+      "scenario": "SC-002",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-002-step05-fail.png",
+      "sha256": "7187463c0af59d9b4fcbbaf19882b2fd0c3c6eead43758c627026e47aba43544",
+      "bytes": 506874,
+      "captured_at": "2026-12-05T06:24:49Z",
+      "scenario": "SC-002",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-003-flow.mp4",
+      "sha256": "5318794bf9b2beb7e11e4b1d1af48f66acd5f82a3dc7fb619c50776da2e18d37",
+      "bytes": 1004955,
+      "captured_at": "2026-12-05T06:26:12Z",
+      "scenario": "SC-003",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-003-step05-fail.png",
+      "sha256": "5fa19862400cafbfc1ec07dd983036f580034697ae6d0067ffc94e6ce8122924",
+      "bytes": 83371,
+      "captured_at": "2026-12-05T06:26:11Z",
+      "scenario": "SC-003",
+      "step": 5,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-004-flow.mp4",
+      "sha256": "8f94a227c5edd399d097bf4a75b5407fee4deb38e759dc2f41e275031c794905",
+      "bytes": 738031,
+      "captured_at": "2026-12-05T06:27:07Z",
+      "scenario": "SC-004",
+      "step": 3,
+      "target": "base"
+    },
+    {
+      "name": "base/SC-004-step03-fail.png",
+      "sha256": "d7e7fbc2643ecaefbb7486e6b1f21317d946eacc2cdb152ac0b953b26a5027ed",
+      "bytes": 1248048,
+      "captured_at": "2026-12-05T06:27:06Z",
+      "scenario": "SC-004",
+      "step": 3,
+      "target": "base"
+    }
+  ]
+}
